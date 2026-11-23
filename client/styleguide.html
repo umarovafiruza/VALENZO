@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dizayn tizimi & Style Guide — {{BRAND}}</title>
+  
+  <!-- Design System CSS -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/header.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/forms.css">
+  <link rel="stylesheet" href="css/components/product-tile.css">
+  <link rel="stylesheet" href="css/components/badges.css">
+</head>
+<body>
+
+  <!-- 1. Header Component -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <!-- Desktop & Mobile Brand Logo -->
+      <a href="styleguide.html" class="site-logo" data-brand>{{BRAND}}</a>
+
+      <!-- Desktop Nav -->
+      <nav class="site-nav" aria-label="Asosiy navigatsiya">
+        <a href="#typography" class="site-nav__link active">Yangi</a>
+        <a href="#colors" class="site-nav__link">Kostyumlar</a>
+        <a href="#buttons" class="site-nav__link">Koʻylaklar</a>
+        <a href="#forms" class="site-nav__link">Trikotaj</a>
+        <a href="#products" class="site-nav__link">Ustki kiyim</a>
+        <a href="#components" class="site-nav__link">Aksessuarlar</a>
+      </nav>
+
+      <!-- Desktop Utility Text Links -->
+      <div class="site-utility">
+        <a href="#" class="site-utility__link">Qidiruv</a>
+        <span class="site-utility__divider">·</span>
+        <a href="#" class="site-utility__link">Hisob</a>
+        <span class="site-utility__divider">·</span>
+        <a href="#" class="site-utility__link">Savat (0)</a>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="mobile-header-actions">
+        <button type="button" class="mobile-nav-toggle" data-action="toggle-mobile-menu" aria-label="Menyuni ochish">Menyu</button>
+        <a href="styleguide.html" class="site-logo" data-brand>{{BRAND}}</a>
+        <a href="#" class="mobile-cart-link">Savat (0)</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Menu Modal -->
+  <div class="mobile-menu-modal" aria-hidden="true">
+    <div class="mobile-menu-modal__header">
+      <span class="site-logo" data-brand>{{BRAND}}</span>
+      <button type="button" class="mobile-menu-modal__close" data-action="close-mobile-menu" aria-label="Menyuni yopish">Yopish [×]</button>
+    </div>
+    <nav class="mobile-menu-modal__nav">
+      <a href="#typography" class="mobile-menu-modal__link">Yangi kolleksiya</a>
+      <a href="#colors" class="mobile-menu-modal__link">Kostyumlar</a>
+      <a href="#buttons" class="mobile-menu-modal__link">Koʻylaklar</a>
+      <a href="#forms" class="mobile-menu-modal__link">Trikotaj</a>
+      <a href="#products" class="mobile-menu-modal__link">Aksessuarlar</a>
+    </nav>
+    <div class="mobile-menu-modal__footer">
+      <a href="#">Qidiruv</a>
+      <span>·</span>
+      <a href="#">Hisob</a>
+      <span>·</span>
+      <a href="#">Aloqa</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Style Guide Intro -->
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">Dizayn tizimi & Style Guide</span>
+        <h1 style="margin-top: var(--space-16); margin-bottom: var(--space-24);">Sokin dunyo uchun zamonaviy klassika</h1>
+        <p class="lead">
+          Erkaklar klassik kiyimlari uchun premium editorial dizayn tizimi. Barcha elementlar tokens.css orqali boshqariladi, 0 radius va 0 soya qoidalariga toʻliq mos.
+        </p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- 2. Typography Scale & Uzbek Latin Characters Test -->
+    <section id="typography" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">01 / Tipografiya</span>
+            <h2>Shriftlar va oʻlchamlar</h2>
+          </div>
+          <p>Cormorant Garamond (Serif) sarlavhalar va narxlar uchun, Inter (Sans) esa matn va boshqaruv elementlari uchun.</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-48);">
+          <!-- Display / Hero H1 -->
+          <div>
+            <span class="eyebrow">Display (Hero H1)</span>
+            <div class="display-title" style="margin-top: var(--space-8);">
+              Sokin dunyo uchun zamonaviy klassika
+            </div>
+          </div>
+
+          <!-- Section H2 -->
+          <div>
+            <span class="eyebrow">Section H2</span>
+            <h2 style="margin-top: var(--space-8);">Kuzgi tanlangan palto va kostyumlar</h2>
+          </div>
+
+          <!-- Subsection H3 -->
+          <div>
+            <span class="eyebrow">Subsection H3</span>
+            <h3 style="margin-top: var(--space-8);">Ikki qatorli jun matoli kostyum</h3>
+          </div>
+
+          <!-- Body Text -->
+          <div>
+            <span class="eyebrow">Asosiy matn (Body)</span>
+            <p style="margin-top: var(--space-8);">
+              Zamonaviy erkaklar uchun oddiy, sifatli kiyimlar. Vaqtdan oʻtmaydigan dizayn, Italiya jun matolari va puxta oʻylangan tikuv texnikasi. Har bir buyum erkin harakat va uzoq muddat xizmat qilish uchun moʻljallangan.
+            </p>
+          </div>
+
+          <!-- Eyebrow & Button text -->
+          <div>
+            <span class="eyebrow">Eyebrow / Yorliq (11px, Uppercase, 0.22em tracking)</span>
+            <div style="margin-top: var(--space-8);">
+              <span class="eyebrow">PUXTA TANLANGAN GARDEROB</span>
+            </div>
+          </div>
+
+          <!-- Tabular Price -->
+          <div>
+            <span class="eyebrow">Narx formati (Tabular serif)</span>
+            <div class="price" style="font-size: 1.5rem; margin-top: var(--space-8);">
+              2 850 000 soʻm
+            </div>
+          </div>
+
+          <!-- Special Character Verification -->
+          <div style="padding: var(--space-24); background-color: var(--color-surface); border-left: 2px solid var(--color-ink);">
+            <span class="eyebrow">Oʻzbek lotin harflari testi (ʻ / oʻ / gʻ)</span>
+            <p style="margin-top: var(--space-8); color: var(--color-ink); font-size: 1.125rem;">
+              <strong>Serif:</strong> <span class="font-serif">Oʻzbekiston, Doʻkon, Oʻlcham, Gʻalaba, Soʻm, Moʻljallangan, Oʻquv.</span><br>
+              <strong>Sans:</strong> Oʻzbekiston, Doʻkon, Oʻlcham, Gʻalaba, Soʻm, Moʻljallangan, Oʻquv.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- 3. Color Tokens Palette -->
+    <section id="colors" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">02 / Ranglar palitrasi</span>
+            <h2>Dizayn tokenlari</h2>
+          </div>
+          <p>Maksimal 3 rang bitta ekranda. Sokin, tabiiy va cheklangan gammasi.</p>
+        </div>
+
+        <div class="grid-4" style="gap: var(--space-24);">
+          <!-- Color 1 -->
+          <div>
+            <div style="height: 120px; background-color: var(--color-bg); border: 1px solid var(--color-line); margin-bottom: var(--space-8);"></div>
+            <span class="eyebrow">--color-bg</span>
+            <div style="font-size: 0.875rem;">#F4F2ED (Asosiy fon)</div>
+          </div>
+
+          <!-- Color 2 -->
+          <div>
+            <div style="height: 120px; background-color: var(--color-surface); margin-bottom: var(--space-8);"></div>
+            <span class="eyebrow">--color-surface</span>
+            <div style="font-size: 0.875rem;">#E9E6DF (Rasm foni)</div>
+          </div>
+
+          <!-- Color 3 -->
+          <div>
+            <div style="height: 120px; background-color: var(--color-ink); margin-bottom: var(--space-8);"></div>
+            <span class="eyebrow">--color-ink</span>
+            <div style="font-size: 0.875rem;">#15130F (Asosiy matn/qora)</div>
+          </div>
+
+          <!-- Color 4 -->
+          <div>
+            <div style="height: 120px; background-color: var(--color-ink-soft); margin-bottom: var(--space-8);"></div>
+            <span class="eyebrow">--color-ink-soft</span>
+            <div style="font-size: 0.875rem;">#5E5A51 (Ikkinchi darajali matn)</div>
+          </div>
+
+          <!-- Color 5 -->
+          <div>
+            <div style="height: 120px; background-color: var(--color-olive); margin-bottom: var(--space-8);"></div>
+            <span class="eyebrow">--color-olive</span>
+            <div style="font-size: 0.875rem;">#434730 (Newsletter/urgʻu)</div>
+          </div>
+
+          <!-- Color 6 -->
+          <div>
+            <div style="height: 120px; background-color: var(--color-line); margin-bottom: var(--space-8);"></div>
+            <span class="eyebrow">--color-line</span>
+            <div style="font-size: 0.875rem;">#D9D5CA (1px chiziqlar)</div>
+          </div>
+
+          <!-- Color 7 -->
+          <div>
+            <div style="height: 120px; background-color: var(--color-error); margin-bottom: var(--space-8);"></div>
+            <span class="eyebrow">--color-error</span>
+            <div style="font-size: 0.875rem;">#8A3B2E (Forma xatoliklari)</div>
+          </div>
+
+          <!-- Color 8 -->
+          <div>
+            <div style="height: 120px; background-color: var(--color-success); margin-bottom: var(--space-8);"></div>
+            <span class="eyebrow">--color-success</span>
+            <div style="font-size: 0.875rem;">#4A5A3A (Muvaffaqiyat)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- 4. Buttons and Links -->
+    <section id="buttons" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">03 / Tugmalar & Harakatlar</span>
+            <h2>Interaktiv elementlar</h2>
+          </div>
+          <p>Oʻtkir burchakli (0 radius), tekis fonli yoki tipografik strelka bilan matnli havolalar.</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-32);">
+          <!-- Button types -->
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-24);">
+            <!-- Primary -->
+            <button type="button" class="btn">
+              Kolleksiyani koʻrish <span class="btn__arrow">→</span>
+            </button>
+
+            <!-- Outline -->
+            <button type="button" class="btn btn--outline">
+              Savatga solish <span class="btn__arrow">→</span>
+            </button>
+
+            <!-- Text link -->
+            <a href="#" class="text-link">
+              Barcha mahsulotlar <span class="text-link__arrow">→</span>
+            </a>
+
+            <!-- Disabled -->
+            <button type="button" class="btn" disabled>
+              Oʻlchamni tanlang
+            </button>
+          </div>
+
+          <!-- Dark background button demonstration -->
+          <div style="padding: var(--space-32); background-color: var(--color-ink); display: flex; align-items: center; gap: var(--space-24);">
+            <button type="button" class="btn btn--light">
+              Bizning yondashuv <span class="btn__arrow">→</span>
+            </button>
+            <a href="#" class="text-link text-link--dark">
+              Batafsil oʻqish <span class="text-link__arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- 5. Forms & Inputs -->
+    <section id="forms" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">04 / Formalar</span>
+            <h2>Pastki chiziqli maydonlar</h2>
+          </div>
+          <p>DizaynContext 4.4 talabi boʻyicha: faqat pastki chiziq, kichik uppercase yorliqlar, 0 radius.</p>
+        </div>
+
+        <div class="grid-2" style="max-width: 800px;">
+          <!-- Standard Input -->
+          <div class="form-group">
+            <label class="form-label" for="test-name">Toʻliq ismingiz</label>
+            <input type="text" id="test-name" class="form-input" placeholder="Masalan: Bekzod Rahimov">
+          </div>
+
+          <!-- Phone Input -->
+          <div class="form-group">
+            <label class="form-label" for="test-phone">Telefon raqamingiz</label>
+            <input type="tel" id="test-phone" class="form-input" placeholder="+998 90 123 45 67">
+          </div>
+
+          <!-- Select -->
+          <div class="form-group">
+            <label class="form-label" for="test-city">Shahar / Viloyat</label>
+            <select id="test-city" class="form-select">
+              <option value="">Tanlang</option>
+              <option value="tashkent">Toshkent shahri</option>
+              <option value="samarkand">Samarqand</option>
+              <option value="bukhara">Buxoro</option>
+            </select>
+          </div>
+
+          <!-- Error State Input -->
+          <div class="form-group has-error">
+            <label class="form-label" for="test-error">Yetkazib berish manzili</label>
+            <input type="text" id="test-error" class="form-input" value="Mirzo Ulugʻbek tumani">
+            <span class="form-error">Iltimos, koʻcha va xonadon raqamini kiriting.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- 6. Product Tile Component -->
+    <section id="products" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">05 / Mahsulot plitkasi</span>
+            <h2>Ramkasiz va soyasiz plitkalar</h2>
+          </div>
+          <p>4/5 nisbat, iliq sirt foni, oʻtkir burchakli yorliq va rang tanlash nuqtalari.</p>
+        </div>
+
+        <div class="grid-4">
+          <!-- Product Tile 1 -->
+          <article class="product-tile">
+            <div class="product-tile__image-wrapper">
+              <!-- Placeholder Graphic or Photo -->
+              <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--color-ink-soft); font-family: var(--font-serif); font-size: 1.125rem;">
+                Kostyum plaseholder
+              </div>
+              <span class="product-tile__badge">Bestseller</span>
+            </div>
+            <div class="product-tile__info">
+              <div class="product-tile__header">
+                <h3 class="product-tile__name">Klassik jun kostyum</h3>
+                <span class="product-tile__price">2 450 000 soʻm</span>
+              </div>
+              <div class="product-tile__colors">
+                <span class="color-dot active" style="color: #24282F;" title="Toʻq koʻk"></span>
+                <span class="color-dot" style="color: #4A4E53;" title="Kulrang"></span>
+                <span class="color-dot" style="color: #15130F;" title="Qora"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product Tile 2 -->
+          <article class="product-tile">
+            <div class="product-tile__image-wrapper">
+              <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--color-ink-soft); font-family: var(--font-serif); font-size: 1.125rem;">
+                Koʻylak plaseholder
+              </div>
+              <span class="product-tile__badge">Yangi</span>
+            </div>
+            <div class="product-tile__info">
+              <div class="product-tile__header">
+                <h3 class="product-tile__name">Paxta Oxford koʻylak</h3>
+                <span class="product-tile__price">650 000 soʻm</span>
+              </div>
+              <div class="product-tile__colors">
+                <span class="color-dot active" style="color: #F8F8F8;" title="Oq"></span>
+                <span class="color-dot" style="color: #C5D4E8;" title="Havorang"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product Tile 3 -->
+          <article class="product-tile">
+            <div class="product-tile__image-wrapper">
+              <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--color-ink-soft); font-family: var(--font-serif); font-size: 1.125rem;">
+                Trikotaj plaseholder
+              </div>
+            </div>
+            <div class="product-tile__info">
+              <div class="product-tile__header">
+                <h3 class="product-tile__name">Merinos junli jemper</h3>
+                <span class="product-tile__price">890 000 soʻm</span>
+              </div>
+              <div class="product-tile__colors">
+                <span class="color-dot active" style="color: #373A2A;" title="Zaytun"></span>
+                <span class="color-dot" style="color: #D3C3B0;" title="Bej"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product Tile 4 (Sold Out) -->
+          <article class="product-tile is-sold-out">
+            <div class="product-tile__image-wrapper">
+              <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--color-ink-soft); font-family: var(--font-serif); font-size: 1.125rem;">
+                Palto plaseholder
+              </div>
+              <span class="product-tile__badge">Tugagan</span>
+            </div>
+            <div class="product-tile__info">
+              <div class="product-tile__header">
+                <h3 class="product-tile__name">Kashmir palto</h3>
+                <span class="product-tile__price">4 200 000 soʻm</span>
+              </div>
+              <div class="product-tile__colors">
+                <span class="color-dot active" style="color: #15130F;" title="Qora"></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- 7. Badges and Status Indicators -->
+    <section id="components" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">06 / Holat belgilari (Badges)</span>
+            <h2>Yorliqlar va indikatorlar</h2>
+          </div>
+          <p>Faqat matn, emoji yoʻq, 0 radius.</p>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-16);">
+          <span class="badge">Bestseller</span>
+          <span class="badge">Yangi</span>
+          <span class="badge badge--dark">Premium tanlov</span>
+          <span class="badge badge--success">Yetkazildi</span>
+          <span class="badge badge--error">Bekor qilindi</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer & Newsletter Component -->
+  <footer class="site-footer">
+    <!-- Newsletter Block -->
+    <div class="newsletter-block">
+      <div class="container">
+        <div class="newsletter-block__inner">
+          <span class="eyebrow eyebrow--dark">Xabarnoma</span>
+          <h2 class="newsletter-block__title">Vaqtdan oʻtmaydigan uslub. Birinchi boʻlib bilib oling.</h2>
+          <p class="newsletter-block__desc">
+            Yangi mavsumiy toʻplamlar, shaxsiy buyurtmalar va eksklyuziv takliflar haqida xabardor boʻling.
+          </p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Rahmat! Xabarnomaga muvaffaqiyatli obuna boʻldingiz.');">
+            <input type="email" class="newsletter-form__input" placeholder="Elektron pochtangizni kiriting" required>
+            <button type="submit" class="newsletter-form__submit" aria-label="Obuna boʻlish">→</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Footer Navigation -->
+    <div class="site-footer__bottom">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Col 1: Brand -->
+          <div>
+            <span class="footer-col__brand" data-brand>{{BRAND}}</span>
+            <p class="footer-col__text">
+              Erkaklar uchun puxta oʻylangan, sifatli va vaqtdan oʻtmaydigan klassik garderob.
+            </p>
+          </div>
+
+          <!-- Col 2: Kolleksiya -->
+          <div>
+            <h4 class="footer-col__heading">Kolleksiya</h4>
+            <ul class="footer-col__links">
+              <li><a href="#" class="footer-col__link">Barcha kiyimlar</a></li>
+              <li><a href="#" class="footer-col__link">Kostyumlar</a></li>
+              <li><a href="#" class="footer-col__link">Koʻylaklar</a></li>
+              <li><a href="#" class="footer-col__link">Trikotaj</a></li>
+              <li><a href="#" class="footer-col__link">Aksessuarlar</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Ma'lumot -->
+          <div>
+            <h4 class="footer-col__heading">Mijozlarga</h4>
+            <ul class="footer-col__links">
+              <li><a href="#" class="footer-col__link">Biz haqimizda</a></li>
+              <li><a href="#" class="footer-col__link">Yetkazib berish & Qaytarish</a></li>
+              <li><a href="#" class="footer-col__link">Oʻlchamlar jadvali</a></li>
+              <li><a href="#" class="footer-col__link">Bogʻlanish</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Ijtimoiy tarmoqlar -->
+          <div>
+            <h4 class="footer-col__heading">Ijtimoiy</h4>
+            <ul class="footer-col__links">
+              <li><a href="#" class="footer-col__link">Instagram</a></li>
+              <li><a href="#" class="footer-col__link">Telegram</a></li>
+              <li><a href="#" class="footer-col__link">Facebook</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Legal row -->
+        <div class="footer-legal">
+          <div>
+            © 2026 <span data-brand>{{BRAND}}</span>. Barcha huquqlar himoyalangan.
+          </div>
+          <div class="footer-legal__links">
+            <a href="#" class="footer-col__link">Maxfiylik siyosati</a>
+            <a href="#" class="footer-col__link">Foydalanish shartlari</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Layout & UI scripts -->
+  <script type="module" src="js/ui/layout.js"></script>
+</body>
+</html>

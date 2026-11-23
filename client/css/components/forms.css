@@ -1,0 +1,88 @@
+/**
+ * forms.css — Form inputs, labels, selects, and error states
+ * Clean bottom-line borders with strict 0 radius and uppercase labels.
+ */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-bottom: var(--space-24);
+  position: relative;
+}
+
+.form-label {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-eyebrow);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-line);
+  padding: 12px 0;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--color-ink);
+  outline: none;
+  transition: border-color var(--dur-fast) var(--ease-out);
+  border-radius: 0;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--color-ink-soft);
+  opacity: 0.5;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-bottom-color: var(--color-ink);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* Error State */
+.form-group.has-error .form-input,
+.form-group.has-error .form-select,
+.form-group.has-error .form-textarea {
+  border-bottom-color: var(--color-error);
+}
+
+.form-group.has-error .form-label {
+  color: var(--color-error);
+}
+
+.form-error {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--color-error);
+  margin-top: 4px;
+}
+
+/* Dark Mode / Inverted Form */
+.form--dark .form-label {
+  color: var(--color-on-dark-soft);
+}
+
+.form--dark .form-input,
+.form--dark .form-textarea {
+  color: var(--color-on-dark);
+  border-bottom-color: rgba(244, 242, 237, 0.25);
+}
+
+.form--dark .form-input:focus,
+.form--dark .form-textarea:focus {
+  border-bottom-color: var(--color-on-dark);
+}

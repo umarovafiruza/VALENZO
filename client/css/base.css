@@ -1,0 +1,150 @@
+/**
+ * base.css — Global resets, typography defaults, and foundational rules
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap');
+
+/* --- Reset & Defaults --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--border-radius) !important; /* Strictly 0 */
+  box-shadow: var(--box-shadow) !important;       /* Strictly none */
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* --- Media Elements --- */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* --- Typography Defaults --- */
+h1,
+h2,
+h3,
+h4,
+.font-serif {
+  font-family: var(--font-serif);
+  font-weight: var(--weight-regular);
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+/* Display / Hero H1 */
+.display-title,
+h1 {
+  font-size: var(--font-size-display);
+  line-height: var(--line-height-display);
+  letter-spacing: var(--letter-spacing-display);
+}
+
+/* Section H2 */
+.section-title,
+h2 {
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-h2);
+  letter-spacing: var(--letter-spacing-h2);
+}
+
+/* Subsection / Tile H3 */
+.item-title,
+h3 {
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+  letter-spacing: var(--letter-spacing-h3);
+}
+
+/* Paragraphs */
+p {
+  color: var(--color-ink-soft);
+  max-width: 48ch;
+}
+
+p.lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+/* Eyebrow / Super-title / Labels */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-eyebrow);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-height-eyebrow);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  display: inline-block;
+}
+
+.eyebrow--dark {
+  color: var(--color-on-dark-soft);
+}
+
+/* Tabular Numbers for Prices */
+.price {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-price);
+  line-height: var(--line-height-price);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+/* --- Interactive Elements & Focus --- */
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-ink);
+  outline-offset: 4px;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

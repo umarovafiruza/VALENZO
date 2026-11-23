@@ -1,0 +1,111 @@
+/**
+ * buttons.css — Button and link action styles
+ * Strictly 0 border-radius, no gradients, no shadows.
+ */
+
+/* 1. Primary Boxed Button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: 18px 28px;
+  background-color: var(--color-ink);
+  color: var(--color-on-dark);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-button);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--letter-spacing-button);
+  text-transform: uppercase;
+  border: 1px solid var(--color-ink);
+  border-radius: 0;
+  transition: background-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn .btn__arrow {
+  display: inline-block;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.btn:hover {
+  background-color: transparent;
+  color: var(--color-ink);
+}
+
+.btn:hover .btn__arrow {
+  transform: translateX(4px);
+}
+
+/* Light / Inverted Button for Dark Sections */
+.btn--light {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  border-color: var(--color-bg);
+}
+
+.btn--light:hover {
+  background-color: transparent;
+  color: var(--color-bg);
+}
+
+/* Secondary Outlined Button */
+.btn--outline {
+  background-color: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-line);
+}
+
+.btn--outline:hover {
+  background-color: var(--color-ink);
+  color: var(--color-on-dark);
+  border-color: var(--color-ink);
+}
+
+/* 2. Text Action Link (Standard Secondary) */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-eyebrow);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-ink);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+  transition: opacity var(--dur-fast) var(--ease-out);
+  cursor: pointer;
+}
+
+.text-link .text-link__arrow {
+  display: inline-block;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.text-link:hover {
+  opacity: 0.75;
+}
+
+.text-link:hover .text-link__arrow {
+  transform: translateX(4px);
+}
+
+.text-link--dark {
+  color: var(--color-on-dark);
+}
+
+/* Disabled State */
+.btn:disabled,
+.btn[aria-disabled="true"],
+.text-link:disabled,
+.text-link[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}

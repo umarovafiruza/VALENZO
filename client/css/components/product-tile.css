@@ -1,0 +1,112 @@
+/**
+ * product-tile.css — Minimalist Product Tile (Card-less design)
+ * Strict 0 radius, no frame, no shadow. 4/5 aspect ratio.
+ */
+
+.product-tile {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Image Container */
+.product-tile__image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--aspect-product);
+  background-color: var(--color-surface);
+  overflow: hidden;
+  margin-bottom: var(--space-16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-tile__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-tile:hover .product-tile__image {
+    transform: scale(1.03);
+  }
+}
+
+/* Badge on Image (Bottom-Right, 0 radius) */
+.product-tile__badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-eyebrow);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: uppercase;
+  padding: 6px 10px;
+  z-index: 2;
+  user-select: none;
+}
+
+/* Content below image */
+.product-tile__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.product-tile__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-8);
+}
+
+.product-tile__name {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: var(--weight-regular);
+  color: var(--color-ink);
+  line-height: 1.3;
+}
+
+.product-tile__price {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-price);
+  color: var(--color-ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Color Swatches (Dots) */
+.product-tile__colors {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50% !important; /* Circular color dot as specified in DizaynContext 4.3 */
+  border: 1px solid var(--color-line);
+  background-color: currentColor;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.color-dot.active {
+  box-shadow: 0 0 0 1px var(--color-bg), 0 0 0 2px var(--color-ink) !important;
+}
+
+/* Out of Stock State */
+.product-tile.is-sold-out {
+  opacity: 0.6;
+}
