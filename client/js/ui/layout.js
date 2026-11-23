@@ -14,6 +14,10 @@ export function initLayout() {
  * Replaces any element with [data-brand] or {{BRAND}} text with CONFIG.BRAND
  */
 export function injectBrandNames() {
+  if (document.title.includes('{{BRAND}}')) {
+    document.title = document.title.replace(/\{\{BRAND\}\}/g, CONFIG.BRAND);
+  }
+
   document.querySelectorAll('[data-brand]').forEach(el => {
     el.textContent = CONFIG.BRAND;
   });
