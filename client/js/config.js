@@ -1,14 +1,26 @@
 /**
  * config.js — Central project configuration
- * All dynamic parameters (brand name, currency, shipping rules, paths) are managed here.
+ * All dynamic parameters (brand name, contact info, currency, shipping rules, paths) are managed here.
  */
 
 export const CONFIG = {
-  // Brand name placeholder (can be changed in one place)
-  BRAND: '{{BRAND}}',
-  
+  // Brand name
+  BRAND: 'VALENZO',
+
   // Tagline
   TAGLINE: 'Sokin dunyo uchun zamonaviy klassika',
+
+  // Contact & Social channels
+  CONTACT: {
+    PHONE: '+998 90 331 02 39',
+    PHONE_HREF: 'tel:+998903310239',
+    TELEGRAM_HANDLE: '@ergashaliyev24',
+    TELEGRAM_URL: 'https://t.me/ergashaliyev24',
+    INSTAGRAM_HANDLE: '@wesdnx',
+    INSTAGRAM_URL: 'https://instagram.com/wesdnx',
+    ADDRESS: 'Toshkent shahri, Oʻzbekiston',
+    HOURS: 'Har kuni, 10:00 – 21:00'
+  },
 
   // Currency configuration
   CURRENCY: {
@@ -25,12 +37,19 @@ export const CONFIG = {
 
   // Standard paths
   PATHS: {
-    HOME: '/',
+    HOME: '/index.html',
     SHOP: '/shop.html',
     PRODUCT: '/product.html',
     CART: '/cart.html',
     CHECKOUT: '/checkout.html',
-    STYLEGUIDE: '/styleguide.html'
+    STYLEGUIDE: '/styleguide.html',
+    ABOUT: '/pages/about.html',
+    CONTACT: '/pages/contact.html',
+    SHIPPING: '/pages/shipping.html',
+    SIZE_GUIDE: '/pages/size-guide.html',
+    JOURNAL: '/pages/journal.html',
+    PRIVACY: '/pages/privacy.html',
+    TERMS: '/pages/terms.html'
   }
 };
 

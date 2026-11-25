@@ -67,10 +67,10 @@ function ensureDrawerDOM() {
       </div>
 
       <div class="cart-drawer__actions">
-        <a href="checkout.html" class="btn cart-drawer__checkout-btn">
+        <a href="/checkout.html" class="btn cart-drawer__checkout-btn">
           Rasmiylashtirish <span class="btn__arrow">→</span>
         </a>
-        <a href="cart.html" class="text-link cart-drawer__view-link">
+        <a href="/cart.html" class="text-link cart-drawer__view-link">
           Savatni toʻliq koʻrish <span class="text-link__arrow">→</span>
         </a>
       </div>
@@ -145,7 +145,7 @@ export function renderCartDrawer() {
         <p class="cart-drawer__empty-desc">
           Kolleksiyamizdagi klassik kostyum, koʻylak va trikotajlarni koʻrib chiqing.
         </p>
-        <a href="shop.html" class="btn">
+        <a href="/shop.html" class="btn">
           Kolleksiyani koʻrish <span class="btn__arrow">→</span>
         </a>
       </div>
@@ -171,13 +171,13 @@ export function renderCartDrawer() {
 
     return `
       <div class="cart-item" data-item-key="${escapeHTML(item.key)}">
-        <a href="product.html?slug=${encodeURIComponent(item.slug)}" class="cart-item__media">
+        <a href="/product.html?slug=${encodeURIComponent(item.slug)}" class="cart-item__media">
           ${escapeHTML(item.categoryName || 'Mahsulot')}
         </a>
         <div class="cart-item__content">
           <div>
             <div class="cart-item__top">
-              <a href="product.html?slug=${encodeURIComponent(item.slug)}" class="cart-item__name">
+              <a href="/product.html?slug=${encodeURIComponent(item.slug)}" class="cart-item__name">
                 ${escapeHTML(item.name)}
               </a>
               <span class="cart-item__price">${formatPrice(lineTotal)}</span>

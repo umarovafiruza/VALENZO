@@ -1,0 +1,328 @@
+/**
+ * pages.css — Editorial Secondary Pages Styling
+ * Used by: about, contact, shipping, size-guide, journal, privacy, terms, 404.
+ * Strictly 0 radius, 0 shadow, 1px hairline borders, quiet luxury typography.
+ */
+
+/* --- Page Hero / Header --- */
+.page-hero {
+  padding: clamp(3rem, 6vw, 5.5rem) 0 var(--space-48);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.page-hero__inner {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.page-hero__lead {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--color-ink-soft);
+  max-width: 54ch;
+}
+
+/* --- Editorial Content & Prose --- */
+.page-section {
+  padding: clamp(3rem, 6vw, 5.5rem) 0;
+}
+
+.page-section--surface {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.editorial-prose {
+  max-width: 68ch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.editorial-prose h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  margin-top: var(--space-24);
+}
+
+.editorial-prose h2:first-child {
+  margin-top: 0;
+}
+
+.editorial-prose h3 {
+  font-size: 1.25rem;
+  margin-top: var(--space-16);
+}
+
+.editorial-prose p {
+  max-width: 64ch;
+  line-height: 1.8;
+}
+
+.editorial-quote {
+  border-left: 2px solid var(--color-ink);
+  padding: var(--space-8) 0 var(--space-8) var(--space-24);
+  font-family: var(--font-serif);
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  line-height: 1.4;
+  color: var(--color-ink);
+  max-width: 34ch;
+}
+
+.editorial-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12, 12px);
+}
+
+.editorial-list li {
+  position: relative;
+  padding-left: var(--space-24);
+  color: var(--color-ink-soft);
+  line-height: 1.7;
+}
+
+.editorial-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--color-ink);
+}
+
+/* --- Feature / Value Blocks --- */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--color-line);
+}
+
+@media (min-width: 768px) {
+  .pillars-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pillar-item {
+  padding: var(--space-32) 0;
+  border-bottom: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12, 12px);
+}
+
+@media (min-width: 768px) {
+  .pillar-item {
+    padding: var(--space-32);
+    border-right: 1px solid var(--color-line);
+  }
+  .pillar-item:nth-child(3n) {
+    border-right: none;
+  }
+  .pillar-item:first-child {
+    padding-left: 0;
+  }
+}
+
+.pillar-item__num {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-eyebrow);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  color: var(--color-ink-soft);
+}
+
+.pillar-item__title {
+  font-size: 1.375rem;
+}
+
+/* --- Contact Page Layout --- */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-48);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .contact-layout {
+    grid-template-columns: 1fr 1.25fr;
+    gap: var(--space-64);
+  }
+}
+
+.contact-channels {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-line);
+}
+
+.contact-channel {
+  padding: var(--space-24) 0;
+  border-bottom: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.contact-channel__value {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  color: var(--color-ink);
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+a.contact-channel__value:hover {
+  opacity: 0.65;
+}
+
+.contact-form-panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  padding: var(--space-32);
+}
+
+@media (min-width: 640px) {
+  .contact-form-panel {
+    padding: var(--space-48);
+  }
+}
+
+.contact-success {
+  padding: var(--space-24);
+  border: 1px solid var(--color-success);
+  color: var(--color-success);
+  background-color: var(--color-bg);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  margin-bottom: var(--space-24);
+}
+
+/* --- Editorial Tables (Size Guide & Shipping Rates) --- */
+.size-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-top: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-line);
+  margin: var(--space-24) 0;
+}
+
+.editorial-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-table th {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-eyebrow);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  padding: var(--space-16);
+  border-bottom: 1px solid var(--color-line);
+  white-space: nowrap;
+}
+
+.editorial-table td {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--color-ink);
+  padding: var(--space-16);
+  border-bottom: 1px solid var(--color-line);
+  white-space: nowrap;
+}
+
+.editorial-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.editorial-table tbody tr:hover td {
+  background-color: var(--color-surface);
+}
+
+/* --- Journal Articles List --- */
+.journal-index {
+  display: flex;
+  flex-direction: column;
+}
+
+.journal-article {
+  padding: var(--space-48) 0;
+  border-bottom: 1px solid var(--color-line);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-32);
+  scroll-margin-top: calc(var(--header-height-desktop) + var(--space-24));
+}
+
+@media (min-width: 960px) {
+  .journal-article {
+    grid-template-columns: 1fr 1.6fr;
+    gap: var(--space-64);
+  }
+}
+
+.journal-article:first-child {
+  padding-top: 0;
+}
+
+.journal-article__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12, 12px);
+}
+
+.journal-article__title {
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+  line-height: 1.2;
+}
+
+.journal-article__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.journal-article__body p {
+  max-width: 62ch;
+  line-height: 1.8;
+}
+
+/* --- 404 Page --- */
+.not-found-page {
+  min-height: 68vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-64) 0;
+}
+
+.not-found__inner {
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-24);
+}
+
+.not-found__code {
+  font-family: var(--font-serif);
+  font-size: clamp(4.5rem, 12vw, 8rem);
+  line-height: 1;
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-24);
+  margin-top: var(--space-8);
+}

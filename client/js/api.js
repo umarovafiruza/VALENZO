@@ -14,7 +14,7 @@ async function loadData() {
     return cachedData;
   }
   try {
-    const res = await fetch('data/products.json');
+    const res = await fetch('/data/products.json');
     if (!res.ok) {
       throw new Error(`Failed to load data: ${res.status}`);
     }

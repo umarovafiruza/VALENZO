@@ -50,11 +50,12 @@ Foydalanuvchidan so'ralgan, lekin javob olinmagan masalalar. Javob kelguncha **s
 | 1 | Do'kon haqiqiy mijozlarga sotadimi yoki o'quv loyihasimi? | Haqiqiy sotuvga mo'ljal bilan quriladi |
 | 2 | Onlayn to'lov kerakmi? | **V1'da yo'q.** To'lov: yetkazib berilganda naqd yoki karta. Payme/Click/Uzum V2'da |
 | 3 | Valyuta | O'zbek so'mi (UZS), format: `1 290 000 soʻm`. Config'da o'zgartiriladi |
-| 4 | Brend nomi va logotip | `{{BRAND}}` plaseholder |
+| 4 | Brend nomi va logotip | **VALENZO** (tasdiqlandi) |
 | 5 | Sayt tillari | V1: faqat o'zbek (lotin). Keyin ruscha/inglizcha qo'shish mumkin |
 | 6 | Yetkazib berish | Dastlab bitta oddiy qoida (shahar bo'yicha narx), admin sozlamasida |
 | 7 | Mahsulot rasmlari | Foydalanuvchi beradi; hozircha plaseholder |
 | 8 | Domen va hosting | Keyinroq (12-bosqich) |
+| 9 | Aloqa va ijtimoiy tarmoqlar | Telefon: `+998 90 331 02 39`, Telegram: `@ergashaliyev24`, Instagram: `@wesdnx` (Facebook yo'q) |
 
 > Agent: bu jadvaldagi qarorlarni o'zing "hal qilib yuborma". Kerak bo'lganda foydalanuvchidan so'ra.
 
