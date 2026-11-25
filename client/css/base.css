@@ -142,6 +142,26 @@ button {
   display: none !important;
 }
 
+/* Accessibility: Skip to Main Content Link */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-16);
+  z-index: 400;
+  background-color: var(--color-ink);
+  color: var(--color-on-dark);
+  padding: 12px 20px;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-eyebrow);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: uppercase;
+}
+
+.skip-link:focus {
+  top: var(--space-16);
+}
+
 /* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *,

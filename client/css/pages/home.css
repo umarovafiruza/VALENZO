@@ -83,7 +83,7 @@
   padding: var(--space-32);
   text-align: center;
   border: 1px solid var(--color-line);
-  background: linear-gradient(180deg, rgba(233,230,223,0.3) 0%, rgba(217,213,202,0.8) 100%);
+  background-color: var(--color-surface);
 }
 
 .hero__visual-title {
@@ -152,6 +152,13 @@
   font-family: var(--font-serif);
   font-size: 1.5rem;
   color: var(--color-ink);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .category-tile:hover .category-tile__placeholder-text {
+    transform: scale(1.04);
+  }
 }
 
 .category-tile__info {
@@ -202,7 +209,7 @@
 .craft-banner__media {
   width: 100%;
   aspect-ratio: 4 / 3;
-  background-color: #24221D;
+  background-color: var(--color-olive-deep);
   border: 1px solid rgba(244, 242, 237, 0.15);
   display: flex;
   flex-direction: column;
@@ -240,7 +247,7 @@
 }
 
 .journal-card:hover {
-  background-color: #DFDBD1;
+  background-color: var(--color-line);
 }
 
 .journal-card__top {

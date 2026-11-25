@@ -7,12 +7,15 @@
 import { CONFIG } from '../config.js';
 import { getTotals } from '../cart.js';
 import { initCartDrawer, openCartDrawer } from './cart-drawer.js';
+import { initAnimations } from './animations.js';
 
 export function initLayout() {
   injectBrandNames();
   initMobileMenu();
   initHeaderCart();
   initCartDrawer();
+  initNewsletterForms();
+  initAnimations();
 }
 
 /**
@@ -214,6 +217,50 @@ function updateHeaderCartCount(count) {
   getCartTriggers().forEach(el => {
     el.textContent = label;
     el.setAttribute('aria-label', `Savat, ${count} ta mahsulot`);
+  });
+}
+
+/**
+ * Handles inline newsletter subscription feedback without browser alert()
+ */
+function initNewsletterForms() {
+  document.querySelectorAll('.newsletter-form').forEach(form => {
+    form.removeAttribute('onsubmit');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = form.querySelector('input[type="email"]');
+      if (!input) return;
+
+      const email = input.value.trim();
+      let msgEl = form.parentElement.querySelector('.newsletter-feedback');
+      if (!msgEl) {
+        msgEl = document.createElement('p');
+        msgEl.className = 'newsletter-feedback';
+        msgEl.style.fontSize = '0.875rem';
+        msgEl.style.marginTop = 'var(--space-8)';
+        msgEl.style.color = 'var(--color-on-dark)';
+        form.insertAdjacentElement('afterend', msgEl);
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msgEl.textContent = 'Iltimos, toʻgʻri elektron pochta manzilini kiriting.';
+        input.focus();
+        return;
+      }
+
+      try {
+        const list = JSON.parse(localStorage.getItem('store_newsletter_v1') || '[]');
+        if (!list.includes(email)) {
+          list.push(email);
+          localStorage.setItem('store_newsletter_v1', JSON.stringify(list));
+        }
+      } catch {
+        // Safe ignore if storage unavailable
+      }
+
+      form.reset();
+      msgEl.textContent = 'Rahmat! Yangiliklarimizga muvaffaqiyatli obuna boʻldingiz.';
+    });
   });
 }
 

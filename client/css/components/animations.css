@@ -1,0 +1,83 @@
+/**
+ * animations.css — Quiet Luxury Motion System
+ * Strictly follows DizaynContext.md Section 7:
+ * - Only transform & opacity are animated (60fps, zero jank).
+ * - Progressive enhancement: elements are visible unless html.has-js is active.
+ * - All motion respects prefers-reduced-motion: reduce.
+ */
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    animation: pageFadeIn var(--dur-fast) var(--ease-out);
+  }
+
+  /* Section & Card Scroll Reveals */
+  html.has-js [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity var(--dur-slow) var(--ease-out),
+                transform var(--dur-slow) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  html.has-js [data-reveal="media"] {
+    opacity: 0;
+    transform: scale(1.06);
+    transition: opacity 1000ms var(--ease-out),
+                transform 1200ms var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  html.has-js [data-reveal].is-visible,
+  html.has-js [data-reveal="media"].is-visible {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
+  /* Hero Line-by-Line Masked Reveal */
+  .hero-line {
+    display: block;
+    overflow: hidden;
+  }
+
+  .hero-line__inner {
+    display: inline-block;
+  }
+
+  html.has-js [data-reveal-lines] .hero-line__inner {
+    transform: translateY(108%);
+    opacity: 0;
+    transition: transform var(--dur-slow) var(--ease-out),
+                opacity var(--dur-base) var(--ease-out);
+    transition-delay: var(--line-delay, 0ms);
+  }
+
+  html.has-js [data-reveal-lines].is-visible .hero-line__inner {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* Subtle Parallax Wrapper (Desktop) */
+  @media (min-width: 960px) {
+    .hero__visual[data-parallax] {
+      will-change: transform;
+    }
+  }
+}
+
+/* Header subtle scroll refinement */
+.site-header.is-scrolled {
+  border-bottom-color: var(--color-ink-soft);
+}

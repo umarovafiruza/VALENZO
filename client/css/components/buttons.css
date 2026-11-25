@@ -68,6 +68,7 @@
 
 /* 2. Text Action Link (Standard Secondary) */
 .text-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--space-8);
@@ -77,10 +78,30 @@
   letter-spacing: var(--letter-spacing-eyebrow);
   text-transform: uppercase;
   color: var(--color-ink);
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 2px;
+  padding-bottom: 4px;
   transition: opacity var(--dur-fast) var(--ease-out);
   cursor: pointer;
+}
+
+.text-link::before,
+.text-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.text-link::before {
+  opacity: 0.28;
+}
+
+.text-link::after {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .text-link .text-link__arrow {
@@ -88,8 +109,9 @@
   transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.text-link:hover {
-  opacity: 0.75;
+.text-link:hover::after,
+.text-link:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .text-link:hover .text-link__arrow {

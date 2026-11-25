@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /checkout.html
+Disallow: /order-success.html
+Disallow: /cart.html
+Disallow: /styleguide.html
+
+Sitemap: /sitemap.xml

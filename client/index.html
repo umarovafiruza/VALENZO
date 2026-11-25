@@ -3,22 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uz_UZ">
+  <meta property="og:title" content="VALENZO — Erkaklar klassik kiyimlari onlayn doʻkoni">
+  <meta property="og:description" content="Zamonaviy erkaklar uchun puxta tanlangan klassik kiyimlar doʻkoni. Kostyumlar, koʻylaklar, trikotaj va aksessuarlar.">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <title>VALENZO — Erkaklar klassik kiyimlari onlayn doʻkoni</title>
   <meta name="description" content="Zamonaviy erkaklar uchun puxta tanlangan klassik kiyimlar doʻkoni. Kostyumlar, koʻylaklar, trikotaj va aksessuarlar.">
 
   <!-- Core & Component CSS -->
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components/header.css">
-  <link rel="stylesheet" href="css/components/footer.css">
-  <link rel="stylesheet" href="css/components/buttons.css">
-  <link rel="stylesheet" href="css/components/product-tile.css">
-  <link rel="stylesheet" href="css/components/badges.css">
-  <link rel="stylesheet" href="css/components/cart-drawer.css">
-  <link rel="stylesheet" href="css/pages/home.css">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components/header.css">
+  <link rel="stylesheet" href="/css/components/footer.css">
+  <link rel="stylesheet" href="/css/components/buttons.css">
+  <link rel="stylesheet" href="/css/components/product-tile.css">
+  <link rel="stylesheet" href="/css/components/badges.css">
+  <link rel="stylesheet" href="/css/components/cart-drawer.css">
+  <link rel="stylesheet" href="/css/components/animations.css">
+  <link rel="stylesheet" href="/css/pages/home.css">
 </head>
 <body>
+
+  <a href="#main-content" class="skip-link">Asosiy kontentga oʻtish</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -78,19 +88,23 @@
     </div>
   </div>
 
-  <main>
+  <main id="main-content">
     <!-- 1. Hero Section -->
     <section class="hero">
       <div class="container">
         <div class="hero__inner">
           <div class="hero__content">
-            <span class="eyebrow">Puxta tanlangan garderob</span>
-            <h1 class="hero__title">Sokin dunyo uchun zamonaviy klassika</h1>
-            <p class="hero__desc">
+            <span class="eyebrow" data-reveal>Puxta tanlangan garderob</span>
+            <h1 class="hero__title" data-reveal-lines>
+              <span class="hero-line"><span class="hero-line__inner">Sokin dunyo</span></span>
+              <span class="hero-line"><span class="hero-line__inner">uchun zamonaviy</span></span>
+              <span class="hero-line"><span class="hero-line__inner">klassika</span></span>
+            </h1>
+            <p class="hero__desc" data-reveal>
               Zamonaviy erkaklar uchun oddiy, sifatli kiyimlar. Vaqtdan oʻtmaydigan dizayn, tanlangan tabiiy matolar va oʻylangan yondashuv.
             </p>
-            <div class="hero__actions">
-              <a href="#categories" class="btn">
+            <div class="hero__actions" data-reveal>
+              <a href="/shop.html" class="btn">
                 Kolleksiyani koʻrish <span class="btn__arrow">→</span>
               </a>
               <a href="#craft" class="text-link">
@@ -99,7 +113,7 @@
             </div>
           </div>
 
-          <div class="hero__visual">
+          <div class="hero__visual" data-reveal="media" data-parallax>
             <div class="hero__visual-art">
               <span class="eyebrow" style="margin-bottom: var(--space-8);">Klassik toʻplam</span>
               <div class="hero__visual-title">Kuz – Qish 2026</div>
@@ -114,19 +128,19 @@
     <!-- 2. Categories Section (3 Tiles) -->
     <section id="categories" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <div>
             <span class="eyebrow">Asosiy boʻlimlar</span>
             <h2 class="section-title">Kategoriya boʻyicha tanlang</h2>
           </div>
-          <a href="#bestsellers" class="text-link">
+          <a href="/shop.html" class="text-link">
             Barcha mahsulotlar <span class="text-link__arrow">→</span>
           </a>
         </div>
 
         <div class="grid-3">
           <!-- Category 1: Kostyumlar -->
-          <a href="shop.html?category=suits" class="category-tile">
+          <a href="/shop.html?category=suits" class="category-tile" data-reveal>
             <div class="category-tile__media">
               <div class="category-tile__placeholder-text">Kostyumlar</div>
             </div>
@@ -138,7 +152,7 @@
           </a>
 
           <!-- Category 2: Ko'ylaklar -->
-          <a href="shop.html?category=shirts" class="category-tile">
+          <a href="/shop.html?category=shirts" class="category-tile" data-reveal>
             <div class="category-tile__media">
               <div class="category-tile__placeholder-text">Koʻylaklar</div>
             </div>
@@ -150,7 +164,7 @@
           </a>
 
           <!-- Category 3: Trikotaj -->
-          <a href="shop.html?category=knitwear" class="category-tile">
+          <a href="/shop.html?category=knitwear" class="category-tile" data-reveal>
             <div class="category-tile__media">
               <div class="category-tile__placeholder-text">Trikotaj</div>
             </div>
@@ -169,7 +183,7 @@
     <!-- 3. Bestsellers Section (4 Product Tiles) -->
     <section id="bestsellers" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <div>
             <span class="eyebrow">Tanlanganlar</span>
             <h2 class="section-title">Bestseller mahsulotlar</h2>
@@ -189,7 +203,7 @@
     <section id="craft" class="craft-banner">
       <div class="container">
         <div class="craft-banner__inner">
-          <div class="craft-banner__content">
+          <div class="craft-banner__content" data-reveal>
             <span class="eyebrow eyebrow--dark">Yuqoriroq mezon</span>
             <h2 style="color: var(--color-on-dark); font-size: clamp(2rem, 3.8vw, 3.25rem);">
               Eng yaxshi matolar va yillar sinovidan oʻtgan tikuvchilik usullari
@@ -204,7 +218,7 @@
             </div>
           </div>
 
-          <div class="craft-banner__media">
+          <div class="craft-banner__media" data-reveal="media">
             <span class="eyebrow eyebrow--dark" style="margin-bottom: var(--space-12);">Qoʻl mehnati</span>
             <div style="font-family: var(--font-serif); font-size: 1.75rem; color: var(--color-on-dark); margin-bottom: var(--space-8);">
               100% Tabiiy Matolar
@@ -220,7 +234,7 @@
     <!-- 5. Journal Triptych Section -->
     <section id="journal" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <div>
             <span class="eyebrow">Maqolalar</span>
             <h2 class="section-title">Garderob madaniyati va uslub</h2>
@@ -232,7 +246,7 @@
 
         <div class="journal-triptych">
           <!-- Article 1 -->
-          <a href="/pages/journal.html#jun-matosi" class="journal-card">
+          <a href="/pages/journal.html#jun-matosi" class="journal-card" data-reveal>
             <div class="journal-card__top">
               <span class="eyebrow">Mato va sifat</span>
               <h3 class="journal-card__title">Super 120s va 150s jun matosi oʻrtasidagi farq</h3>
@@ -242,7 +256,7 @@
           </a>
 
           <!-- Article 2 -->
-          <a href="/pages/journal.html#kostyum-yelkasi" class="journal-card">
+          <a href="/pages/journal.html#kostyum-yelkasi" class="journal-card" data-reveal>
             <div class="journal-card__top">
               <span class="eyebrow">Bichim sanʼati</span>
               <h3 class="journal-card__title">Kostyum yelkasi: Neapolitan vs Britaniya uslubi</h3>
@@ -252,7 +266,7 @@
           </a>
 
           <!-- Article 3 -->
-          <a href="/pages/journal.html#kuzgi-garderob" class="journal-card">
+          <a href="/pages/journal.html#kuzgi-garderob" class="journal-card" data-reveal>
             <div class="journal-card__top">
               <span class="eyebrow">Mavsumiy tanlov</span>
               <h3 class="journal-card__title">Kuzgi garderob uchun 5 ta ajralmas klassik kiyim</h3>
@@ -276,7 +290,7 @@
           <p class="newsletter-block__desc">
             Yangi mavsumiy toʻplamlar, shaxsiy buyurtmalar va eksklyuziv takliflar haqida xabardor boʻling.
           </p>
-          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Rahmat! Xabarnomaga muvaffaqiyatli obuna boʻldingiz.');">
+          <form class="newsletter-form">
             <input type="email" class="newsletter-form__input" placeholder="Elektron pochtangizni kiriting" required>
             <button type="submit" class="newsletter-form__submit" aria-label="Obuna boʻlish">→</button>
           </form>
@@ -341,7 +355,7 @@
     </div>
   </footer>
 
-  <script type="module" src="js/ui/layout.js"></script>
-  <script type="module" src="js/pages/home.js"></script>
+  <script type="module" src="/js/ui/layout.js"></script>
+  <script type="module" src="/js/pages/home.js"></script>
 </body>
 </html>
