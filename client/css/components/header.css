@@ -168,15 +168,16 @@
 /* Mobile Fullscreen Navigation Modal */
 .mobile-menu-modal {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100dvh;
   background-color: var(--color-bg);
   z-index: 200;
   display: flex;
   flex-direction: column;
   padding: var(--space-24) var(--container-padding);
+  overflow: hidden;
   opacity: 0;
   visibility: hidden;
   transition: opacity var(--dur-fast) var(--ease-out),
@@ -192,6 +193,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-16);
   padding-bottom: var(--space-24);
   border-bottom: 1px solid var(--color-line);
 }
@@ -203,6 +205,10 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-ink);
+  min-height: 44px;
+  padding: 8px 0;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .mobile-menu-modal__nav {
@@ -211,19 +217,44 @@
   align-items: center;
   justify-content: center;
   flex: 1;
-  gap: var(--space-24);
+  gap: clamp(16px, 3vh, 28px);
   text-align: center;
 }
 
 .mobile-menu-modal__link {
+  position: relative;
+  display: inline-block;
   font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-size: clamp(1.625rem, 4.5vw, 2.375rem);
   color: var(--color-ink);
-  transition: opacity var(--dur-fast) var(--ease-out);
+  opacity: 0.42;
+  transform: scale(1);
+  transform-origin: center center;
+  transition: opacity var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
 }
 
-.mobile-menu-modal__link:hover {
-  opacity: 0.6;
+.mobile-menu-modal__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.mobile-menu-modal__link:hover,
+.mobile-menu-modal__link.is-active {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+.mobile-menu-modal__link.is-active::after {
+  transform: scaleX(1);
 }
 
 .mobile-menu-modal__footer {
