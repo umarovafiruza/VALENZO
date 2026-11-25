@@ -1,13 +1,18 @@
 /**
  * layout.js — Global Layout Management
- * Handles header, footer, dynamic brand injection, and mobile navigation modal.
+ * Handles header, footer, dynamic brand injection, mobile navigation modal,
+ * header cart counters, and the slide-over cart drawer.
  */
 
 import { CONFIG } from '../config.js';
+import { getTotals } from '../cart.js';
+import { initCartDrawer, openCartDrawer } from './cart-drawer.js';
 
 export function initLayout() {
   injectBrandNames();
   initMobileMenu();
+  initHeaderCart();
+  initCartDrawer();
 }
 
 /**
@@ -62,11 +67,59 @@ export function initMobileMenu() {
     closeBtn.addEventListener('click', closeMenu);
   }
 
+  // Close mobile menu when a navigation link inside it is clicked
+  modal.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
   // Keyboard escape closes modal
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modal.classList.contains('is-open')) {
       closeMenu();
     }
+  });
+}
+
+/**
+ * Finds header cart links, keeps count synchronized, and opens drawer on click
+ */
+export function initHeaderCart() {
+  const cartTriggers = getCartTriggers();
+
+  updateHeaderCartCount(getTotals().itemCount);
+
+  cartTriggers.forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      // On cart.html itself, allow normal navigation/stay on page instead of opening drawer
+      if (window.location.pathname.endsWith('/cart.html')) {
+        return;
+      }
+      e.preventDefault();
+      openCartDrawer();
+    });
+  });
+
+  document.addEventListener('cart:changed', (e) => {
+    const count = e.detail?.totals?.itemCount ?? getTotals().itemCount;
+    updateHeaderCartCount(count);
+  });
+}
+
+function getCartTriggers() {
+  const explicit = Array.from(document.querySelectorAll('[data-cart-trigger]'));
+  if (explicit.length > 0) return explicit;
+
+  // Fallback: match existing header links labeled "Savat (...)"
+  return Array.from(document.querySelectorAll('.site-utility__link, .mobile-cart-link')).filter(
+    el => el.textContent.trim().toLowerCase().startsWith('savat')
+  );
+}
+
+function updateHeaderCartCount(count) {
+  const label = `Savat (${count})`;
+  getCartTriggers().forEach(el => {
+    el.textContent = label;
+    el.setAttribute('aria-label', `Savat, ${count} ta mahsulot`);
   });
 }
 

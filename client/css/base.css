@@ -137,6 +137,11 @@ button {
   outline-offset: 4px;
 }
 
+[hidden],
+.is-hidden {
+  display: none !important;
+}
+
 /* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *,

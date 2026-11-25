@@ -4,11 +4,14 @@
  */
 
 import { getProductBySlug, getRelatedProducts } from '../api.js';
-import { formatPrice } from '../config.js';
+import { CONFIG, formatPrice } from '../config.js';
+import { addItem } from '../cart.js';
+import { openCartDrawer } from '../ui/cart-drawer.js';
 
 let currentProduct = null;
 let selectedColorName = null;
 let selectedSize = null;
+let selectedVariant = null;
 
 const elements = {
   container: document.getElementById('product-container'),
@@ -58,7 +61,7 @@ async function loadProduct() {
   }
 
   // Update page title
-  document.title = `${currentProduct.name} — {{BRAND}}`;
+  document.title = `${currentProduct.name} — ${CONFIG.BRAND}`;
 
   // Populate basic fields
   elements.mediaTitle.textContent = currentProduct.name;
@@ -127,6 +130,7 @@ function setupColorOptions() {
         elements.colorContainer.querySelectorAll('.color-option').forEach(el => el.classList.remove('active'));
         btn.classList.add('active');
         selectedSize = null; // Reset size on color switch
+        selectedVariant = null;
         setupSizeOptions();
         updateButtonState();
       });
@@ -159,6 +163,7 @@ function setupSizeOptions() {
     } else {
       btn.addEventListener('click', () => {
         selectedSize = variant.size;
+        selectedVariant = variant;
         elements.sizeContainer.querySelectorAll('.size-pill').forEach(el => el.classList.remove('active'));
         btn.classList.add('active');
         updateButtonState(variant);
@@ -174,11 +179,11 @@ function setupSizeOptions() {
 /**
  * Update Add to Cart button and guidance hint
  */
-function updateButtonState(activeVariant = null) {
-  if (!selectedSize) {
+function updateButtonState(activeVariant = selectedVariant) {
+  if (!selectedSize || !activeVariant) {
     elements.addToCartBtn.disabled = true;
     if (elements.stickyBtn) elements.stickyBtn.disabled = true;
-    elements.actionHint.textContent = 'Iltimos, oʻlchamni tanlang';
+    elements.actionHint.textContent = 'Oʻlchamni tanlang';
     elements.actionHint.className = 'action-hint';
     return;
   }
@@ -187,7 +192,7 @@ function updateButtonState(activeVariant = null) {
   elements.addToCartBtn.disabled = false;
   if (elements.stickyBtn) elements.stickyBtn.disabled = false;
 
-  const stock = activeVariant ? activeVariant.stock : 1;
+  const stock = activeVariant.stock;
   elements.actionHint.textContent = `Zaxirada mavjud (${stock} dona)`;
   elements.actionHint.className = 'action-hint has-success';
 }
@@ -196,24 +201,38 @@ function updateButtonState(activeVariant = null) {
  * Handle Add to Cart action
  */
 function handleAddToCart() {
-  if (!selectedSize) return;
+  if (!currentProduct || !selectedSize || !selectedVariant) return;
 
-  const originalText = elements.addToCartBtn.innerHTML;
-  elements.addToCartBtn.innerHTML = 'Savatga qoʻshildi ✓';
-  elements.addToCartBtn.disabled = true;
-  if (elements.stickyBtn) {
-    elements.stickyBtn.textContent = 'Qoʻshildi ✓';
-    elements.stickyBtn.disabled = true;
+  const result = addItem({
+    productId: currentProduct.id,
+    variantId: selectedVariant.id,
+    slug: currentProduct.slug,
+    name: currentProduct.name,
+    categoryName: currentProduct.category_name,
+    price: currentProduct.price,
+    size: selectedVariant.size,
+    color: selectedVariant.color_name,
+    colorHex: selectedVariant.color_hex,
+    image: currentProduct.images?.[0] || '',
+    stock: selectedVariant.stock,
+    qty: 1
+  });
+
+  if (!result.ok) {
+    elements.actionHint.textContent = result.message || 'Savatga qoʻshib boʻlmadi.';
+    elements.actionHint.className = 'action-hint has-error';
+    return;
   }
 
-  setTimeout(() => {
-    elements.addToCartBtn.innerHTML = originalText;
-    elements.addToCartBtn.disabled = false;
-    if (elements.stickyBtn) {
-      elements.stickyBtn.textContent = 'Savatga solish';
-      elements.stickyBtn.disabled = false;
-    }
-  }, 2200);
+  if (result.capped && result.message) {
+    elements.actionHint.textContent = result.message;
+    elements.actionHint.className = 'action-hint';
+  } else {
+    elements.actionHint.textContent = 'Mahsulot savatga qoʻshildi';
+    elements.actionHint.className = 'action-hint has-success';
+  }
+
+  openCartDrawer();
 }
 
 /**

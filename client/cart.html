@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savat — {{BRAND}}</title>
+  <meta name="description" content="Tanlangan kiyimlar savati va buyurtma xulosasi.">
+
+  <!-- Core & Component CSS -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components/header.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/cart-drawer.css">
+  <link rel="stylesheet" href="css/pages/cart.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="site-logo" data-brand>{{BRAND}}</a>
+
+      <nav class="site-nav" aria-label="Asosiy menyu">
+        <a href="shop.html" class="site-nav__link">Katalog</a>
+        <a href="shop.html?category=suits" class="site-nav__link">Kostyumlar</a>
+        <a href="shop.html?category=shirts" class="site-nav__link">Koʻylaklar</a>
+        <a href="shop.html?category=knitwear" class="site-nav__link">Trikotaj</a>
+        <a href="shop.html?category=outerwear" class="site-nav__link">Ustki kiyim</a>
+        <a href="shop.html?category=accessories" class="site-nav__link">Aksessuarlar</a>
+      </nav>
+
+      <div class="site-utility">
+        <a href="shop.html" class="site-utility__link">Qidiruv</a>
+        <span class="site-utility__divider">·</span>
+        <a href="#" class="site-utility__link">Hisob</a>
+        <span class="site-utility__divider">·</span>
+        <a href="cart.html" class="site-utility__link" data-cart-trigger>Savat (0)</a>
+      </div>
+
+      <div class="mobile-header-actions">
+        <button type="button" class="mobile-nav-toggle" data-action="toggle-mobile-menu" aria-label="Menyuni ochish">Menyu</button>
+        <a href="index.html" class="site-logo" data-brand>{{BRAND}}</a>
+        <a href="cart.html" class="mobile-cart-link" data-cart-trigger>Savat (0)</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Modal -->
+  <div class="mobile-menu-modal" aria-hidden="true">
+    <div class="mobile-menu-modal__header">
+      <span class="site-logo" data-brand>{{BRAND}}</span>
+      <button type="button" class="mobile-menu-modal__close" data-action="close-mobile-menu" aria-label="Menyuni yopish">Yopish [×]</button>
+    </div>
+    <nav class="mobile-menu-modal__nav">
+      <a href="shop.html" class="mobile-menu-modal__link">Barcha kiyimlar</a>
+      <a href="shop.html?category=suits" class="mobile-menu-modal__link">Kostyumlar</a>
+      <a href="shop.html?category=shirts" class="mobile-menu-modal__link">Koʻylaklar</a>
+      <a href="shop.html?category=knitwear" class="mobile-menu-modal__link">Trikotaj</a>
+      <a href="shop.html?category=outerwear" class="mobile-menu-modal__link">Ustki kiyim</a>
+      <a href="shop.html?category=accessories" class="mobile-menu-modal__link">Aksessuarlar</a>
+      <a href="index.html" class="mobile-menu-modal__link" style="font-size: 1.25rem; opacity: 0.6;">Bosh sahifa</a>
+    </nav>
+    <div class="mobile-menu-modal__footer">
+      <a href="shop.html">Katalog</a>
+      <span>·</span>
+      <a href="#">Hisob</a>
+      <span>·</span>
+      <a href="index.html">Bosh sahifa</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="cart-page">
+      <div class="container">
+        <div class="cart-page__header">
+          <div class="cart-page__title-group">
+            <span class="eyebrow">Xarid savati</span>
+            <h1>Savatingiz</h1>
+          </div>
+          <a href="shop.html" class="text-link">
+            Xaridni davom ettirish <span class="text-link__arrow">→</span>
+          </a>
+        </div>
+
+        <!-- Cart Content Container (Populated by js/pages/cart.js) -->
+        <div id="cart-page-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="site-footer__bottom">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <span class="footer-col__brand" data-brand>{{BRAND}}</span>
+            <p class="footer-col__text">
+              Erkaklar uchun puxta oʻylangan, sifatli va vaqtdan oʻtmaydigan klassik garderob.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="footer-col__heading">Kolleksiya</h4>
+            <ul class="footer-col__links">
+              <li><a href="shop.html" class="footer-col__link">Barcha kiyimlar</a></li>
+              <li><a href="shop.html?category=suits" class="footer-col__link">Kostyumlar</a></li>
+              <li><a href="shop.html?category=shirts" class="footer-col__link">Koʻylaklar</a></li>
+              <li><a href="shop.html?category=knitwear" class="footer-col__link">Trikotaj</a></li>
+              <li><a href="shop.html?category=outerwear" class="footer-col__link">Ustki kiyim</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col__heading">Mijozlarga</h4>
+            <ul class="footer-col__links">
+              <li><a href="index.html" class="footer-col__link">Bosh sahifa</a></li>
+              <li><a href="shop.html" class="footer-col__link">Katalog</a></li>
+              <li><a href="styleguide.html" class="footer-col__link">Style Guide</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col__heading">Ijtimoiy</h4>
+            <ul class="footer-col__links">
+              <li><a href="#" class="footer-col__link">Instagram</a></li>
+              <li><a href="#" class="footer-col__link">Telegram</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-legal">
+          <div>
+            © 2026 <span data-brand>{{BRAND}}</span>. Barcha huquqlar himoyalangan.
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/ui/layout.js"></script>
+  <script type="module" src="js/pages/cart.js"></script>
+</body>
+</html>

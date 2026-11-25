@@ -16,7 +16,7 @@
               border-color var(--dur-fast) var(--ease-out);
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1080px) {
   .site-header {
     height: var(--header-height-desktop);
   }
@@ -33,12 +33,24 @@
 /* Brand / Logo */
 .site-logo {
   font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
   font-weight: var(--weight-regular);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-ink);
   line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.site-header__inner > .site-logo {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .site-header__inner > .site-logo {
+    display: inline-block;
+  }
 }
 
 /* Desktop Navigation */
@@ -46,23 +58,24 @@
   display: none;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1080px) {
   .site-nav {
     display: flex;
     align-items: center;
-    gap: clamp(var(--space-16), 2vw, var(--space-32));
-    flex-wrap: wrap;
+    gap: clamp(14px, 1.6vw, 28px);
+    flex-wrap: nowrap;
   }
 
   .site-nav__link {
     font-family: var(--font-sans);
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
     font-weight: var(--weight-medium);
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-ink-soft);
     position: relative;
     padding-bottom: 2px;
+    white-space: nowrap;
     transition: color var(--dur-fast) var(--ease-out);
   }
 
@@ -87,13 +100,15 @@
   display: none;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1080px) {
   .site-utility {
     display: flex;
     align-items: center;
-    gap: var(--space-16);
+    gap: 12px;
+    flex-shrink: 0;
+    white-space: nowrap;
     font-family: var(--font-sans);
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
     font-weight: var(--weight-medium);
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -102,6 +117,7 @@
 
   .site-utility__link {
     color: var(--color-ink);
+    white-space: nowrap;
     transition: opacity var(--dur-fast) var(--ease-out);
   }
 
@@ -123,7 +139,7 @@
   width: 100%;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1080px) {
   .mobile-header-actions {
     display: none;
   }
