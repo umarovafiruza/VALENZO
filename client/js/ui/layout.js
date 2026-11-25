@@ -41,7 +41,7 @@ export function injectBrandNames() {
 }
 
 /**
- * Initializes mobile navigation modal open/close, wheel stepping, hover sync, and keyboard accessibility
+ * Initializes mobile navigation modal open/close, 3D wheel (koleso) rotation, hover sync, and keyboard accessibility
  */
 export function initMobileMenu() {
   const toggleBtn = document.querySelector('[data-action="toggle-mobile-menu"]');
@@ -51,19 +51,23 @@ export function initMobileMenu() {
   if (!modal) return;
 
   const navLinks = Array.from(modal.querySelectorAll('.mobile-menu-modal__nav .mobile-menu-modal__link'));
+  const len = navLinks.length;
+
+  let currentPos = 0;
+  let targetPos = 0;
   let activeIndex = 0;
-  let wheelAccumulator = 0;
-  let lastWheelStepTime = 0;
+  let wheelRafId = null;
+  let snapTimeoutId = null;
   let touchStartY = null;
+  let touchStartPos = 0;
 
-  const WHEEL_THRESHOLD = 30;
-  const WHEEL_COOLDOWN_MS = 90;
+  function normalizeIndex(idx) {
+    if (len === 0) return 0;
+    return ((Math.round(idx) % len) + len) % len;
+  }
 
-  function setActiveLink(nextIndex) {
-    if (navLinks.length === 0) return;
-    const len = navLinks.length;
-    activeIndex = ((nextIndex % len) + len) % len;
-
+  function updateActiveClasses(centerIdx) {
+    activeIndex = normalizeIndex(centerIdx);
     navLinks.forEach((link, idx) => {
       const isActive = idx === activeIndex;
       link.classList.toggle('is-active', isActive);
@@ -73,6 +77,83 @@ export function initMobileMenu() {
         link.removeAttribute('aria-current');
       }
     });
+  }
+
+  function renderWheelFrame() {
+    if (len === 0) return;
+
+    const radius = Math.min(210, Math.max(150, window.innerHeight * 0.24));
+    const angleStepDeg = 28;
+
+    navLinks.forEach((link, i) => {
+      // Shortest circular signed distance d in [-len/2, +len/2]
+      let d = (i - currentPos) % len;
+      if (d > len / 2) d -= len;
+      if (d < -len / 2) d += len;
+
+      const absD = Math.abs(d);
+      const rad = (d * angleStepDeg * Math.PI) / 180;
+
+      const y = Math.sin(rad) * radius;
+      const z = (Math.cos(rad) - 1) * 140;
+      const rotX = -d * 24;
+      const scale = Math.max(0.68, 1.14 - absD * 0.14);
+      const opacity = absD > 2.6 ? 0 : Math.max(0.14, 1 - absD * 0.3);
+
+      link.style.transform = `translate3d(-50%, calc(-50% + ${y.toFixed(2)}px), ${z.toFixed(2)}px) rotateX(${rotX.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      link.style.opacity = opacity.toFixed(3);
+      link.style.zIndex = String(Math.round(100 - absD * 10));
+      link.style.pointerEvents = absD > 2.2 ? 'none' : 'auto';
+    });
+
+    updateActiveClasses(currentPos);
+  }
+
+  function tickWheel() {
+    const diff = targetPos - currentPos;
+    if (Math.abs(diff) < 0.001) {
+      currentPos = targetPos;
+      renderWheelFrame();
+      wheelRafId = null;
+      return;
+    }
+
+    currentPos += diff * 0.16;
+    renderWheelFrame();
+    wheelRafId = requestAnimationFrame(tickWheel);
+  }
+
+  function startWheelLoop() {
+    if (!wheelRafId) {
+      wheelRafId = requestAnimationFrame(tickWheel);
+    }
+  }
+
+  function scheduleSnap() {
+    clearTimeout(snapTimeoutId);
+    snapTimeoutId = setTimeout(() => {
+      targetPos = Math.round(targetPos);
+      startWheelLoop();
+    }, 110);
+  }
+
+  function rotateBy(deltaSteps, immediateSnap = true) {
+    targetPos += deltaSteps;
+    startWheelLoop();
+    if (immediateSnap) {
+      targetPos = Math.round(targetPos);
+    } else {
+      scheduleSnap();
+    }
+  }
+
+  function rotateToIndex(index) {
+    if (len === 0) return;
+    let d = (index - targetPos) % len;
+    if (d > len / 2) d -= len;
+    if (d < -len / 2) d += len;
+    targetPos += d;
+    startWheelLoop();
   }
 
   function findInitialIndex() {
@@ -88,14 +169,22 @@ export function initMobileMenu() {
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    wheelAccumulator = 0;
-    setActiveLink(findInitialIndex());
+
+    const startIdx = findInitialIndex();
+    currentPos = startIdx;
+    targetPos = startIdx;
+    renderWheelFrame();
   }
 
   function closeMenu() {
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    clearTimeout(snapTimeoutId);
+    if (wheelRafId) {
+      cancelAnimationFrame(wheelRafId);
+      wheelRafId = null;
+    }
     if (toggleBtn && typeof toggleBtn.focus === 'function') {
       toggleBtn.focus();
     }
@@ -109,48 +198,45 @@ export function initMobileMenu() {
     closeBtn.addEventListener('click', closeMenu);
   }
 
-  // Hover sync + close on link click
+  // Hover rotates wheel smoothly to hovered link
   navLinks.forEach((link, idx) => {
-    link.addEventListener('mouseenter', () => setActiveLink(idx));
+    link.addEventListener('mouseenter', () => rotateToIndex(idx));
   });
 
   modal.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', closeMenu);
   });
 
-  // Mouse wheel cycling with infinite wrap
+  // Continuous mouse wheel rotation (koleso)
   modal.addEventListener('wheel', (e) => {
-    if (!modal.classList.contains('is-open') || navLinks.length === 0) return;
+    if (!modal.classList.contains('is-open') || len === 0) return;
     e.preventDefault();
 
-    const now = performance.now();
-    if (now - lastWheelStepTime < WHEEL_COOLDOWN_MS) {
-      wheelAccumulator = 0;
-      return;
-    }
-
-    wheelAccumulator += e.deltaY;
-    if (Math.abs(wheelAccumulator) >= WHEEL_THRESHOLD) {
-      const direction = wheelAccumulator > 0 ? 1 : -1;
-      setActiveLink(activeIndex + direction);
-      wheelAccumulator = 0;
-      lastWheelStepTime = now;
-    }
+    // Normalize wheel speed across physical mouse wheels & trackpads
+    const step = Math.sign(e.deltaY) * Math.min(Math.abs(e.deltaY) / 95, 1.15);
+    rotateBy(step, false);
   }, { passive: false });
 
-  // Touch swipe cycling inside fullscreen menu
+  // Smooth touch drag rotation on mobile
   modal.addEventListener('touchstart', (e) => {
     if (!modal.classList.contains('is-open') || e.touches.length !== 1) return;
+    clearTimeout(snapTimeoutId);
     touchStartY = e.touches[0].clientY;
+    touchStartPos = targetPos;
   }, { passive: true });
 
-  modal.addEventListener('touchend', (e) => {
-    if (!modal.classList.contains('is-open') || touchStartY === null || e.changedTouches.length === 0) return;
-    const deltaY = touchStartY - e.changedTouches[0].clientY;
+  modal.addEventListener('touchmove', (e) => {
+    if (!modal.classList.contains('is-open') || touchStartY === null || e.touches.length !== 1) return;
+    const deltaY = touchStartY - e.touches[0].clientY;
+    targetPos = touchStartPos + deltaY / 65;
+    startWheelLoop();
+  }, { passive: true });
+
+  modal.addEventListener('touchend', () => {
+    if (!modal.classList.contains('is-open') || touchStartY === null) return;
     touchStartY = null;
-    if (Math.abs(deltaY) > 35) {
-      setActiveLink(activeIndex + (deltaY > 0 ? 1 : -1));
-    }
+    targetPos = Math.round(targetPos);
+    startWheelLoop();
   }, { passive: true });
 
   // Keyboard navigation (Escape, ArrowUp, ArrowDown, Enter)
@@ -162,10 +248,10 @@ export function initMobileMenu() {
       closeMenu();
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setActiveLink(activeIndex + 1);
+      rotateBy(1, true);
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      setActiveLink(activeIndex - 1);
+      rotateBy(-1, true);
     } else if (e.key === 'Enter') {
       const activeEl = document.activeElement;
       const insideHeaderOrFooter = activeEl && activeEl.closest('.mobile-menu-modal__header, .mobile-menu-modal__footer');
@@ -175,6 +261,12 @@ export function initMobileMenu() {
       }
     }
   });
+
+  window.addEventListener('resize', () => {
+    if (modal.classList.contains('is-open')) {
+      renderWheelFrame();
+    }
+  }, { passive: true });
 }
 
 /**
