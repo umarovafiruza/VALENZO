@@ -1,0 +1,220 @@
+/**
+ * shop.js — Catalog Page Logic
+ * Handles filtering, sorting, state syncing via URL params, and rendering product tiles.
+ */
+
+import { getProducts, getCategories } from '../api.js';
+import { formatPrice } from '../config.js';
+
+let currentParams = {
+  category: 'all',
+  sort: 'newest',
+  search: ''
+};
+
+const elements = {
+  grid: document.getElementById('products-grid'),
+  emptyState: document.getElementById('empty-state'),
+  count: document.getElementById('results-count'),
+  title: document.getElementById('catalog-title'),
+  desc: document.getElementById('catalog-desc'),
+  sortSelect: document.getElementById('sort-by'),
+  tabsContainer: document.getElementById('category-tabs'),
+  resetBtn: document.getElementById('reset-filters-btn')
+};
+
+/**
+ * Read query parameters from window.location
+ */
+function readURLParams() {
+  const urlParams = new URLSearchParams(window.location.search);
+  currentParams.category = urlParams.get('category') || 'all';
+  currentParams.sort = urlParams.get('sort') || 'newest';
+  currentParams.search = urlParams.get('search') || '';
+}
+
+/**
+ * Update URL query parameters without reloading
+ */
+function updateURL() {
+  const params = new URLSearchParams();
+  if (currentParams.category && currentParams.category !== 'all') {
+    params.set('category', currentParams.category);
+  }
+  if (currentParams.sort && currentParams.sort !== 'newest') {
+    params.set('sort', currentParams.sort);
+  }
+  if (currentParams.search) {
+    params.set('search', currentParams.search);
+  }
+
+  const query = params.toString() ? `?${params.toString()}` : window.location.pathname;
+  window.history.pushState({}, '', query);
+}
+
+/**
+ * Sync UI controls with current params
+ */
+function syncControls() {
+  // Category tabs
+  const tabs = elements.tabsContainer.querySelectorAll('.category-tab');
+  tabs.forEach(tab => {
+    const cat = tab.getAttribute('data-category');
+    if (cat === currentParams.category) {
+      tab.classList.add('active');
+    } else {
+      tab.classList.remove('active');
+    }
+  });
+
+  // Sort select
+  if (elements.sortSelect) {
+    elements.sortSelect.value = currentParams.sort;
+  }
+}
+
+/**
+ * Render category header texts
+ */
+async function updateCategoryHeader() {
+  if (currentParams.category === 'all') {
+    elements.title.textContent = 'Barcha mahsulotlar';
+    elements.desc.textContent = 'Zamonaviy klassik garderob uchun tabiiy matolardan tikilgan puxta liboslar toʻplami.';
+    return;
+  }
+
+  const categories = await getCategories();
+  const currentCat = categories.find(c => c.slug === currentParams.category || c.id === currentParams.category);
+
+  if (currentCat) {
+    elements.title.textContent = currentCat.name;
+    elements.desc.textContent = currentCat.description;
+  } else {
+    elements.title.textContent = 'Katalog';
+    elements.desc.textContent = 'Tanlangan boʻlimdagi kiyimlar roʻyxati.';
+  }
+}
+
+/**
+ * Render product tile HTML
+ */
+function createProductTileHTML(product) {
+  // Collect unique colors from variants
+  const colorMap = new Map();
+  (product.variants || []).forEach(v => {
+    if (!colorMap.has(v.color_name)) {
+      colorMap.set(v.color_name, v.color_hex);
+    }
+  });
+
+  let colorsHTML = '';
+  colorMap.forEach((hex, name) => {
+    colorsHTML += `<span class="color-dot" style="color: ${hex};" title="${name}"></span>`;
+  });
+
+  const badgeHTML = product.badge 
+    ? `<span class="product-tile__badge">${product.badge}</span>` 
+    : '';
+
+  return `
+    <article class="product-tile">
+      <a href="product.html?slug=${product.slug}" class="product-tile__image-wrapper" aria-label="${product.name}">
+        <div style="font-family: var(--font-serif); font-size: 1.125rem; color: var(--color-ink-soft);">
+          ${product.category_name}
+        </div>
+        ${badgeHTML}
+      </a>
+      <div class="product-tile__info">
+        <div class="product-tile__header">
+          <h3 class="product-tile__name">
+            <a href="product.html?slug=${product.slug}">${product.name}</a>
+          </h3>
+          <span class="product-tile__price">${formatPrice(product.price)}</span>
+        </div>
+        ${colorsHTML ? `<div class="product-tile__colors">${colorsHTML}</div>` : ''}
+      </div>
+    </article>
+  `;
+}
+
+/**
+ * Load and render products
+ */
+async function loadAndRenderProducts() {
+  // Show skeletons
+  elements.grid.innerHTML = `
+    <div class="skeleton-tile"><div class="skeleton-box skeleton-box--media"></div><div class="skeleton-box skeleton-box--title"></div><div class="skeleton-box skeleton-box--price"></div></div>
+    <div class="skeleton-tile"><div class="skeleton-box skeleton-box--media"></div><div class="skeleton-box skeleton-box--title"></div><div class="skeleton-box skeleton-box--price"></div></div>
+    <div class="skeleton-tile"><div class="skeleton-box skeleton-box--media"></div><div class="skeleton-box skeleton-box--title"></div><div class="skeleton-box skeleton-box--price"></div></div>
+    <div class="skeleton-tile"><div class="skeleton-box skeleton-box--media"></div><div class="skeleton-box skeleton-box--title"></div><div class="skeleton-box skeleton-box--price"></div></div>
+  `;
+  elements.emptyState.style.display = 'none';
+  elements.grid.style.display = 'grid';
+
+  const { products, total } = await getProducts({
+    category: currentParams.category,
+    sort: currentParams.sort,
+    search: currentParams.search
+  });
+
+  elements.count.textContent = `${total} ta mahsulot`;
+  await updateCategoryHeader();
+
+  if (products.length === 0) {
+    elements.grid.style.display = 'none';
+    elements.emptyState.style.display = 'flex';
+    return;
+  }
+
+  elements.grid.innerHTML = products.map(createProductTileHTML).join('');
+}
+
+/**
+ * Attach event listeners
+ */
+function initEvents() {
+  // Category tabs click
+  elements.tabsContainer.addEventListener('click', (e) => {
+    const tab = e.target.closest('.category-tab');
+    if (!tab) return;
+    const cat = tab.getAttribute('data-category');
+    if (cat === currentParams.category) return;
+
+    currentParams.category = cat;
+    syncControls();
+    updateURL();
+    loadAndRenderProducts();
+  });
+
+  // Sort select change
+  elements.sortSelect.addEventListener('change', (e) => {
+    currentParams.sort = e.target.value;
+    updateURL();
+    loadAndRenderProducts();
+  });
+
+  // Reset filters button
+  if (elements.resetBtn) {
+    elements.resetBtn.addEventListener('click', () => {
+      currentParams.category = 'all';
+      currentParams.sort = 'newest';
+      currentParams.search = '';
+      syncControls();
+      updateURL();
+      loadAndRenderProducts();
+    });
+  }
+
+  // Handle browser back/forward buttons
+  window.addEventListener('popstate', () => {
+    readURLParams();
+    syncControls();
+    loadAndRenderProducts();
+  });
+}
+
+// Initialise
+readURLParams();
+syncControls();
+initEvents();
+loadAndRenderProducts();

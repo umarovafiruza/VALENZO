@@ -1,0 +1,253 @@
+/**
+ * product.js — Single Product Page Logic
+ * Manages product detail rendering, color and size selection, stock status, and related products.
+ */
+
+import { getProductBySlug, getRelatedProducts } from '../api.js';
+import { formatPrice } from '../config.js';
+
+let currentProduct = null;
+let selectedColorName = null;
+let selectedSize = null;
+
+const elements = {
+  container: document.getElementById('product-container'),
+  mediaTitle: document.getElementById('product-media-title'),
+  badge: document.getElementById('product-badge'),
+  category: document.getElementById('product-category'),
+  title: document.getElementById('product-title'),
+  price: document.getElementById('product-price'),
+  comparePrice: document.getElementById('product-compare-price'),
+  colorContainer: document.getElementById('color-options-container'),
+  selectedColorLabel: document.getElementById('selected-color-name'),
+  sizeContainer: document.getElementById('size-options-container'),
+  addToCartBtn: document.getElementById('add-to-cart-btn'),
+  actionHint: document.getElementById('action-hint'),
+  description: document.getElementById('product-description'),
+  details: document.getElementById('product-details'),
+  relatedGrid: document.getElementById('related-products-grid'),
+  stickyTitle: document.getElementById('sticky-title'),
+  stickyPrice: document.getElementById('sticky-price'),
+  stickyBtn: document.getElementById('sticky-btn')
+};
+
+/**
+ * Get slug from URL
+ */
+function getSlug() {
+  const urlParams = new URLSearchParams(window.location.search);
+  return urlParams.get('slug') || 'klassik-jun-kostyum-navy';
+}
+
+/**
+ * Render product details
+ */
+async function loadProduct() {
+  const slug = getSlug();
+  currentProduct = await getProductBySlug(slug);
+
+  if (!currentProduct) {
+    elements.container.innerHTML = `
+      <div style="grid-column: 1 / -1; padding: var(--space-96) 0; text-align: center;">
+        <h2 style="font-size: 2rem; margin-bottom: var(--space-16);">Mahsulot topilmadi</h2>
+        <p style="margin-bottom: var(--space-24);">Qidirilayotgan mahsulot mavjud emas yoki oʻchirilgan boʻlishi mumkin.</p>
+        <a href="shop.html" class="btn">Katalogga qaytish <span class="btn__arrow">→</span></a>
+      </div>
+    `;
+    return;
+  }
+
+  // Update page title
+  document.title = `${currentProduct.name} — {{BRAND}}`;
+
+  // Populate basic fields
+  elements.mediaTitle.textContent = currentProduct.name;
+  elements.category.textContent = currentProduct.category_name;
+  elements.title.textContent = currentProduct.name;
+  elements.price.textContent = formatPrice(currentProduct.price);
+  elements.description.textContent = currentProduct.description;
+  elements.details.textContent = currentProduct.details;
+
+  // Compare price (discount)
+  if (currentProduct.compare_price) {
+    elements.comparePrice.textContent = formatPrice(currentProduct.compare_price);
+    elements.comparePrice.style.display = 'inline-block';
+  } else {
+    elements.comparePrice.style.display = 'none';
+  }
+
+  // Badge
+  if (currentProduct.badge) {
+    elements.badge.textContent = currentProduct.badge;
+    elements.badge.style.display = 'block';
+  } else {
+    elements.badge.style.display = 'none';
+  }
+
+  // Mobile sticky bar info
+  if (elements.stickyTitle) elements.stickyTitle.textContent = currentProduct.name;
+  if (elements.stickyPrice) elements.stickyPrice.textContent = formatPrice(currentProduct.price);
+
+  // Setup options
+  setupColorOptions();
+  loadRelated();
+}
+
+/**
+ * Setup color swatch options
+ */
+function setupColorOptions() {
+  const variants = currentProduct.variants || [];
+  const colorMap = new Map();
+
+  variants.forEach(v => {
+    if (!colorMap.has(v.color_name)) {
+      colorMap.set(v.color_name, v.color_hex);
+    }
+  });
+
+  elements.colorContainer.innerHTML = '';
+  const colors = Array.from(colorMap.entries());
+
+  if (colors.length > 0) {
+    selectedColorName = colors[0][0]; // Select first by default
+    elements.selectedColorLabel.textContent = selectedColorName;
+
+    colors.forEach(([name, hex]) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `color-option ${name === selectedColorName ? 'active' : ''}`;
+      btn.style.color = hex;
+      btn.setAttribute('aria-label', name);
+      btn.title = name;
+
+      btn.addEventListener('click', () => {
+        selectedColorName = name;
+        elements.selectedColorLabel.textContent = selectedColorName;
+        elements.colorContainer.querySelectorAll('.color-option').forEach(el => el.classList.remove('active'));
+        btn.classList.add('active');
+        selectedSize = null; // Reset size on color switch
+        setupSizeOptions();
+        updateButtonState();
+      });
+
+      elements.colorContainer.appendChild(btn);
+    });
+  }
+
+  setupSizeOptions();
+}
+
+/**
+ * Setup size pills based on currently selected color
+ */
+function setupSizeOptions() {
+  const variants = currentProduct.variants || [];
+  const filteredVariants = variants.filter(v => v.color_name === selectedColorName);
+
+  elements.sizeContainer.innerHTML = '';
+
+  filteredVariants.forEach(variant => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `size-pill ${variant.size === selectedSize ? 'active' : ''}`;
+    btn.textContent = variant.size;
+
+    if (variant.stock <= 0) {
+      btn.disabled = true;
+      btn.title = 'Ushbu oʻlcham tugagan';
+    } else {
+      btn.addEventListener('click', () => {
+        selectedSize = variant.size;
+        elements.sizeContainer.querySelectorAll('.size-pill').forEach(el => el.classList.remove('active'));
+        btn.classList.add('active');
+        updateButtonState(variant);
+      });
+    }
+
+    elements.sizeContainer.appendChild(btn);
+  });
+
+  updateButtonState();
+}
+
+/**
+ * Update Add to Cart button and guidance hint
+ */
+function updateButtonState(activeVariant = null) {
+  if (!selectedSize) {
+    elements.addToCartBtn.disabled = true;
+    if (elements.stickyBtn) elements.stickyBtn.disabled = true;
+    elements.actionHint.textContent = 'Iltimos, oʻlchamni tanlang';
+    elements.actionHint.className = 'action-hint';
+    return;
+  }
+
+  // Size is chosen
+  elements.addToCartBtn.disabled = false;
+  if (elements.stickyBtn) elements.stickyBtn.disabled = false;
+
+  const stock = activeVariant ? activeVariant.stock : 1;
+  elements.actionHint.textContent = `Zaxirada mavjud (${stock} dona)`;
+  elements.actionHint.className = 'action-hint has-success';
+}
+
+/**
+ * Handle Add to Cart action
+ */
+function handleAddToCart() {
+  if (!selectedSize) return;
+
+  const originalText = elements.addToCartBtn.innerHTML;
+  elements.addToCartBtn.innerHTML = 'Savatga qoʻshildi ✓';
+  elements.addToCartBtn.disabled = true;
+  if (elements.stickyBtn) {
+    elements.stickyBtn.textContent = 'Qoʻshildi ✓';
+    elements.stickyBtn.disabled = true;
+  }
+
+  setTimeout(() => {
+    elements.addToCartBtn.innerHTML = originalText;
+    elements.addToCartBtn.disabled = false;
+    if (elements.stickyBtn) {
+      elements.stickyBtn.textContent = 'Savatga solish';
+      elements.stickyBtn.disabled = false;
+    }
+  }, 2200);
+}
+
+/**
+ * Load related products
+ */
+async function loadRelated() {
+  if (!currentProduct) return;
+  const related = await getRelatedProducts(currentProduct.id, currentProduct.category, 4);
+
+  elements.relatedGrid.innerHTML = related.map(product => `
+    <article class="product-tile">
+      <a href="product.html?slug=${product.slug}" class="product-tile__image-wrapper" aria-label="${product.name}">
+        <div style="font-family: var(--font-serif); font-size: 1.125rem; color: var(--color-ink-soft);">
+          ${product.category_name}
+        </div>
+        ${product.badge ? `<span class="product-tile__badge">${product.badge}</span>` : ''}
+      </a>
+      <div class="product-tile__info">
+        <div class="product-tile__header">
+          <h3 class="product-tile__name">
+            <a href="product.html?slug=${product.slug}">${product.name}</a>
+          </h3>
+          <span class="product-tile__price">${formatPrice(product.price)}</span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+// Attach event listeners
+elements.addToCartBtn.addEventListener('click', handleAddToCart);
+if (elements.stickyBtn) {
+  elements.stickyBtn.addEventListener('click', handleAddToCart);
+}
+
+// Load product data
+loadProduct();

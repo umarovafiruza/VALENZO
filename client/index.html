@@ -27,11 +27,11 @@
 
       <!-- Desktop Navigation -->
       <nav class="site-nav" aria-label="Asosiy menyu">
-        <a href="#bestsellers" class="site-nav__link">Yangi</a>
-        <a href="#categories" class="site-nav__link">Kostyumlar</a>
-        <a href="#categories" class="site-nav__link">Koʻylaklar</a>
-        <a href="#categories" class="site-nav__link">Trikotaj</a>
-        <a href="#categories" class="site-nav__link">Ustki kiyim</a>
+        <a href="shop.html?sort=newest" class="site-nav__link">Yangi</a>
+        <a href="shop.html?category=suits" class="site-nav__link">Kostyumlar</a>
+        <a href="shop.html?category=shirts" class="site-nav__link">Koʻylaklar</a>
+        <a href="shop.html?category=knitwear" class="site-nav__link">Trikotaj</a>
+        <a href="shop.html?category=outerwear" class="site-nav__link">Ustki kiyim</a>
         <a href="#journal" class="site-nav__link">Jurnal</a>
       </nav>
 
@@ -124,7 +124,7 @@
 
         <div class="grid-3">
           <!-- Category 1: Kostyumlar -->
-          <a href="#bestsellers" class="category-tile">
+          <a href="shop.html?category=suits" class="category-tile">
             <div class="category-tile__media">
               <div class="category-tile__placeholder-text">Kostyumlar</div>
             </div>
@@ -136,7 +136,7 @@
           </a>
 
           <!-- Category 2: Ko'ylaklar -->
-          <a href="#bestsellers" class="category-tile">
+          <a href="shop.html?category=shirts" class="category-tile">
             <div class="category-tile__media">
               <div class="category-tile__placeholder-text">Koʻylaklar</div>
             </div>
@@ -148,7 +148,7 @@
           </a>
 
           <!-- Category 3: Trikotaj -->
-          <a href="#bestsellers" class="category-tile">
+          <a href="shop.html?category=knitwear" class="category-tile">
             <div class="category-tile__media">
               <div class="category-tile__placeholder-text">Trikotaj</div>
             </div>
@@ -177,86 +177,8 @@
           </a>
         </div>
 
-        <div class="grid-4">
-          <!-- Product 1 -->
-          <article class="product-tile">
-            <div class="product-tile__image-wrapper">
-              <div style="font-family: var(--font-serif); font-size: 1.125rem; color: var(--color-ink-soft);">
-                Kostyum plaseholder
-              </div>
-              <span class="product-tile__badge">Bestseller</span>
-            </div>
-            <div class="product-tile__info">
-              <div class="product-tile__header">
-                <h3 class="product-tile__name">Klassik jun kostyum</h3>
-                <span class="product-tile__price">2 450 000 soʻm</span>
-              </div>
-              <div class="product-tile__colors">
-                <span class="color-dot active" style="color: #24282F;" title="Toʻq koʻk"></span>
-                <span class="color-dot" style="color: #4A4E53;" title="Kulrang"></span>
-                <span class="color-dot" style="color: #15130F;" title="Qora"></span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Product 2 -->
-          <article class="product-tile">
-            <div class="product-tile__image-wrapper">
-              <div style="font-family: var(--font-serif); font-size: 1.125rem; color: var(--color-ink-soft);">
-                Koʻylak plaseholder
-              </div>
-              <span class="product-tile__badge">Yangi</span>
-            </div>
-            <div class="product-tile__info">
-              <div class="product-tile__header">
-                <h3 class="product-tile__name">Paxta Oxford koʻylak</h3>
-                <span class="product-tile__price">650 000 soʻm</span>
-              </div>
-              <div class="product-tile__colors">
-                <span class="color-dot active" style="color: #F8F8F8;" title="Oq"></span>
-                <span class="color-dot" style="color: #C5D4E8;" title="Havorang"></span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Product 3 -->
-          <article class="product-tile">
-            <div class="product-tile__image-wrapper">
-              <div style="font-family: var(--font-serif); font-size: 1.125rem; color: var(--color-ink-soft);">
-                Trikotaj plaseholder
-              </div>
-            </div>
-            <div class="product-tile__info">
-              <div class="product-tile__header">
-                <h3 class="product-tile__name">Merinos junli jemper</h3>
-                <span class="product-tile__price">890 000 soʻm</span>
-              </div>
-              <div class="product-tile__colors">
-                <span class="color-dot active" style="color: #373A2A;" title="Zaytun"></span>
-                <span class="color-dot" style="color: #D3C3B0;" title="Bej"></span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Product 4 -->
-          <article class="product-tile">
-            <div class="product-tile__image-wrapper">
-              <div style="font-family: var(--font-serif); font-size: 1.125rem; color: var(--color-ink-soft);">
-                Palto plaseholder
-              </div>
-              <span class="product-tile__badge">Yangi</span>
-            </div>
-            <div class="product-tile__info">
-              <div class="product-tile__header">
-                <h3 class="product-tile__name">Kashmir junli palto</h3>
-                <span class="product-tile__price">3 800 000 soʻm</span>
-              </div>
-              <div class="product-tile__colors">
-                <span class="color-dot active" style="color: #15130F;" title="Qora"></span>
-                <span class="color-dot" style="color: #4A4E53;" title="Toʻq kulrang"></span>
-              </div>
-            </div>
-          </article>
+        <div class="grid-4" id="bestsellers-grid">
+          <!-- Dynamically populated via js/pages/home.js using api.js -->
         </div>
       </div>
     </section>
@@ -416,5 +338,6 @@
   </footer>
 
   <script type="module" src="js/ui/layout.js"></script>
+  <script type="module" src="js/pages/home.js"></script>
 </body>
 </html>

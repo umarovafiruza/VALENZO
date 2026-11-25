@@ -1,0 +1,366 @@
+{
+  "categories": [
+    {
+      "id": "suits",
+      "slug": "suits",
+      "name": "Kostyumlar",
+      "description": "Italiya va Angliya junidan tikilgan ikki va bir qatorli rasmiy kostyumlar."
+    },
+    {
+      "id": "shirts",
+      "slug": "shirts",
+      "name": "Koʻylaklar",
+      "description": "Nafas oluvchi toza paxta, qulay bichim va qatʼiy yoqalar."
+    },
+    {
+      "id": "knitwear",
+      "slug": "knitwear",
+      "name": "Trikotaj",
+      "description": "Sovuq va salqin kunlar uchun yumshoq merinos va kashmir jemperlar."
+    },
+    {
+      "id": "outerwear",
+      "slug": "outerwear",
+      "name": "Ustki kiyim",
+      "description": "Vaqtdan oʻtmaydigan kashmir paltolar va mavsumiy klassik kurtkalar."
+    },
+    {
+      "id": "accessories",
+      "slug": "accessories",
+      "name": "Aksessuarlar",
+      "description": "Sof ipak galstuklar, sifatli charm kamarlar va roʻmolchalar."
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-01",
+      "slug": "klassik-jun-kostyum-navy",
+      "name": "Klassik jun kostyum",
+      "description": "Italiyaning Super 130s jun matosidan tikilgan, qulay va nafis siluetga ega ikki qismli klassik kostyum. Rasmiy uchrashuvlar va tantanalar uchun eng maqbul tanlov.",
+      "details": "100% Super 130s Italiya juni. Astar: 100% viskoza. Faqat quruq tozalash (dry clean). Dazmollash past haroratda bugʻ bilan tavsiya etiladi.",
+      "category": "suits",
+      "category_name": "Kostyumlar",
+      "price": 2450000,
+      "compare_price": 2800000,
+      "badge": "Bestseller",
+      "images": ["assets/images/suits-1.jpg"],
+      "variants": [
+        { "id": "v-01-48-blue", "size": "48", "color_name": "Toʻq koʻk", "color_hex": "#1E2738", "stock": 5 },
+        { "id": "v-01-50-blue", "size": "50", "color_name": "Toʻq koʻk", "color_hex": "#1E2738", "stock": 4 },
+        { "id": "v-01-52-blue", "size": "52", "color_name": "Toʻq koʻk", "color_hex": "#1E2738", "stock": 2 },
+        { "id": "v-01-54-blue", "size": "54", "color_name": "Toʻq koʻk", "color_hex": "#1E2738", "stock": 0 },
+        { "id": "v-01-50-grey", "size": "50", "color_name": "Kulrang", "color_hex": "#4A4E53", "stock": 3 },
+        { "id": "v-01-52-grey", "size": "52", "color_name": "Kulrang", "color_hex": "#4A4E53", "stock": 2 }
+      ]
+    },
+    {
+      "id": "prod-02",
+      "slug": "ikki-qatorli-kostyum-charcoal",
+      "name": "Ikki qatorli jun kostyum",
+      "description": "Keng lapelli va oʻtkir burchakli klassik Neapolitan bichimidagi ikki qatorli kostyum. Qatʼiyatli va oʻziga ishongan erkaklar qiyofasini yaratadi.",
+      "details": "100% nozik jun. Bemberg ipak astar. Shox tugmalar. Faqat kimyoviy tozalash.",
+      "category": "suits",
+      "category_name": "Kostyumlar",
+      "price": 2850000,
+      "compare_price": null,
+      "badge": "Yangi",
+      "images": ["assets/images/suits-2.jpg"],
+      "variants": [
+        { "id": "v-02-48-charcoal", "size": "48", "color_name": "Toʻq kulrang", "color_hex": "#2F3136", "stock": 3 },
+        { "id": "v-02-50-charcoal", "size": "50", "color_name": "Toʻq kulrang", "color_hex": "#2F3136", "stock": 4 },
+        { "id": "v-02-52-charcoal", "size": "52", "color_name": "Toʻq kulrang", "color_hex": "#2F3136", "stock": 3 }
+      ]
+    },
+    {
+      "id": "prod-03",
+      "slug": "marosim-smolkingi-black",
+      "name": "Klassik marosim smolkingi",
+      "description": "Qora shoyi lapel va bir tugmali yopilishga ega nafis kechki libos. Maxsus tadbirlar va Black Tie qoidasidagi kechalar uchun andoza.",
+      "details": "100% jun, 100% ipak shoyi lapel. Faqat quruq tozalash.",
+      "category": "suits",
+      "category_name": "Kostyumlar",
+      "price": 3400000,
+      "compare_price": null,
+      "badge": null,
+      "images": ["assets/images/suits-3.jpg"],
+      "variants": [
+        { "id": "v-03-48-black", "size": "48", "color_name": "Qora", "color_hex": "#15130F", "stock": 2 },
+        { "id": "v-03-50-black", "size": "50", "color_name": "Qora", "color_hex": "#15130F", "stock": 3 },
+        { "id": "v-03-52-black", "size": "52", "color_name": "Qora", "color_hex": "#15130F", "stock": 1 }
+      ]
+    },
+    {
+      "id": "prod-04",
+      "slug": "zigir-yozgi-kostyum-beige",
+      "name": "Zigʻir yozgi yengil kostyum",
+      "description": "Yozgi issiq kunlar uchun yengil va nafas oluvchi sof zigʻir matoli astarsiz kostyum. Tinch va erkin klassika.",
+      "details": "100% Irlandiya zigʻir matosi (Linen). Nozik qoʻl mehnati bilan tikilgan.",
+      "category": "suits",
+      "category_name": "Kostyumlar",
+      "price": 2100000,
+      "compare_price": null,
+      "badge": null,
+      "images": ["assets/images/suits-4.jpg"],
+      "variants": [
+        { "id": "v-04-48-beige", "size": "48", "color_name": "Qumrang bej", "color_hex": "#D8CFBC", "stock": 4 },
+        { "id": "v-04-50-beige", "size": "50", "color_name": "Qumrang bej", "color_hex": "#D8CFBC", "stock": 5 },
+        { "id": "v-04-52-beige", "size": "52", "color_name": "Qumrang bej", "color_hex": "#D8CFBC", "stock": 2 }
+      ]
+    },
+    {
+      "id": "prod-05",
+      "slug": "paxta-oxford-koylak-white",
+      "name": "Paxta Oxford koʻylak",
+      "description": "Zich toʻqilgan 100% Misr paxtasidan tayyorlangan klassik oq koʻylak. Qatʼiy yoqa shakli va tabiiy marvarid tugmalar.",
+      "details": "100% uzun tolali Misr paxtasi. 40°C da mashinada nozik yuvish.",
+      "category": "shirts",
+      "category_name": "Koʻylaklar",
+      "price": 650000,
+      "compare_price": null,
+      "badge": "Bestseller",
+      "images": ["assets/images/shirts-1.jpg"],
+      "variants": [
+        { "id": "v-05-39-white", "size": "39", "color_name": "Oq", "color_hex": "#FDFCFA", "stock": 8 },
+        { "id": "v-05-40-white", "size": "40", "color_name": "Oq", "color_hex": "#FDFCFA", "stock": 6 },
+        { "id": "v-05-41-white", "size": "41", "color_name": "Oq", "color_hex": "#FDFCFA", "stock": 7 },
+        { "id": "v-05-42-white", "size": "42", "color_name": "Oq", "color_hex": "#FDFCFA", "stock": 4 }
+      ]
+    },
+    {
+      "id": "prod-06",
+      "slug": "havorang-chiziqli-biznes-koylak",
+      "name": "Chiziqli biznes koʻylak",
+      "description": "Nozik koʻk-oq chiziqli naqshga ega rasmiy koʻylak. Kostyum va bir tusli galstuklar bilan mukammal uygʻunlashadi.",
+      "details": "100% paxta Poplin toʻqimasi. Ajin tushishiga chidamli ishlov berilgan.",
+      "category": "shirts",
+      "category_name": "Koʻylaklar",
+      "price": 690000,
+      "compare_price": null,
+      "badge": null,
+      "images": ["assets/images/shirts-2.jpg"],
+      "variants": [
+        { "id": "v-06-39-blue", "size": "39", "color_name": "Havorang", "color_hex": "#BDD3E8", "stock": 5 },
+        { "id": "v-06-40-blue", "size": "40", "color_name": "Havorang", "color_hex": "#BDD3E8", "stock": 5 },
+        { "id": "v-06-41-blue", "size": "41", "color_name": "Havorang", "color_hex": "#BDD3E8", "stock": 3 },
+        { "id": "v-06-42-blue", "size": "42", "color_name": "Havorang", "color_hex": "#BDD3E8", "stock": 2 }
+      ]
+    },
+    {
+      "id": "prod-07",
+      "slug": "fransuz-manjetli-oq-koylak",
+      "name": "Fransuz manjetli oq koʻylak",
+      "description": "Zaponkalar uchun moʻljallangan ikki qavatli manjetga ega tantanavor koʻylak. Smolking va rasmiy kostyumlar uchun ajralmas hamroh.",
+      "details": "100% ikki qavatli buramali paxta (2-ply). Zaponkalar alohida sotiladi.",
+      "category": "shirts",
+      "category_name": "Koʻylaklar",
+      "price": 780000,
+      "compare_price": null,
+      "badge": null,
+      "images": ["assets/images/shirts-3.jpg"],
+      "variants": [
+        { "id": "v-07-39-white", "size": "39", "color_name": "Oq", "color_hex": "#FFFFFF", "stock": 4 },
+        { "id": "v-07-40-white", "size": "40", "color_name": "Oq", "color_hex": "#FFFFFF", "stock": 4 },
+        { "id": "v-07-41-white", "size": "41", "color_name": "Oq", "color_hex": "#FFFFFF", "stock": 2 }
+      ]
+    },
+    {
+      "id": "prod-08",
+      "slug": "zigir-yozgi-koylak-olive",
+      "name": "Zaytun rangli zigʻir koʻylak",
+      "description": "Erkin yoqali (Camp collar), dam olish kunlari va norasmiy tadbirlar uchun oʻta yengil tabiiy zigʻir koʻylak.",
+      "details": "100% yumshatilgan tabiiy zigʻir. Dazmollamasdan tabiiy burishgan holatda kiyish mumkin.",
+      "category": "shirts",
+      "category_name": "Koʻylaklar",
+      "price": 620000,
+      "compare_price": null,
+      "badge": "Yangi",
+      "images": ["assets/images/shirts-4.jpg"],
+      "variants": [
+        { "id": "v-08-m-olive", "size": "M", "color_name": "Zaytun", "color_hex": "#474D38", "stock": 6 },
+        { "id": "v-08-l-olive", "size": "L", "color_name": "Zaytun", "color_hex": "#474D38", "stock": 5 },
+        { "id": "v-08-xl-olive", "size": "XL", "color_name": "Zaytun", "color_hex": "#474D38", "stock": 3 }
+      ]
+    },
+    {
+      "id": "prod-09",
+      "slug": "merinos-junli-jemper-navy",
+      "name": "Merinos junli jemper",
+      "description": "Avstraliya merinos junidan toʻqilgan nozik va iliq trikotaj jemper. Koʻylak ustidan kiyish uchun yoqa oʻlchami maxsus moslashtirilgan.",
+      "details": "100% Extra-fine Merinos juni. Qoʻlda yoki jun dasturida 30°C da yuvish.",
+      "category": "knitwear",
+      "category_name": "Trikotaj",
+      "price": 890000,
+      "compare_price": null,
+      "badge": null,
+      "images": ["assets/images/knitwear-1.jpg"],
+      "variants": [
+        { "id": "v-09-m-navy", "size": "M", "color_name": "Toʻq koʻk", "color_hex": "#1B2232", "stock": 5 },
+        { "id": "v-09-l-navy", "size": "L", "color_name": "Toʻq koʻk", "color_hex": "#1B2232", "stock": 6 },
+        { "id": "v-09-xl-navy", "size": "XL", "color_name": "Toʻq koʻk", "color_hex": "#1B2232", "stock": 4 },
+        { "id": "v-09-l-olive", "size": "L", "color_name": "Zaytun", "color_hex": "#3A3E2C", "stock": 3 }
+      ]
+    },
+    {
+      "id": "prod-10",
+      "slug": "kashmir-matoli-vodolazka-black",
+      "name": "Kashmir matoli vodolazka",
+      "description": "Moʻgʻuliston kashmiridan tikilgan yumshoq va zich baland yoqali vodolazka. Kostyum ostidan qish mavsumida oʻzgacha aristokratik kayfiyat beradi.",
+      "details": "100% ikki qatlamli kashmir. Quruq tozalash yoki maxsus kashmir shampuni bilan qoʻlda yuvish.",
+      "category": "knitwear",
+      "category_name": "Trikotaj",
+      "price": 1450000,
+      "compare_price": 1700000,
+      "badge": "Bestseller",
+      "images": ["assets/images/knitwear-2.jpg"],
+      "variants": [
+        { "id": "v-10-s-black", "size": "S", "color_name": "Qora", "color_hex": "#15130F", "stock": 2 },
+        { "id": "v-10-m-black", "size": "M", "color_name": "Qora", "color_hex": "#15130F", "stock": 4 },
+        { "id": "v-10-l-black", "size": "L", "color_name": "Qora", "color_hex": "#15130F", "stock": 3 },
+        { "id": "v-10-xl-black", "size": "XL", "color_name": "Qora", "color_hex": "#15130F", "stock": 1 }
+      ]
+    },
+    {
+      "id": "prod-11",
+      "slug": "shol-yoqali-jun-kardigan-grey",
+      "name": "Shol yoqali qalin kardigan",
+      "description": "Qalin toʻqilgan tabiiy jun kardigan. Keng shol yoqasi va charm tugmalari bilan dam olish va sayr kunlari uchun qulay.",
+      "details": "85% merinos juni, 15% kashmir. Oʻta issiq va yumshoq.",
+      "category": "knitwear",
+      "category_name": "Trikotaj",
+      "price": 1250000,
+      "compare_price": null,
+      "badge": null,
+      "images": ["assets/images/knitwear-3.jpg"],
+      "variants": [
+        { "id": "v-11-m-grey", "size": "M", "color_name": "Mavhum kulrang", "color_hex": "#5A5D64", "stock": 3 },
+        { "id": "v-11-l-grey", "size": "L", "color_name": "Mavhum kulrang", "color_hex": "#5A5D64", "stock": 4 },
+        { "id": "v-11-xl-grey", "size": "XL", "color_name": "Mavhum kulrang", "color_hex": "#5A5D64", "stock": 2 }
+      ]
+    },
+    {
+      "id": "prod-12",
+      "slug": "polo-yoqali-ipak-trikotaj-beige",
+      "name": "Polo yoqali ipak-trikotaj",
+      "description": "Ipak va nozik paxta aralashmasidan tayyorlangan nafis trikotaj polo. Yengil yozgi shimlarga ideal mos tushadi.",
+      "details": "55% ipak, 45% paxta. Nozik yuvish tavsiya etiladi.",
+      "category": "knitwear",
+      "category_name": "Trikotaj",
+      "price": 790000,
+      "compare_price": null,
+      "badge": "Yangi",
+      "images": ["assets/images/knitwear-4.jpg"],
+      "variants": [
+        { "id": "v-12-m-beige", "size": "M", "color_name": "Iliq bej", "color_hex": "#CFC7B7", "stock": 4 },
+        { "id": "v-12-l-beige", "size": "L", "color_name": "Iliq bej", "color_hex": "#CFC7B7", "stock": 5 },
+        { "id": "v-12-xl-beige", "size": "XL", "color_name": "Iliq bej", "color_hex": "#CFC7B7", "stock": 3 }
+      ]
+    },
+    {
+      "id": "prod-13",
+      "slug": "kashmir-junli-palto-black",
+      "name": "Kashmir junli klassik palto",
+      "description": "Erkaklar shkafiga doimiy qiymat qoʻshadigan bittalik tugmali uzun qora palto. Qishki shamoldan ishonchli himoya va oʻzgacha hashamat.",
+      "details": "90% nozik jun, 10% kashmir. 100% kupro astar. Faqat professional quruq tozalash.",
+      "category": "outerwear",
+      "category_name": "Ustki kiyim",
+      "price": 3800000,
+      "compare_price": 4200000,
+      "badge": "Bestseller",
+      "images": ["assets/images/outerwear-1.jpg"],
+      "variants": [
+        { "id": "v-13-48-black", "size": "48", "color_name": "Qora", "color_hex": "#15130F", "stock": 3 },
+        { "id": "v-13-50-black", "size": "50", "color_name": "Qora", "color_hex": "#15130F", "stock": 4 },
+        { "id": "v-13-52-black", "size": "52", "color_name": "Qora", "color_hex": "#15130F", "stock": 2 },
+        { "id": "v-13-54-black", "size": "54", "color_name": "Qora", "color_hex": "#15130F", "stock": 1 }
+      ]
+    },
+    {
+      "id": "prod-14",
+      "slug": "ikki-qatorli-trench-palto-beige",
+      "name": "Ikki qatorli klassik trench",
+      "description": "Yomgʻir va shamolga chidamli Gabardin matosidan tikilgan Britaniya uslubidagi kamarli trench palto.",
+      "details": "100% suv oʻtkazmaydigan ishlov berilgan paxta Gabardin. Shox tugmalar va kamar tokasi.",
+      "category": "outerwear",
+      "category_name": "Ustki kiyim",
+      "price": 2950000,
+      "compare_price": null,
+      "badge": null,
+      "images": ["assets/images/outerwear-2.jpg"],
+      "variants": [
+        { "id": "v-14-48-beige", "size": "48", "color_name": "Klassik bej", "color_hex": "#CBBFAB", "stock": 3 },
+        { "id": "v-14-50-beige", "size": "50", "color_name": "Klassik bej", "color_hex": "#CBBFAB", "stock": 4 },
+        { "id": "v-14-52-beige", "size": "52", "color_name": "Klassik bej", "color_hex": "#CBBFAB", "stock": 2 }
+      ]
+    },
+    {
+      "id": "prod-15",
+      "slug": "chesterfield-palto-charcoal",
+      "name": "Chesterfield jun palto",
+      "description": "Baxmal yoqali, qatʼiy siluetga ega anʼanaviy ingliz Chesterfield paltosi. Biznes va rasmiy garderob uchun oliy namuna.",
+      "details": "100% Melange jun, paxta baxmal yoqa. Astar: 100% viskoza.",
+      "category": "outerwear",
+      "category_name": "Ustki kiyim",
+      "price": 3600000,
+      "compare_price": null,
+      "badge": "Yangi",
+      "images": ["assets/images/outerwear-3.jpg"],
+      "variants": [
+        { "id": "v-15-48-charcoal", "size": "48", "color_name": "Toʻq kulrang", "color_hex": "#35383E", "stock": 3 },
+        { "id": "v-15-50-charcoal", "size": "50", "color_name": "Toʻq kulrang", "color_hex": "#35383E", "stock": 3 },
+        { "id": "v-15-52-charcoal", "size": "52", "color_name": "Toʻq kulrang", "color_hex": "#35383E", "stock": 2 }
+      ]
+    },
+    {
+      "id": "prod-16",
+      "slug": "ipak-grenadine-galstuk-navy",
+      "name": "Ipak Grenadine galstuk",
+      "description": "Italiyaning Komo koʻli boʻyida qadimiy yogʻoch dastgohlarda toʻqilgan xos teksturali Grenadine ipak galstugi.",
+      "details": "100% Komo ipak. Kengligi: 8 sm. Qoʻlda tikilgan.",
+      "category": "accessories",
+      "category_name": "Aksessuarlar",
+      "price": 420000,
+      "compare_price": null,
+      "badge": "Bestseller",
+      "images": ["assets/images/accessories-1.jpg"],
+      "variants": [
+        { "id": "v-16-one-navy", "size": "Standart", "color_name": "Toʻq koʻk", "color_hex": "#1B2436", "stock": 10 },
+        { "id": "v-16-one-bordeaux", "size": "Standart", "color_name": "Bordo", "color_hex": "#5B1E28", "stock": 8 }
+      ]
+    },
+    {
+      "id": "prod-17",
+      "slug": "tabiiy-charm-kamar-black",
+      "name": "Klassik tabiiy charm kamar",
+      "description": "Oʻsimlik moddalari bilan oshlangan sifatli buzoq terisidan ishlangan, kumushrang tekis tokali rasmiy kamar.",
+      "details": "100% toʻliq donli buzoq terisi (Full-grain leather). Kengligi: 3.2 sm.",
+      "category": "accessories",
+      "category_name": "Aksessuarlar",
+      "price": 490000,
+      "compare_price": null,
+      "badge": null,
+      "images": ["assets/images/accessories-2.jpg"],
+      "variants": [
+        { "id": "v-17-90-black", "size": "90 sm", "color_name": "Qora", "color_hex": "#15130F", "stock": 6 },
+        { "id": "v-17-100-black", "size": "100 sm", "color_name": "Qora", "color_hex": "#15130F", "stock": 5 },
+        { "id": "v-17-110-black", "size": "110 sm", "color_name": "Qora", "color_hex": "#15130F", "stock": 4 }
+      ]
+    },
+    {
+      "id": "prod-18",
+      "slug": "kashmir-aralash-sharf-grey",
+      "name": "Kashmir aralashmali jun sharf",
+      "description": "Kuz-qish mavsumida palto va kurtkalar bilan mukammal uygʻunlashadigan, qulay va yengil sharf.",
+      "details": "70% jun, 30% kashmir. Oʻlchami: 180 × 35 sm. Italiyada ishlab chiqarilgan.",
+      "category": "accessories",
+      "category_name": "Aksessuarlar",
+      "price": 580000,
+      "compare_price": null,
+      "badge": null,
+      "images": ["assets/images/accessories-3.jpg"],
+      "variants": [
+        { "id": "v-18-one-grey", "size": "Standart", "color_name": "Kulrang melanj", "color_hex": "#6D7076", "stock": 7 },
+        { "id": "v-18-one-olive", "size": "Standart", "color_name": "Zaytun", "color_hex": "#434730", "stock": 5 }
+      ]
+    }
+  ]
+}
