@@ -52,6 +52,11 @@ async function loadBestsellers() {
     }).join('');
   } catch (err) {
     console.error('Failed to load bestsellers on homepage:', err);
+    container.innerHTML = `
+      <p style="grid-column: 1 / -1; color: var(--color-error);">
+        Mahsulotlarni yuklab boʻlmadi. Sahifani yangilab koʻring.
+      </p>
+    `;
   }
 }
 

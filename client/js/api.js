@@ -1,29 +1,48 @@
 /**
  * api.js — Central Data & API Layer
  * All pages interact with data ONLY through this module.
- * Currently reads from data/products.json & localStorage; later seamlessly connects to backend API.
+ * Connected to real backend API endpoints (/api/*) with uniform error handling.
  */
 
 import { CONFIG } from './config.js';
 
 const ORDERS_STORAGE_KEY = 'store_orders_v1';
-let cachedData = null;
+let lastProductRelatedCache = new Map();
 
-async function loadData() {
-  if (cachedData) {
-    return cachedData;
-  }
+/**
+ * Shared fetch wrapper returning parsed JSON data or throwing user-friendly Error
+ * @param {string} url
+ * @param {RequestInit} [options]
+ */
+async function requestApi(url, options = {}) {
+  let response;
   try {
-    const res = await fetch('/data/products.json');
-    if (!res.ok) {
-      throw new Error(`Failed to load data: ${res.status}`);
-    }
-    cachedData = await res.json();
-    return cachedData;
-  } catch (err) {
-    console.error('API Error: Unable to fetch products.json', err);
-    return { categories: [], products: [] };
+    response = await fetch(url, {
+      headers: {
+        'Accept': 'application/json',
+        ...(options.headers || {})
+      },
+      ...options
+    });
+  } catch (networkErr) {
+    throw new Error('Server bilan aloqa oʻrnatib boʻlmadi. Internet yoki server holatini tekshiring.');
   }
+
+  let payload = null;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new Error('Serverdan notoʻgʻri javob keldi.');
+  }
+
+  if (!response.ok || !payload?.ok) {
+    const err = new Error(payload?.error?.message || `Soʻrov xatoligi (${response.status})`);
+    err.status = response.status;
+    err.code = payload?.error?.code || 'API_ERROR';
+    throw err;
+  }
+
+  return payload.data;
 }
 
 /**
@@ -31,7 +50,7 @@ async function loadData() {
  * @returns {Promise<Array>}
  */
 export async function getCategories() {
-  const data = await loadData();
+  const data = await requestApi('/api/categories');
   return data.categories || [];
 }
 
@@ -41,58 +60,20 @@ export async function getCategories() {
  * @returns {Promise<{ products: Array, total: number }>}
  */
 export async function getProducts(params = {}) {
-  const data = await loadData();
-  let items = [...(data.products || [])];
+  const searchParams = new URLSearchParams();
+  if (params.category && params.category !== 'all') searchParams.set('category', params.category);
+  if (params.sort) searchParams.set('sort', params.sort);
+  if (params.search && params.search.trim()) searchParams.set('search', params.search.trim());
+  if (params.badge) searchParams.set('badge', params.badge);
+  if (typeof params.limit === 'number') searchParams.set('limit', String(params.limit));
+  if (typeof params.offset === 'number') searchParams.set('offset', String(params.offset));
 
-  // 1. Filter by category
-  if (params.category && params.category !== 'all') {
-    items = items.filter(p => p.category === params.category || p.category_name?.toLowerCase() === params.category.toLowerCase());
-  }
-
-  // 2. Filter by search query
-  if (params.search && params.search.trim()) {
-    const q = params.search.trim().toLowerCase();
-    items = items.filter(p => 
-      p.name.toLowerCase().includes(q) || 
-      p.description.toLowerCase().includes(q)
-    );
-  }
-
-  // 3. Filter by badge
-  if (params.badge) {
-    items = items.filter(p => p.badge && p.badge.toLowerCase() === params.badge.toLowerCase());
-  }
-
-  // 4. Sorting
-  if (params.sort) {
-    switch (params.sort) {
-      case 'price-asc':
-        items.sort((a, b) => a.price - b.price);
-        break;
-      case 'price-desc':
-        items.sort((a, b) => b.price - a.price);
-        break;
-      case 'name-asc':
-        items.sort((a, b) => a.name.localeCompare(b.name, 'uz'));
-        break;
-      case 'newest':
-      default:
-        // By default keeps order or prioritizes "Yangi"
-        items.sort((a, b) => (b.badge === 'Yangi' ? 1 : 0) - (a.badge === 'Yangi' ? 1 : 0));
-        break;
-    }
-  }
-
-  const total = items.length;
-
-  // 5. Pagination
-  if (typeof params.offset === 'number' && typeof params.limit === 'number') {
-    items = items.slice(params.offset, params.offset + params.limit);
-  } else if (typeof params.limit === 'number') {
-    items = items.slice(0, params.limit);
-  }
-
-  return { products: items, total };
+  const qs = searchParams.toString();
+  const data = await requestApi(`/api/products${qs ? `?${qs}` : ''}`);
+  return {
+    products: data.products || [],
+    total: typeof data.total === 'number' ? data.total : (data.products || []).length
+  };
 }
 
 /**
@@ -102,9 +83,18 @@ export async function getProducts(params = {}) {
  */
 export async function getProductBySlug(slug) {
   if (!slug) return null;
-  const data = await loadData();
-  const product = data.products.find(p => p.slug === slug);
-  return product || null;
+  try {
+    const data = await requestApi(`/api/products/${encodeURIComponent(slug)}`);
+    if (data.product && Array.isArray(data.related)) {
+      lastProductRelatedCache.set(data.product.id, data.related);
+    }
+    return data.product || null;
+  } catch (err) {
+    if (err.status === 404) {
+      return null;
+    }
+    throw err;
+  }
 }
 
 /**
@@ -115,13 +105,11 @@ export async function getProductBySlug(slug) {
  * @returns {Promise<Array>}
  */
 export async function getRelatedProducts(currentProductId, category, limit = 4) {
-  const data = await loadData();
-  let related = data.products.filter(p => p.category === category && p.id !== currentProductId);
-  if (related.length < limit) {
-    const others = data.products.filter(p => p.id !== currentProductId && !related.includes(p));
-    related = related.concat(others);
+  if (lastProductRelatedCache.has(currentProductId)) {
+    return lastProductRelatedCache.get(currentProductId).slice(0, limit);
   }
-  return related.slice(0, limit);
+  const { products } = await getProducts({ category, limit: limit + 1 });
+  return products.filter(p => p.id !== currentProductId).slice(0, limit);
 }
 
 /**
@@ -138,7 +126,7 @@ function generateOrderNumber() {
 }
 
 /**
- * Read saved orders from localStorage
+ * Read saved orders from localStorage (will move to server DB in Step 10)
  * @returns {Array}
  */
 export function getOrders() {
@@ -166,6 +154,7 @@ export async function getOrderByNumber(orderNumber) {
 
 /**
  * Create and persist a new order following ProjectContex.md Section 7 schema
+ * Verifies authoritative prices from backend API before persisting.
  * @param {Object} payload - { customer_name, phone, email, city, address, note, payment_method, items }
  * @returns {Promise<{ ok: boolean, order?: Object, message?: string }>}
  */
@@ -188,8 +177,14 @@ export async function createOrder(payload) {
     };
   }
 
-  const catalog = await loadData();
-  const catalogProducts = catalog.products || [];
+  let catalogProducts = [];
+  try {
+    const res = await getProducts();
+    catalogProducts = res.products || [];
+  } catch {
+    catalogProducts = [];
+  }
+
   const orderId = `ord-${Date.now()}`;
   const orderNumber = generateOrderNumber();
 

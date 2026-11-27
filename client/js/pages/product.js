@@ -47,7 +47,18 @@ function getSlug() {
  */
 async function loadProduct() {
   const slug = getSlug();
-  currentProduct = await getProductBySlug(slug);
+  try {
+    currentProduct = await getProductBySlug(slug);
+  } catch (err) {
+    elements.container.innerHTML = `
+      <div style="grid-column: 1 / -1; padding: var(--space-96) 0; text-align: center;">
+        <h2 style="font-size: 2rem; margin-bottom: var(--space-16);">Maʼlumotlarni yuklab boʻlmadi</h2>
+        <p style="margin: 0 auto var(--space-24);">${err.message || 'Server bilan bogʻlanishda xatolik yuz berdi.'}</p>
+        <a href="shop.html" class="btn">Katalogga qaytish <span class="btn__arrow">→</span></a>
+      </div>
+    `;
+    return;
+  }
 
   if (!currentProduct) {
     elements.container.innerHTML = `

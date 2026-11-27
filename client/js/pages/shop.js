@@ -151,22 +151,32 @@ async function loadAndRenderProducts() {
   elements.emptyState.style.display = 'none';
   elements.grid.style.display = 'grid';
 
-  const { products, total } = await getProducts({
-    category: currentParams.category,
-    sort: currentParams.sort,
-    search: currentParams.search
-  });
+  try {
+    const { products, total } = await getProducts({
+      category: currentParams.category,
+      sort: currentParams.sort,
+      search: currentParams.search
+    });
 
-  elements.count.textContent = `${total} ta mahsulot`;
-  await updateCategoryHeader();
+    elements.count.textContent = `${total} ta mahsulot`;
+    await updateCategoryHeader();
 
-  if (products.length === 0) {
+    if (products.length === 0) {
+      elements.grid.style.display = 'none';
+      elements.emptyState.style.display = 'flex';
+      return;
+    }
+
+    elements.grid.innerHTML = products.map(createProductTileHTML).join('');
+  } catch (err) {
+    elements.count.textContent = 'Xatolik';
     elements.grid.style.display = 'none';
     elements.emptyState.style.display = 'flex';
-    return;
+    const titleEl = elements.emptyState.querySelector('.shop-empty__title');
+    const descEl = elements.emptyState.querySelector('.shop-empty__desc');
+    if (titleEl) titleEl.textContent = 'Maʼlumotlarni yuklab boʻlmadi';
+    if (descEl) descEl.textContent = err.message || 'Server bilan bogʻlanishda xatolik yuz berdi.';
   }
-
-  elements.grid.innerHTML = products.map(createProductTileHTML).join('');
 }
 
 /**
