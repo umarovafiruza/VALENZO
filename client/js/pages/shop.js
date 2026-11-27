@@ -55,10 +55,11 @@ function updateURL() {
  * Sync UI controls with current params
  */
 function syncControls() {
-  // Highlight active category link in header navigation
+  // Highlight matching link in top header nav
   document.querySelectorAll('.site-nav__link').forEach(link => {
     const href = link.getAttribute('href') || '';
-    const linkCat = new URLSearchParams(href.split('?')[1] || '').get('category') || 'all';
+    const linkParams = new URLSearchParams(href.split('?')[1] || '');
+    const linkCat = linkParams.get('category') || 'all';
     link.classList.toggle('active', linkCat === currentParams.category);
   });
 
