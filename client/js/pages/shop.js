@@ -19,7 +19,6 @@ const elements = {
   title: document.getElementById('catalog-title'),
   desc: document.getElementById('catalog-desc'),
   sortSelect: document.getElementById('sort-by'),
-  tabsContainer: document.getElementById('category-tabs'),
   resetBtn: document.getElementById('reset-filters-btn')
 };
 
@@ -56,15 +55,11 @@ function updateURL() {
  * Sync UI controls with current params
  */
 function syncControls() {
-  // Category tabs
-  const tabs = elements.tabsContainer.querySelectorAll('.category-tab');
-  tabs.forEach(tab => {
-    const cat = tab.getAttribute('data-category');
-    if (cat === currentParams.category) {
-      tab.classList.add('active');
-    } else {
-      tab.classList.remove('active');
-    }
+  // Highlight active category link in header navigation
+  document.querySelectorAll('.site-nav__link').forEach(link => {
+    const href = link.getAttribute('href') || '';
+    const linkCat = new URLSearchParams(href.split('?')[1] || '').get('category') || 'all';
+    link.classList.toggle('active', linkCat === currentParams.category);
   });
 
   // Sort select
@@ -183,19 +178,6 @@ async function loadAndRenderProducts() {
  * Attach event listeners
  */
 function initEvents() {
-  // Category tabs click
-  elements.tabsContainer.addEventListener('click', (e) => {
-    const tab = e.target.closest('.category-tab');
-    if (!tab) return;
-    const cat = tab.getAttribute('data-category');
-    if (cat === currentParams.category) return;
-
-    currentParams.category = cat;
-    syncControls();
-    updateURL();
-    loadAndRenderProducts();
-  });
-
   // Sort select change
   elements.sortSelect.addEventListener('change', (e) => {
     currentParams.sort = e.target.value;
