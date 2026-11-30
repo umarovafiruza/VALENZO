@@ -6,13 +6,16 @@
 
 import { CONFIG } from '../config.js';
 import { getTotals } from '../cart.js';
+import { getCurrentUser } from '../api.js';
 import { initCartDrawer, openCartDrawer } from './cart-drawer.js';
 import { initAnimations } from './animations.js';
 
 export function initLayout() {
   injectBrandNames();
+  initDesktopUtilityMenu();
   initMobileMenu();
   initHeaderCart();
+  initHeaderAuth();
   initCartDrawer();
   initNewsletterForms();
   initAnimations();
@@ -41,12 +44,45 @@ export function injectBrandNames() {
 }
 
 /**
+ * Moves Qidiruv / Aloqa / Kirish out of the desktop top bar into the fullscreen burger menu,
+ * leaving only Savat (0) · Menyu in .site-utility.
+ */
+function initDesktopUtilityMenu() {
+  const desktopUtility = document.querySelector('.site-utility');
+  if (!desktopUtility) return;
+
+  const cartTrigger = desktopUtility.querySelector('[data-cart-trigger]')
+    || Array.from(desktopUtility.querySelectorAll('.site-utility__link')).find(
+      el => el.textContent.trim().toLowerCase().startsWith('savat')
+    );
+
+  desktopUtility.innerHTML = '';
+
+  if (cartTrigger) {
+    desktopUtility.appendChild(cartTrigger);
+    const divider = document.createElement('span');
+    divider.className = 'site-utility__divider';
+    divider.textContent = '·';
+    desktopUtility.appendChild(divider);
+  }
+
+  const menuBtn = document.createElement('button');
+  menuBtn.type = 'button';
+  menuBtn.className = 'site-utility__link site-utility__menu-btn';
+  menuBtn.setAttribute('data-action', 'toggle-mobile-menu');
+  menuBtn.setAttribute('aria-label', 'Menyuni ochish');
+  menuBtn.textContent = 'Menyu';
+  desktopUtility.appendChild(menuBtn);
+}
+
+/**
  * Initializes mobile navigation modal open/close, 3D wheel (koleso) rotation, hover sync, and keyboard accessibility
  */
 export function initMobileMenu() {
-  const toggleBtn = document.querySelector('[data-action="toggle-mobile-menu"]');
+  const toggleBtns = Array.from(document.querySelectorAll('[data-action="toggle-mobile-menu"]'));
   const closeBtn = document.querySelector('[data-action="close-mobile-menu"]');
   const modal = document.querySelector('.mobile-menu-modal');
+  let lastOpener = null;
 
   if (!modal) return;
 
@@ -165,7 +201,8 @@ export function initMobileMenu() {
     return matchIdx >= 0 ? matchIdx : 0;
   }
 
-  function openMenu() {
+  function openMenu(opener = null) {
+    lastOpener = opener;
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -185,14 +222,14 @@ export function initMobileMenu() {
       cancelAnimationFrame(wheelRafId);
       wheelRafId = null;
     }
-    if (toggleBtn && typeof toggleBtn.focus === 'function') {
-      toggleBtn.focus();
+    if (lastOpener && typeof lastOpener.focus === 'function') {
+      lastOpener.focus();
     }
   }
 
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', openMenu);
-  }
+  toggleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => openMenu(btn));
+  });
 
   if (closeBtn) {
     closeBtn.addEventListener('click', closeMenu);
@@ -291,6 +328,47 @@ export function initHeaderCart() {
   document.addEventListener('cart:changed', (e) => {
     const count = e.detail?.totals?.itemCount ?? getTotals().itemCount;
     updateHeaderCartCount(count);
+  });
+}
+
+/**
+ * Ensures header & mobile menu have an auth link ("Kirish" <-> "Hisob")
+ * and syncs it with GET /api/auth/me
+ */
+function initHeaderAuth() {
+  const mobileFooter = document.querySelector('.mobile-menu-modal__footer');
+  if (mobileFooter && !mobileFooter.querySelector('[data-auth-link]')) {
+    const authLink = document.createElement('a');
+    authLink.href = CONFIG.PATHS.LOGIN;
+    authLink.setAttribute('data-auth-link', '');
+    authLink.textContent = 'Kirish';
+
+    const sep = document.createElement('span');
+    sep.textContent = '·';
+
+    mobileFooter.appendChild(sep);
+    mobileFooter.appendChild(authLink);
+  }
+
+  const syncAuthLinks = async (providedUser) => {
+    const user = providedUser !== undefined ? providedUser : await getCurrentUser();
+    document.querySelectorAll('[data-auth-link]').forEach((el) => {
+      if (user) {
+        el.href = CONFIG.PATHS.ACCOUNT;
+        el.textContent = 'Hisob';
+        el.setAttribute('aria-label', `Shaxsiy hisob (${user.name})`);
+      } else {
+        el.href = CONFIG.PATHS.LOGIN;
+        el.textContent = 'Kirish';
+        el.setAttribute('aria-label', 'Tizimga kirish');
+      }
+    });
+  };
+
+  syncAuthLinks();
+
+  document.addEventListener('auth:changed', (e) => {
+    syncAuthLinks(e.detail?.user ?? null);
   });
 }
 

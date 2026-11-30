@@ -6,7 +6,7 @@
 
 import { CONFIG } from './config.js';
 
-const ORDERS_STORAGE_KEY = 'store_orders_v1';
+const LAST_ORDER_SESSION_KEY = 'valenzo_last_order_v1';
 let lastProductRelatedCache = new Map();
 
 /**
@@ -18,6 +18,7 @@ async function requestApi(url, options = {}) {
   let response;
   try {
     response = await fetch(url, {
+      credentials: 'same-origin',
       headers: {
         'Accept': 'application/json',
         ...(options.headers || {})
@@ -113,48 +114,36 @@ export async function getRelatedProducts(currentProductId, category, limit = 4) 
 }
 
 /**
- * Generate order number in ORD-YYYYMMDD-XXXX format
- * @returns {string}
- */
-function generateOrderNumber() {
-  const now = new Date();
-  const yyyy = now.getFullYear();
-  const mm = String(now.getMonth() + 1).padStart(2, '0');
-  const dd = String(now.getDate()).padStart(2, '0');
-  const rand = String(Math.floor(1000 + Math.random() * 9000));
-  return `ORD-${yyyy}${mm}${dd}-${rand}`;
-}
-
-/**
- * Read saved orders from localStorage (will move to server DB in Step 10)
- * @returns {Array}
- */
-export function getOrders() {
-  try {
-    const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (err) {
-    console.error('Orders read error:', err);
-    return [];
-  }
-}
-
-/**
- * Find an order by its order number (e.g. ORD-20261125-4821)
+ * Find an order by its order number (from sessionStorage for guest checkout or server API for logged-in user)
  * @param {string} orderNumber
  * @returns {Promise<Object|null>}
  */
 export async function getOrderByNumber(orderNumber) {
   if (!orderNumber) return null;
-  const orders = getOrders();
-  return orders.find(o => o.number === orderNumber) || null;
+
+  try {
+    const raw = sessionStorage.getItem(LAST_ORDER_SESSION_KEY);
+    if (raw) {
+      const cached = JSON.parse(raw);
+      if (cached && cached.number === orderNumber) {
+        return cached;
+      }
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+
+  try {
+    const data = await requestApi(`/api/orders/${encodeURIComponent(orderNumber)}`);
+    return data.order || null;
+  } catch {
+    return null;
+  }
 }
 
 /**
- * Create and persist a new order following ProjectContex.md Section 7 schema
- * Verifies authoritative prices from backend API before persisting.
+ * Create and persist a new order on the server.
+ * Server recalculates prices and verifies stock atomically.
  * @param {Object} payload - { customer_name, phone, email, city, address, note, payment_method, items }
  * @returns {Promise<{ ok: boolean, order?: Object, message?: string }>}
  */
@@ -177,75 +166,173 @@ export async function createOrder(payload) {
     };
   }
 
-  let catalogProducts = [];
   try {
-    const res = await getProducts();
-    catalogProducts = res.products || [];
-  } catch {
-    catalogProducts = [];
-  }
+    const data = await requestApi('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customer_name: customer_name.trim(),
+        phone: phone.trim(),
+        email: email && email.trim() ? email.trim() : null,
+        city: city ? city.trim() : '',
+        address: address.trim(),
+        note: note ? note.trim() : '',
+        payment_method: payment_method === 'card_on_delivery' ? 'card_on_delivery' : 'cod',
+        items: items.map(item => ({
+          productId: item.productId,
+          variantId: item.variantId || '',
+          size: item.size || '',
+          color: item.color || '',
+          qty: Math.max(1, Number(item.qty) || 1)
+        }))
+      })
+    });
 
-  const orderId = `ord-${Date.now()}`;
-  const orderNumber = generateOrderNumber();
+    const order = data.order;
+    try {
+      sessionStorage.setItem(LAST_ORDER_SESSION_KEY, JSON.stringify(order));
+    } catch {
+      // Ignore storage write errors
+    }
 
-  let subtotal = 0;
-  const orderItems = items.map((item, index) => {
-    const productMatch = catalogProducts.find(p => p.id === item.productId || p.slug === item.slug);
-    const unitPrice = productMatch ? Number(productMatch.price) : Number(item.price) || 0;
-    const nameSnapshot = productMatch ? productMatch.name : String(item.name || '');
-    const qty = Math.max(1, Number(item.qty) || 1);
-
-    subtotal += unitPrice * qty;
-
-    return {
-      id: `oi-${Date.now()}-${index + 1}`,
-      order_id: orderId,
-      product_id: item.productId,
-      variant_id: item.variantId || '',
-      name_snapshot: nameSnapshot,
-      size: item.size,
-      color: item.color,
-      unit_price: unitPrice,
-      qty
-    };
-  });
-
-  const threshold = Number(CONFIG.FREE_SHIPPING_THRESHOLD) || 0;
-  const shipping = (threshold > 0 && subtotal >= threshold) ? 0 : (Number(CONFIG.SHIPPING_FLAT) || 0);
-  const total = subtotal + shipping;
-
-  const fullAddress = city ? `${city.trim()}, ${address.trim()}` : address.trim();
-
-  const order = {
-    id: orderId,
-    number: orderNumber,
-    user_id: null,
-    customer_name: customer_name.trim(),
-    phone: phone.trim(),
-    email: email && email.trim() ? email.trim() : null,
-    city: city.trim(),
-    address: fullAddress,
-    note: note ? note.trim() : '',
-    status: 'new',
-    payment_method: payment_method === 'card_on_delivery' ? 'card_on_delivery' : 'cod',
-    subtotal,
-    shipping,
-    total,
-    items: orderItems,
-    created_at: new Date().toISOString()
-  };
-
-  try {
-    const orders = getOrders();
-    orders.unshift(order);
-    localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+    return { ok: true, order };
   } catch (err) {
-    console.error('Order save error:', err);
     return {
       ok: false,
-      message: 'Buyurtmani saqlashda xatolik yuz berdi. Qayta urinib koʻring.'
+      message: err.message || 'Buyurtmani yuborishda xatolik yuz berdi.'
     };
   }
+}
 
-  return { ok: true, order };
+/**
+ * Get authenticated user's order history
+ * @returns {Promise<Array>}
+ */
+export async function getMyOrders() {
+  const data = await requestApi('/api/orders/mine');
+  return data.orders || [];
+}
+
+/**
+ * Get single authenticated user's order by id or number
+ * @param {string} id
+ * @returns {Promise<Object|null>}
+ */
+export async function getMyOrderById(id) {
+  if (!id) return null;
+  const data = await requestApi(`/api/orders/${encodeURIComponent(id)}`);
+  return data.order || null;
+}
+
+/* ==========================================================================
+   Authentication & Account API
+   ========================================================================== */
+
+/**
+ * Register a new customer account
+ * @param {{ name: string, email: string, phone?: string, password: string }} payload
+ * @returns {Promise<Object>}
+ */
+export async function registerUser(payload) {
+  const data = await requestApi('/api/auth/register', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  return data.user;
+}
+
+/**
+ * Login with email and password (sets httpOnly cookie)
+ * @param {{ email: string, password: string }} payload
+ * @returns {Promise<Object>}
+ */
+export async function loginUser(payload) {
+  const data = await requestApi('/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  return data.user;
+}
+
+/**
+ * Logout current user and clear session cookie
+ * @returns {Promise<void>}
+ */
+export async function logoutUser() {
+  await requestApi('/api/auth/logout', { method: 'POST' });
+}
+
+/**
+ * Get current authenticated user or null
+ * @returns {Promise<Object|null>}
+ */
+export async function getCurrentUser() {
+  try {
+    const data = await requestApi('/api/auth/me');
+    return data.user || null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Get authenticated user's profile and saved addresses
+ * @returns {Promise<{ user: Object, addresses: Array }>}
+ */
+export async function getAccountProfile() {
+  return requestApi('/api/account/profile');
+}
+
+/**
+ * Update authenticated user's profile
+ * @param {{ name: string, phone?: string }} payload
+ * @returns {Promise<Object>}
+ */
+export async function updateAccountProfile(payload) {
+  const data = await requestApi('/api/account/profile', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  return data.user;
+}
+
+/**
+ * Change authenticated user's password
+ * @param {{ current_password: string, new_password: string }} payload
+ * @returns {Promise<Object>}
+ */
+export async function changeAccountPassword(payload) {
+  return requestApi('/api/account/password', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+}
+
+/**
+ * Add a new saved address
+ * @param {{ label?: string, city: string, street: string, details?: string, phone?: string }} payload
+ * @returns {Promise<Object>}
+ */
+export async function createAddress(payload) {
+  const data = await requestApi('/api/account/addresses', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  return data.address;
+}
+
+/**
+ * Delete a saved address by ID
+ * @param {number} id
+ * @returns {Promise<void>}
+ */
+export async function deleteAddress(id) {
+  await requestApi(`/api/account/addresses/${encodeURIComponent(id)}`, {
+    method: 'DELETE'
+  });
 }

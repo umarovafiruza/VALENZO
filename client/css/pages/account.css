@@ -1,0 +1,424 @@
+/**
+ * account.css — Styles for Login, Register, and Customer Account pages
+ * Follows quiet luxury design tokens: 0 radius, 1px borders, no shadows.
+ */
+
+/* Auth Pages (Login / Register) */
+.auth-section {
+  padding: clamp(3rem, 7vw, 6rem) 0;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+}
+
+.auth-box {
+  max-width: 460px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.auth-box__header {
+  margin-bottom: var(--space-32);
+  padding-bottom: var(--space-24);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.auth-box__title {
+  margin-top: var(--space-8);
+}
+
+.auth-box__subtitle {
+  margin-top: var(--space-8);
+  color: var(--color-ink-soft);
+  font-size: 0.9375rem;
+}
+
+.auth-form__alert {
+  padding: var(--space-16);
+  border: 1px solid var(--color-error);
+  color: var(--color-error);
+  font-size: 0.875rem;
+  margin-bottom: var(--space-24);
+  display: none;
+}
+
+.auth-form__alert.is-visible {
+  display: block;
+}
+
+.auth-form__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin-top: var(--space-32);
+}
+
+.auth-box__footer {
+  margin-top: var(--space-32);
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--color-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-16);
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  color: var(--color-ink-soft);
+}
+
+.auth-box__link {
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+  padding-bottom: 2px;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.auth-box__link:hover {
+  opacity: 0.7;
+}
+
+/* Account Dashboard */
+.account-section {
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(4rem, 8vw, 7rem);
+}
+
+.account-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-24);
+  padding-bottom: var(--space-32);
+  border-bottom: 1px solid var(--color-line);
+  margin-bottom: var(--space-48);
+}
+
+.account-header__meta {
+  margin-top: var(--space-8);
+  font-size: 0.9375rem;
+  color: var(--color-ink-soft);
+}
+
+.account-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-48);
+}
+
+@media (min-width: 960px) {
+  .account-layout {
+    grid-template-columns: 260px 1fr;
+    gap: var(--space-64);
+    align-items: start;
+  }
+}
+
+.account-nav {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-line);
+}
+
+.account-nav__btn {
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--color-line);
+  padding: var(--space-16) 0;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.account-nav__btn:hover,
+.account-nav__btn.is-active {
+  color: var(--color-ink);
+}
+
+.account-nav__btn.is-active::after {
+  content: '→';
+}
+
+.account-panel {
+  display: none;
+}
+
+.account-panel.is-active {
+  display: block;
+}
+
+.account-panel__title {
+  margin-bottom: var(--space-24);
+  padding-bottom: var(--space-16);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.account-feedback {
+  padding: var(--space-16);
+  border: 1px solid var(--color-line);
+  font-size: 0.875rem;
+  margin-bottom: var(--space-24);
+  display: none;
+}
+
+.account-feedback.is-visible {
+  display: block;
+}
+
+.account-feedback--error {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.account-feedback--success {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.account-form {
+  max-width: 520px;
+}
+
+.account-form__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 var(--space-24);
+}
+
+@media (min-width: 640px) {
+  .account-form__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.account-form__readonly {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Saved Addresses */
+.address-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-16);
+  margin-bottom: var(--space-48);
+}
+
+@media (min-width: 640px) {
+  .address-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.address-card {
+  border: 1px solid var(--color-line);
+  padding: var(--space-24);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+.address-card__label {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-eyebrow);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.address-card__city {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--color-ink);
+  margin-top: var(--space-4);
+}
+
+.address-card__text {
+  font-size: 0.875rem;
+  color: var(--color-ink-soft);
+  margin-top: var(--space-4);
+  line-height: 1.5;
+}
+
+.address-card__actions {
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--color-line);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.address-card__delete {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-error);
+  cursor: pointer;
+}
+
+.address-card__delete:hover {
+  text-decoration: underline;
+}
+
+.address-empty {
+  padding: var(--space-32);
+  border: 1px solid var(--color-line);
+  color: var(--color-ink-soft);
+  font-size: 0.9375rem;
+  margin-bottom: var(--space-32);
+}
+
+.account-loading {
+  padding: var(--space-64) 0;
+  text-align: center;
+  color: var(--color-ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* Order History */
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.order-card {
+  border: 1px solid var(--color-line);
+  padding: var(--space-24);
+}
+
+.order-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-16);
+}
+
+.order-card__number {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--color-ink);
+}
+
+.order-card__date {
+  font-size: 0.8125rem;
+  color: var(--color-ink-soft);
+  margin-top: var(--space-4);
+}
+
+.order-card__right {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-8);
+}
+
+.order-card__total {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.order-card__status {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+}
+
+.order-card__status--cancelled {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.order-card__status--delivered {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.order-card__toggle {
+  margin-top: var(--space-16);
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+  cursor: pointer;
+}
+
+.order-card__details {
+  margin-top: var(--space-24);
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--color-line);
+}
+
+.order-card__meta {
+  font-size: 0.875rem;
+  color: var(--color-ink-soft);
+  margin-bottom: var(--space-16);
+  line-height: 1.6;
+}
+
+.order-card__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding-bottom: var(--space-16);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.order-card__item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-16);
+  font-size: 0.875rem;
+}
+
+.order-card__item-meta {
+  color: var(--color-ink-soft);
+  font-size: 0.8125rem;
+}
+
+.order-card__totals {
+  margin-top: var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  font-size: 0.875rem;
+}
+
+.order-card__total-row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-ink-soft);
+}
+
+.order-card__total-row--grand {
+  color: var(--color-ink);
+  font-weight: var(--weight-medium);
+}

@@ -20,6 +20,7 @@ server/uploads/
 *.sqlite
 *.sqlite3
 server/data/
+server/backups/
 
 # Build and logs
 npm-debug.log*

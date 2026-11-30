@@ -5,7 +5,7 @@
  */
 
 import { getItems, getTotals, clear, formatPrice } from '../cart.js';
-import { createOrder } from '../api.js';
+import { createOrder, getCurrentUser } from '../api.js';
 
 const form = document.getElementById('checkout-form');
 const alertEl = document.getElementById('checkout-alert');
@@ -315,9 +315,26 @@ async function handleSubmit(e) {
   window.location.href = `order-success.html?number=${encodeURIComponent(result.order.number)}`;
 }
 
+async function prefillCustomerInfo() {
+  if (!form) return;
+  const user = await getCurrentUser();
+  if (!user) return;
+
+  if (form.elements.customer_name && !form.elements.customer_name.value.trim()) {
+    form.elements.customer_name.value = user.name || '';
+  }
+  if (form.elements.email && !form.elements.email.value.trim()) {
+    form.elements.email.value = user.email || '';
+  }
+  if (form.elements.phone && !form.elements.phone.value.trim() && user.phone) {
+    form.elements.phone.value = formatUzPhone(user.phone);
+  }
+}
+
 // Initialize checkout page
 if (!guardEmptyCart()) {
   renderSummary();
   initFormListeners();
+  prefillCustomerInfo();
   document.addEventListener('cart:changed', renderSummary);
 }

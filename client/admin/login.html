@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <title>Admin kirish — VALENZO</title>
+
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components/buttons.css">
+  <link rel="stylesheet" href="/css/components/forms.css">
+  <link rel="stylesheet" href="/css/pages/account.css">
+</head>
+<body>
+  <main class="auth-section">
+    <div class="container">
+      <div class="auth-box">
+        <div class="auth-box__header">
+          <span class="eyebrow">VALENZO Boshqaruv</span>
+          <h1 class="h2 auth-box__title">Admin panelga kirish</h1>
+          <p class="auth-box__subtitle">Faqat doʻkon maʼmurlari uchun.</p>
+        </div>
+
+        <div id="admin-login-alert" class="auth-form__alert" role="alert" aria-live="polite"></div>
+
+        <form id="admin-login-form" novalidate>
+          <div class="form-group">
+            <label for="admin-email" class="form-label">Admin email</label>
+            <input type="email" id="admin-email" class="form-input" autocomplete="email" placeholder="admin@valenzo.uz" required>
+          </div>
+
+          <div class="form-group">
+            <label for="admin-password" class="form-label">Parol</label>
+            <input type="password" id="admin-password" class="form-input" autocomplete="current-password" placeholder="••••••" required>
+          </div>
+
+          <div class="auth-form__actions">
+            <button type="submit" class="btn btn--primary">Kirish</button>
+          </div>
+        </form>
+
+        <div class="auth-box__footer">
+          <a href="/index.html" class="auth-box__link">Doʻkonga qaytish</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/pages/admin-login.js"></script>
+</body>
+</html>

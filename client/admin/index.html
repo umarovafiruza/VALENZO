@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <title>Admin Panel — VALENZO</title>
+
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components/buttons.css">
+  <link rel="stylesheet" href="/css/components/forms.css">
+  <link rel="stylesheet" href="/css/pages/admin.css">
+</head>
+<body>
+  <div id="admin-gate" class="container" style="padding: 4rem 0; text-align: center;">
+    Tekshirilmoqda...
+  </div>
+
+  <div id="admin-app" class="admin-shell" hidden>
+    <aside class="admin-sidebar">
+      <div>
+        <div class="admin-brand">
+          <span class="admin-brand__logo">VALENZO</span>
+          <span class="admin-brand__sub">Admin Paneli</span>
+        </div>
+
+        <nav class="admin-nav" aria-label="Admin boʻlimlari">
+          <button type="button" class="admin-nav__btn is-active" data-tab="dashboard">Dashboard</button>
+          <button type="button" class="admin-nav__btn" data-tab="products">Mahsulotlar</button>
+          <button type="button" class="admin-nav__btn" data-tab="categories">Kategoriyalar</button>
+          <button type="button" class="admin-nav__btn" data-tab="orders">Buyurtmalar</button>
+          <button type="button" class="admin-nav__btn" data-tab="customers">Mijozlar</button>
+          <button type="button" class="admin-nav__btn" data-tab="settings">Sozlamalar</button>
+        </nav>
+      </div>
+
+      <div class="admin-sidebar__footer">
+        <a href="/index.html" class="admin-sidebar__link">Saytga oʻtish →</a>
+        <button type="button" id="admin-logout-btn" class="admin-sidebar__link">Chiqish</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <!-- 1. Dashboard -->
+      <section class="admin-panel is-active" data-panel="dashboard">
+        <div class="admin-header">
+          <div>
+            <span class="eyebrow">Umumiy koʻrinish</span>
+            <h1 class="h2">Dashboard</h1>
+          </div>
+        </div>
+
+        <div class="admin-stats" id="dashboard-stats"></div>
+
+        <div class="admin-grid-2">
+          <div>
+            <h2 class="h3" style="margin-bottom: var(--space-16);">Soʻnggi buyurtmalar</h2>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Raqam</th>
+                    <th>Mijoz</th>
+                    <th>Summa</th>
+                    <th>Holat</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-recent-orders"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="h3" style="margin-bottom: var(--space-16);">Kam qolgan mahsulotlar</h2>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Mahsulot</th>
+                    <th>Variant</th>
+                    <th>Qoldiq</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-low-stock"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Products -->
+      <section class="admin-panel" data-panel="products">
+        <div class="admin-header">
+          <div>
+            <span class="eyebrow">Katalog</span>
+            <h1 class="h2">Mahsulotlar</h1>
+          </div>
+          <button type="button" id="new-product-btn" class="btn btn--primary">+ Yangi mahsulot</button>
+        </div>
+
+        <div id="products-feedback" class="admin-feedback" role="status"></div>
+
+        <!-- Product Editor -->
+        <div id="product-editor" class="admin-editor" hidden>
+          <div class="admin-editor__header">
+            <h2 class="h3" id="product-editor-title">Yangi mahsulot</h2>
+            <button type="button" id="close-product-editor" class="admin-action-btn">Bekor qilish</button>
+          </div>
+
+          <form id="product-form" novalidate>
+            <input type="hidden" id="prod-id">
+            <div class="admin-form-grid">
+              <div class="form-group">
+                <label for="prod-name" class="form-label">Mahsulot nomi</label>
+                <input type="text" id="prod-name" class="form-input" required>
+              </div>
+              <div class="form-group">
+                <label for="prod-slug" class="form-label">Slug (URL)</label>
+                <input type="text" id="prod-slug" class="form-input" required>
+              </div>
+              <div class="form-group">
+                <label for="prod-category" class="form-label">Kategoriya</label>
+                <select id="prod-category" class="form-select" required></select>
+              </div>
+              <div class="form-group">
+                <label for="prod-badge" class="form-label">Yorliq (ixtiyoriy)</label>
+                <input type="text" id="prod-badge" class="form-input" placeholder="Yangi / Bestseller">
+              </div>
+              <div class="form-group">
+                <label for="prod-price" class="form-label">Narx (soʻm)</label>
+                <input type="number" id="prod-price" class="form-input" min="1000" required>
+              </div>
+              <div class="form-group">
+                <label for="prod-compare-price" class="form-label">Eski narx (ixtiyoriy)</label>
+                <input type="number" id="prod-compare-price" class="form-input" min="0">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="prod-desc" class="form-label">Tavsif</label>
+              <textarea id="prod-desc" class="form-textarea"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="prod-details" class="form-label">Material va parvarish</label>
+              <textarea id="prod-details" class="form-textarea"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Rasmlar (WebP ga oʻtkaziladi)</label>
+              <div id="prod-images-list" class="admin-images-list"></div>
+              <div style="display: flex; gap: var(--space-16); flex-wrap: wrap; align-items: center;">
+                <input type="file" id="prod-image-upload" accept="image/jpeg,image/png,image/webp">
+                <input type="text" id="prod-image-url-input" class="form-input" style="max-width: 280px;" placeholder="Yoki rasm URL kiriting">
+                <button type="button" id="add-image-url-btn" class="admin-action-btn">URL qoʻshish</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Variantlar (Oʻlcham × Rang × Zaxira)</label>
+              <div id="prod-variants-list" class="admin-variants-list"></div>
+              <button type="button" id="add-variant-btn" class="admin-action-btn">+ Variant qoʻshish</button>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: var(--space-24); margin-top: var(--space-24);">
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 0.875rem;">
+                <input type="checkbox" id="prod-active" checked> Saytda faol
+              </label>
+              <button type="submit" class="btn btn--primary">Saqlash</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-toolbar">
+          <div class="form-group">
+            <label for="prod-search" class="form-label">Qidiruv</label>
+            <input type="text" id="prod-search" class="form-input" placeholder="Nom boʻyicha...">
+          </div>
+          <div class="form-group">
+            <label for="prod-filter-cat" class="form-label">Kategoriya</label>
+            <select id="prod-filter-cat" class="form-select"></select>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Rasm</th>
+                <th>Nom</th>
+                <th>Kategoriya</th>
+                <th>Narx</th>
+                <th>Zaxira</th>
+                <th>Holat</th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Categories -->
+      <section class="admin-panel" data-panel="categories">
+        <div class="admin-header">
+          <div>
+            <span class="eyebrow">Tuzilma</span>
+            <h1 class="h2">Kategoriyalar</h1>
+          </div>
+        </div>
+
+        <div id="categories-feedback" class="admin-feedback" role="status"></div>
+
+        <form id="category-form" class="admin-editor" novalidate>
+          <input type="hidden" id="cat-edit-id">
+          <h2 class="h3" id="cat-form-title" style="margin-bottom: var(--space-16);">Kategoriya qoʻshish / tahrirlash</h2>
+          <div class="admin-form-grid">
+            <div class="form-group">
+              <label for="cat-name" class="form-label">Nom</label>
+              <input type="text" id="cat-name" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="cat-slug" class="form-label">Slug</label>
+              <input type="text" id="cat-slug" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="cat-order" class="form-label">Tartib raqami</label>
+              <input type="number" id="cat-order" class="form-input" value="1" min="0">
+            </div>
+            <div class="form-group">
+              <label for="cat-desc" class="form-label">Tavsif</label>
+              <input type="text" id="cat-desc" class="form-input">
+            </div>
+          </div>
+          <div style="display: flex; gap: var(--space-16);">
+            <button type="submit" class="btn btn--primary">Saqlash</button>
+            <button type="button" id="cat-reset-btn" class="admin-action-btn">Tozalash</button>
+          </div>
+        </form>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Tartib</th>
+                <th>Nom</th>
+                <th>Slug</th>
+                <th>Mahsulotlar</th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="categories-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. Orders -->
+      <section class="admin-panel" data-panel="orders">
+        <div class="admin-header">
+          <div>
+            <span class="eyebrow">Sotuvlar</span>
+            <h1 class="h2">Buyurtmalar</h1>
+          </div>
+        </div>
+
+        <div id="orders-feedback" class="admin-feedback" role="status"></div>
+
+        <div id="order-detail-box" class="admin-editor" hidden>
+          <div class="admin-editor__header">
+            <h2 class="h3" id="order-detail-title">Buyurtma</h2>
+            <button type="button" id="close-order-detail" class="admin-action-btn">Yopish</button>
+          </div>
+          <div id="order-detail-body"></div>
+        </div>
+
+        <div class="admin-toolbar">
+          <div class="form-group">
+            <label for="ord-filter-status" class="form-label">Holat</label>
+            <select id="ord-filter-status" class="form-select">
+              <option value="all">Barchasi</option>
+              <option value="new">Yangi</option>
+              <option value="processing">Jarayonda</option>
+              <option value="shipped">Yuborilgan</option>
+              <option value="delivered">Yetkazilgan</option>
+              <option value="cancelled">Bekor</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ord-filter-date" class="form-label">Sana</label>
+            <input type="date" id="ord-filter-date" class="form-input">
+          </div>
+          <button type="button" id="ord-clear-filters" class="admin-action-btn">Filtrni tozalash</button>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Raqam</th>
+                <th>Mijoz</th>
+                <th>Telefon</th>
+                <th>Jami</th>
+                <th>Holat</th>
+                <th>Sana</th>
+                <th>Amal</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. Customers -->
+      <section class="admin-panel" data-panel="customers">
+        <div class="admin-header">
+          <div>
+            <span class="eyebrow">Bazadagi mijozlar</span>
+            <h1 class="h2">Mijozlar</h1>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Ism</th>
+                <th>Email</th>
+                <th>Telefon</th>
+                <th>Buyurtmalar</th>
+                <th>Jami xarid</th>
+                <th>Roʻyxat sanasi</th>
+              </tr>
+            </thead>
+            <tbody id="customers-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. Settings -->
+      <section class="admin-panel" data-panel="settings">
+        <div class="admin-header">
+          <div>
+            <span class="eyebrow">Konfiguratsiya</span>
+            <h1 class="h2">Sozlamalar</h1>
+          </div>
+        </div>
+
+        <div id="settings-feedback" class="admin-feedback" role="status"></div>
+
+        <form id="settings-form" class="admin-editor" style="max-width: 560px;" novalidate>
+          <div class="form-group">
+            <label for="set-brand" class="form-label">Doʻkon nomi</label>
+            <input type="text" id="set-brand" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label for="set-phone" class="form-label">Aloqa telefoni</label>
+            <input type="text" id="set-phone" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label for="set-shipping" class="form-label">Yetkazib berish narxi (soʻm)</label>
+            <input type="number" id="set-shipping" class="form-input" min="0" required>
+          </div>
+          <div class="form-group">
+            <label for="set-free-threshold" class="form-label">Bepul yetkazib berish chegarasi (soʻm)</label>
+            <input type="number" id="set-free-threshold" class="form-input" min="0" required>
+          </div>
+          <button type="submit" class="btn btn--primary">Sozlamalarni saqlash</button>
+        </form>
+
+        <div class="admin-editor" style="max-width: 560px; margin-top: var(--space-32);">
+          <h2 class="h3" style="margin-bottom: var(--space-8);">Telegram buyurtma xabarnomasi</h2>
+          <p id="tg-status-text" style="font-size: 0.875rem; color: var(--color-ink-soft); margin-bottom: var(--space-16);">
+            Tekshirilmoqda...
+          </p>
+          <button type="button" id="tg-test-btn" class="btn btn--outline">Sinov xabarini yuborish</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/js/pages/admin.js"></script>
+</body>
+</html>

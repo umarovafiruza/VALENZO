@@ -119,6 +119,13 @@ const SCHEMA_SQL = `
 function runMigrations() {
   const db = getDb();
   db.exec(SCHEMA_SQL);
+
+  // Add internal_note to orders if missing (Step 11)
+  const orderCols = db.prepare('PRAGMA table_info(orders)').all().map(c => c.name);
+  if (!orderCols.includes('internal_note')) {
+    db.exec('ALTER TABLE orders ADD COLUMN internal_note TEXT');
+  }
+
   return db;
 }
 

@@ -1,24 +1,24 @@
-# VALENZO — Erkaklar klassik kiyimlari onlayn do'koni
+# VALENZO — Erkaklar klassik kiyimlari onlayn doʻkoni
 
-Erkaklar klassik kiyimi (kostyum, ko'ylak, trikotaj, ustki kiyim, aksessuar) sotadigan premium va minimalist onlayn do'kon sayti.
+Erkaklar klassik kiyimi (kostyum, koʻylak, trikotaj, ustki kiyim, aksessuar) sotadigan premium va minimalist onlayn doʻkon sayti.
 
 ## Loyiha tuzilmasi
-- `client/` — Foydalanuvchi interfeysi (HTML5, CSS3, Vanilla JavaScript ES modules)
-- `server/` — Backend server (Node.js, Express, SQLite `better-sqlite3`, Zod, Helmet)
+- `client/` — Foydalanuvchi va admin interfeysi (HTML5, CSS3, Vanilla JavaScript ES modules)
+- `server/` — Backend server (Node.js, Express, SQLite `better-sqlite3`, Zod, Helmet, Bcrypt, Multer, Sharp)
 - `references/` — Dizayn referenslari
-- `ProjectContex.md` — Loyiha konteksti va ma'lumotlar modeli
+- `ProjectContex.md` — Loyiha konteksti va maʼlumotlar modeli
 - `DizaynContext.md` — Dizayn tizimi va UI/UX qoidalari
 - `V1plan.md` — Bosqichma-bosqich reja
 
-## Ishga tushirish (Backend + Frontend)
+## Mahalliy ishga tushirish (Localhost)
 
-1. `server` papkasiga o'tib, paketlarni o'rnating:
+1. `server` papkasiga oʻtib, paketlarni oʻrnating:
    ```bash
    cd server
    npm install
    ```
-2. `.env.example` dan `.env` fayl yarating va kerakli qiymatlarni kiriting.
-3. Ma'lumotlar bazasini to'ldiring (seed):
+2. `.env.example` dan `.env` fayl yarating va qiymatlarni kiriting.
+3. Maʼlumotlar bazasini toʻldiring (seed):
    ```bash
    npm run seed
    ```
@@ -26,4 +26,21 @@ Erkaklar klassik kiyimi (kostyum, ko'ylak, trikotaj, ustki kiyim, aksessuar) sot
    ```bash
    npm start
    ```
-5. Brauzerda **http://localhost:3000/** manzilini oching.
+5. Brauzerda oching:
+   - Doʻkon: **http://localhost:3000/**
+   - Admin panel: **http://localhost:3000/admin/login**
+
+## Zaxira nusxa (Backup)
+SQLite bazasidan xavfsiz nusxa olish uchun (`server/backups/` papkasiga saqlanadi):
+```bash
+cd server
+npm run backup
+```
+
+## Production (Internetga chiqarish) roʻyxati
+- `.env` da `NODE_ENV=production` oʻrnating (`secure` cookie va `trust proxy` faollashadi).
+- `SESSION_SECRET` ga kamida 32 belgili tasodifiy matn yozing.
+- `ADMIN_PASSWORD` ni kuchli parolga almashtiring.
+- `CLIENT_ORIGIN` ga faqat oʻz domeningizni yozing (masalan, `https://valenzo.uz`).
+- Hosting: VPS (Ubuntu + PM2 + Nginx + Certbot HTTPS) yoki Render/Railway (doimiy disk bilan `server/data` va `server/uploads` uchun).
+- Tekshiruv: favicon (`/assets/images/favicon.svg`), `sitemap.xml`, `robots.txt`, `404.html`, aloqa va maxfiylik sahifalari mavjud.
