@@ -1,0 +1,23 @@
+{
+  "buildCommand": "",
+  "outputDirectory": "client",
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/shop", "destination": "/shop.html" },
+    { "source": "/product", "destination": "/product.html" },
+    { "source": "/cart", "destination": "/cart.html" },
+    { "source": "/checkout", "destination": "/checkout.html" },
+    { "source": "/order/success", "destination": "/order-success.html" },
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/register", "destination": "/register.html" },
+    { "source": "/account", "destination": "/account/index.html" },
+    { "source": "/account/orders", "destination": "/account/index.html" },
+    { "source": "/about", "destination": "/pages/about.html" },
+    { "source": "/contact", "destination": "/pages/contact.html" },
+    { "source": "/shipping", "destination": "/pages/shipping.html" },
+    { "source": "/size-guide", "destination": "/pages/size-guide.html" },
+    { "source": "/journal", "destination": "/pages/journal.html" },
+    { "source": "/privacy", "destination": "/pages/privacy.html" },
+    { "source": "/terms", "destination": "/pages/terms.html" }
+  ]
+}
