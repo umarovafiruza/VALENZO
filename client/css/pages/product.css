@@ -310,6 +310,29 @@
   cursor: pointer;
 }
 
+.product-inline-box {
+  margin-top: var(--space-16);
+  padding: var(--space-16);
+  border: 1px solid var(--color-line);
+  background-color: var(--color-bg);
+}
+
+.product-inline-box[hidden] {
+  display: none;
+}
+
+.product-inline-box__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-12);
+}
+
+@media (max-width: 639px) {
+  .product-inline-box__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 959px) {
   .mobile-sticky-bar {
     display: flex;

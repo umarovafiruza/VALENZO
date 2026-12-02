@@ -8,6 +8,7 @@ import { CONFIG, formatPrice } from '../config.js';
 import { getTotals } from '../cart.js';
 import { getWishlistCount } from '../wishlist.js';
 import { getCurrentUser, getProducts } from '../api.js';
+import { getCurrentLang, setCurrentLang, applyTranslations, t } from '../i18n.js';
 import { initCartDrawer, openCartDrawer } from './cart-drawer.js';
 import { initAnimations } from './animations.js';
 
@@ -23,6 +24,7 @@ export function initLayout() {
   initCartDrawer();
   initNewsletterForms();
   initAnimations();
+  applyTranslations(getCurrentLang());
 }
 
 /**
@@ -164,13 +166,12 @@ function initDesktopUtilityMenu() {
   langBtn.type = 'button';
   langBtn.className = 'header-lang-btn';
   const langs = ['UZ', 'RU', 'EN'];
-  let langIdx = Math.max(0, langs.indexOf(localStorage.getItem('valenzo_lang') || 'UZ'));
+  let langIdx = Math.max(0, langs.indexOf(getCurrentLang()));
   langBtn.textContent = langs[langIdx];
   langBtn.setAttribute('aria-label', 'Tilni almashtirish');
   langBtn.addEventListener('click', () => {
     langIdx = (langIdx + 1) % langs.length;
-    const next = langs[langIdx];
-    localStorage.setItem('valenzo_lang', next);
+    const next = setCurrentLang(langs[langIdx]);
     langBtn.textContent = next;
   });
   desktopUtility.appendChild(langBtn);

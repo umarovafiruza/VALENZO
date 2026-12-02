@@ -3,7 +3,7 @@
  * Manages product detail rendering, color and size selection, stock status, and related products.
  */
 
-import { getProductBySlug, getRelatedProducts } from '../api.js';
+import { getProductBySlug, getRelatedProducts, createOrder } from '../api.js';
 import { CONFIG, formatPrice } from '../config.js';
 import { addItem } from '../cart.js';
 import { hasWishlistItem, toggleWishlistItem } from '../wishlist.js';
@@ -330,8 +330,131 @@ if (elements.wishlistBtn) {
   });
 
   // Sync after loadProduct finishes
-  loadProduct().then(syncWishlistBtn);
+  loadProduct().then(() => {
+    syncWishlistBtn();
+    initSizeRecommender();
+    initQuickOrder();
+  });
 } else {
   // Load product data
-  loadProduct();
+  loadProduct().then(() => {
+    initSizeRecommender();
+    initQuickOrder();
+  });
+}
+
+/**
+ * Smart Size Recommender ("Menga qaysi oʻlcham mos?")
+ */
+function initSizeRecommender() {
+  const toggleBtn = document.getElementById('size-helper-toggle');
+  const box = document.getElementById('size-helper-box');
+  const calcBtn = document.getElementById('size-helper-calc');
+  const resultEl = document.getElementById('size-helper-result');
+  if (!toggleBtn || !box || !calcBtn) return;
+
+  toggleBtn.addEventListener('click', () => {
+    box.hidden = !box.hidden;
+  });
+
+  calcBtn.addEventListener('click', () => {
+    const h = Number(document.getElementById('sh-height').value) || 178;
+    const w = Number(document.getElementById('sh-weight').value) || 76;
+    const fit = document.getElementById('sh-fit').value;
+
+    // Score combining weight & height into EU size index (0..5 => 46..56 / S..XXL)
+    let score = (w - 58) / 7 + (h - 172) / 14;
+    if (fit === 'relaxed') score += 0.6;
+    if (fit === 'slim') score -= 0.4;
+    const idx = Math.max(0, Math.min(5, Math.round(score)));
+
+    const euSizes = ['46', '48', '50', '52', '54', '56'];
+    const letterSizes = ['S', 'M', 'L', 'XL', 'XXL', 'XXL'];
+    const availableSizes = (currentProduct?.variants || []).map(v => v.size);
+    const isNumeric = availableSizes.some(s => /^\d{2}$/.test(s));
+    const rec = isNumeric ? euSizes[idx] : (availableSizes.includes('Standart') ? 'Standart' : letterSizes[idx]);
+
+    resultEl.textContent = `Tavsiya etilgan oʻlcham: ${rec}`;
+
+    // Auto-select recommended size pill if in stock
+    const matchingPill = Array.from(elements.sizeContainer.querySelectorAll('.size-pill:not(:disabled)'))
+      .find(btn => btn.textContent.trim().toUpperCase() === rec.toUpperCase());
+    if (matchingPill) {
+      matchingPill.click();
+    }
+  });
+}
+
+/**
+ * 1-Click Quick Order ("1-bosishda buyurtma")
+ */
+function initQuickOrder() {
+  const toggleBtn = document.getElementById('quick-order-toggle-btn');
+  const form = document.getElementById('quick-order-form');
+  const msgEl = document.getElementById('qo-msg');
+  const submitBtn = document.getElementById('qo-submit-btn');
+  if (!toggleBtn || !form) return;
+
+  toggleBtn.addEventListener('click', () => {
+    form.hidden = !form.hidden;
+    if (!form.hidden) {
+      document.getElementById('qo-name')?.focus();
+    }
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!currentProduct) return;
+    msgEl.textContent = '';
+
+    const name = document.getElementById('qo-name').value.trim();
+    const phone = document.getElementById('qo-phone').value.trim();
+
+    if (name.length < 2) {
+      msgEl.textContent = 'Iltimos, ismingizni kiriting.';
+      return;
+    }
+    if (phone.replace(/\D/g, '').length < 9) {
+      msgEl.textContent = 'Toʻgʻri telefon raqamini kiriting (+998 90 123 45 67).';
+      return;
+    }
+
+    const variant = selectedVariant || (currentProduct.variants || []).find(v => v.stock > 0);
+    if (!variant) {
+      msgEl.textContent = 'Ushbu mahsulot hozircha tugagan.';
+      return;
+    }
+
+    const orig = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Yuborilmoqda...';
+
+    const res = await createOrder({
+      customer_name: name,
+      phone,
+      city: 'Toshkent',
+      address: '1-bosishda tezkor buyurtma (operator aniqlaydi)',
+      note: '1-bosishda buyurtma',
+      payment_method: 'cod',
+      items: [{
+        productId: currentProduct.id,
+        variantId: variant.id,
+        slug: currentProduct.slug,
+        name: currentProduct.name,
+        price: currentProduct.price,
+        size: variant.size,
+        color: variant.color_name,
+        qty: 1
+      }]
+    });
+
+    if (!res.ok || !res.order) {
+      msgEl.textContent = res.message || 'Buyurtma yuborishda xatolik.';
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = orig;
+      return;
+    }
+
+    window.location.href = `order-success.html?number=${encodeURIComponent(res.order.number)}`;
+  });
 }
