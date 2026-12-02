@@ -13,6 +13,7 @@ import { initAnimations } from './animations.js';
 
 export function initLayout() {
   injectBrandNames();
+  initCleanDesktopNav();
   initHeaderSearch();
   initDesktopUtilityMenu();
   initMobileMenu();
@@ -22,6 +23,27 @@ export function initLayout() {
   initCartDrawer();
   initNewsletterForms();
   initAnimations();
+}
+
+/**
+ * Keeps desktop .site-nav minimal (4 links) so the header has generous breathing room
+ */
+function initCleanDesktopNav() {
+  const nav = document.querySelector('.site-nav');
+  if (!nav) return;
+
+  const links = [
+    { href: '/shop.html', label: 'Katalog' },
+    { href: '/shop.html?category=suits', label: 'Kostyumlar' },
+    { href: '/shop.html?category=shirts', label: 'Koʻylaklar' },
+    { href: '/pages/journal.html', label: 'Jurnal' }
+  ];
+
+  const currentFull = window.location.pathname + window.location.search;
+  nav.innerHTML = links.map((item) => {
+    const isActive = currentFull === item.href || (item.href === '/shop.html' && window.location.pathname === '/shop.html' && !window.location.search);
+    return `<a href="${item.href}" class="site-nav__link${isActive ? ' active' : ''}">${item.label}</a>`;
+  }).join('');
 }
 
 /**
@@ -116,8 +138,8 @@ function initHeaderSearch() {
 }
 
 /**
- * Moves Qidiruv / Aloqa / Kirish out of the desktop top bar into the fullscreen burger menu,
- * leaving Savat (0) · Sevimlilar · Til · Menyu in .site-utility.
+ * Moves Qidiruv / Aloqa / Kirish / Sevimlilar out of the desktop top bar into the fullscreen burger menu,
+ * leaving only Savat (0) · UZ · Menyu in .site-utility.
  */
 function initDesktopUtilityMenu() {
   const desktopUtility = document.querySelector('.site-utility');
@@ -129,18 +151,6 @@ function initDesktopUtilityMenu() {
     );
 
   desktopUtility.innerHTML = '';
-
-  const wishLink = document.createElement('a');
-  wishLink.href = CONFIG.PATHS.WISHLIST;
-  wishLink.className = 'site-utility__link';
-  wishLink.setAttribute('data-wishlist-link', '');
-  wishLink.textContent = `Sevimlilar (${getWishlistCount()})`;
-  desktopUtility.appendChild(wishLink);
-
-  const d1 = document.createElement('span');
-  d1.className = 'site-utility__divider';
-  d1.textContent = '·';
-  desktopUtility.appendChild(d1);
 
   if (cartTrigger) {
     desktopUtility.appendChild(cartTrigger);

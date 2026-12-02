@@ -146,7 +146,8 @@
   display: none;
   position: relative;
   flex: 1;
-  max-width: 300px;
+  min-width: 160px;
+  max-width: 240px;
 }
 
 @media (min-width: 1080px) {
