@@ -186,6 +186,18 @@ function renderSummary() {
 
   countEl.textContent = totals.itemCount;
   subtotalEl.textContent = formatPrice(totals.subtotal);
+  const discountRow = document.getElementById('checkout-discount-row');
+  const discountEl = document.getElementById('checkout-discount');
+  const promoCodeEl = document.getElementById('checkout-promo-code');
+  if (discountRow && discountEl) {
+    if (totals.discount > 0 && totals.promo) {
+      discountRow.hidden = false;
+      if (promoCodeEl) promoCodeEl.textContent = totals.promo.code;
+      discountEl.textContent = `−${formatPrice(totals.discount)}`;
+    } else {
+      discountRow.hidden = true;
+    }
+  }
   shippingEl.textContent = totals.shipping === 0 ? 'Bepul' : formatPrice(totals.shipping);
   totalEl.textContent = formatPrice(totals.total);
 }

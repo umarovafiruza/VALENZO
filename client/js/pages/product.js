@@ -3,7 +3,7 @@
  * Manages product detail rendering, color and size selection, stock status, and related products.
  */
 
-import { getProductBySlug, getRelatedProducts, createOrder } from '../api.js';
+import { getProductBySlug, getRelatedProducts, getProducts, createOrder } from '../api.js';
 import { CONFIG, formatPrice } from '../config.js';
 import { addItem } from '../cart.js';
 import { hasWishlistItem, toggleWishlistItem } from '../wishlist.js';
@@ -142,6 +142,7 @@ async function loadProduct() {
   // Setup options
   setupColorOptions();
   loadRelated();
+  trackAndRenderRecentlyViewed();
 }
 
 /**
@@ -385,6 +386,19 @@ function initSizeRecommender() {
   });
 }
 
+function formatUzPhoneMask(raw) {
+  let digits = raw.replace(/\D/g, '');
+  if (!digits) return '';
+  if (digits.startsWith('998')) digits = digits.slice(3);
+  digits = digits.slice(0, 9);
+  let out = '+998';
+  if (digits.length > 0) out += ' ' + digits.slice(0, 2);
+  if (digits.length > 2) out += ' ' + digits.slice(2, 5);
+  if (digits.length > 5) out += ' ' + digits.slice(5, 7);
+  if (digits.length > 7) out += ' ' + digits.slice(7, 9);
+  return out;
+}
+
 /**
  * 1-Click Quick Order ("1-bosishda buyurtma")
  */
@@ -393,7 +407,22 @@ function initQuickOrder() {
   const form = document.getElementById('quick-order-form');
   const msgEl = document.getElementById('qo-msg');
   const submitBtn = document.getElementById('qo-submit-btn');
+  const phoneEl = document.getElementById('qo-phone');
   if (!toggleBtn || !form) return;
+
+  if (phoneEl) {
+    phoneEl.addEventListener('focus', () => {
+      if (!phoneEl.value.trim()) phoneEl.value = '+998 ';
+    });
+    phoneEl.addEventListener('input', () => {
+      const raw = phoneEl.value;
+      if (raw.replace(/\D/g, '').length <= 3 && raw.length < 4) {
+        phoneEl.value = '';
+        return;
+      }
+      phoneEl.value = formatUzPhoneMask(raw);
+    });
+  }
 
   toggleBtn.addEventListener('click', () => {
     form.hidden = !form.hidden;
@@ -457,4 +486,54 @@ function initQuickOrder() {
 
     window.location.href = `order-success.html?number=${encodeURIComponent(res.order.number)}`;
   });
+}
+
+/**
+ * Track & render "Yaqinda koʻrilganlar" (Recently Viewed)
+ */
+async function trackAndRenderRecentlyViewed() {
+  if (!currentProduct) return;
+  const KEY = 'valenzo_recent_v1';
+  let recentIds = [];
+  try {
+    recentIds = JSON.parse(localStorage.getItem(KEY) || '[]');
+    if (!Array.isArray(recentIds)) recentIds = [];
+  } catch {
+    recentIds = [];
+  }
+
+  recentIds = [currentProduct.id, ...recentIds.filter(id => id !== currentProduct.id)].slice(0, 6);
+  try {
+    localStorage.setItem(KEY, JSON.stringify(recentIds));
+  } catch {}
+
+  const otherIds = recentIds.filter(id => id !== currentProduct.id).slice(0, 4);
+  const section = document.getElementById('recently-viewed-section');
+  const grid = document.getElementById('recently-viewed-grid');
+  if (!section || !grid || otherIds.length === 0) return;
+
+  try {
+    const { products } = await getProducts();
+    const list = otherIds.map(id => products.find(p => p.id === id)).filter(Boolean);
+    if (list.length === 0) return;
+
+    section.hidden = false;
+    grid.innerHTML = list.map(product => `
+      <article class="product-tile">
+        <a href="product.html?slug=${product.slug}" class="product-tile__image-wrapper" aria-label="${product.name}">
+          ${product.images?.[0]
+            ? `<img src="${product.images[0]}" alt="${product.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">`
+            : `<div style="font-family: var(--font-serif); font-size: 1.125rem; color: var(--color-ink-soft);">${product.category_name}</div>`}
+        </a>
+        <div class="product-tile__info">
+          <div class="product-tile__header">
+            <h3 class="product-tile__name">
+              <a href="product.html?slug=${product.slug}">${product.name}</a>
+            </h3>
+            <span class="product-tile__price">${formatPrice(product.price)}</span>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  } catch {}
 }

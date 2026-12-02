@@ -10,7 +10,9 @@ import { hasWishlistItem, toggleWishlistItem } from '../wishlist.js';
 let currentParams = {
   category: 'all',
   sort: 'newest',
-  search: ''
+  search: '',
+  size: 'all',
+  maxPrice: 0
 };
 
 const elements = {
@@ -19,6 +21,8 @@ const elements = {
   count: document.getElementById('results-count'),
   title: document.getElementById('catalog-title'),
   desc: document.getElementById('catalog-desc'),
+  sizeSelect: document.getElementById('filter-size'),
+  priceSelect: document.getElementById('filter-price'),
   sortSelect: document.getElementById('sort-by'),
   resetBtn: document.getElementById('reset-filters-btn')
 };
@@ -31,6 +35,8 @@ function readURLParams() {
   currentParams.category = urlParams.get('category') || 'all';
   currentParams.sort = urlParams.get('sort') || 'newest';
   currentParams.search = urlParams.get('search') || '';
+  currentParams.size = urlParams.get('size') || 'all';
+  currentParams.maxPrice = Number(urlParams.get('maxPrice')) || 0;
 }
 
 /**
@@ -46,6 +52,12 @@ function updateURL() {
   }
   if (currentParams.search) {
     params.set('search', currentParams.search);
+  }
+  if (currentParams.size && currentParams.size !== 'all') {
+    params.set('size', currentParams.size);
+  }
+  if (currentParams.maxPrice > 0) {
+    params.set('maxPrice', String(currentParams.maxPrice));
   }
 
   const query = params.toString() ? `?${params.toString()}` : window.location.pathname;
@@ -156,7 +168,9 @@ async function loadAndRenderProducts() {
     const { products, total } = await getProducts({
       category: currentParams.category,
       sort: currentParams.sort,
-      search: currentParams.search
+      search: currentParams.search,
+      size: currentParams.size,
+      maxPrice: currentParams.maxPrice
     });
 
     elements.count.textContent = `${total} ta mahsulot`;
@@ -191,6 +205,24 @@ async function loadAndRenderProducts() {
  * Attach event listeners
  */
 function initEvents() {
+  if (elements.sizeSelect) {
+    elements.sizeSelect.value = currentParams.size;
+    elements.sizeSelect.addEventListener('change', (e) => {
+      currentParams.size = e.target.value;
+      updateURL();
+      loadAndRenderProducts();
+    });
+  }
+
+  if (elements.priceSelect) {
+    elements.priceSelect.value = String(currentParams.maxPrice || 0);
+    elements.priceSelect.addEventListener('change', (e) => {
+      currentParams.maxPrice = Number(e.target.value) || 0;
+      updateURL();
+      loadAndRenderProducts();
+    });
+  }
+
   // Sort select change
   elements.sortSelect.addEventListener('change', (e) => {
     currentParams.sort = e.target.value;
@@ -204,6 +236,10 @@ function initEvents() {
       currentParams.category = 'all';
       currentParams.sort = 'newest';
       currentParams.search = '';
+      currentParams.size = 'all';
+      currentParams.maxPrice = 0;
+      if (elements.sizeSelect) elements.sizeSelect.value = 'all';
+      if (elements.priceSelect) elements.priceSelect.value = '0';
       syncControls();
       updateURL();
       loadAndRenderProducts();

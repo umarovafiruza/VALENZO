@@ -66,6 +66,18 @@ export async function getProducts(params = {}) {
     list = list.filter(p => (p.badge || '').toLowerCase() === String(params.badge).toLowerCase());
   }
 
+  if (params.size && params.size !== 'all') {
+    const targetSize = String(params.size).trim().toLowerCase();
+    list = list.filter(p =>
+      (p.variants || []).some(v => String(v.size || '').toLowerCase() === targetSize && Number(v.stock) > 0)
+    );
+  }
+
+  if (params.maxPrice && Number(params.maxPrice) > 0) {
+    const cap = Number(params.maxPrice);
+    list = list.filter(p => Number(p.price) <= cap);
+  }
+
   if (params.search && params.search.trim()) {
     const q = params.search.trim().toLowerCase();
     list = list.filter(p =>

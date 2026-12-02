@@ -96,18 +96,44 @@
       </div>
     </section>
 
-    <!-- Controls (Count & Sort) -->
+    <!-- Controls (Count, Filters & Sort) -->
     <section class="container">
       <div class="shop-controls">
         <span class="results-count" id="results-count">Yuklanmoqda...</span>
-        <div class="sort-select-wrapper">
-          <label for="sort-by" class="sort-label">Saralash:</label>
-          <select id="sort-by" class="sort-select">
-            <option value="newest">Yangi qoʻshilganlar</option>
-            <option value="price-asc">Narx: arzondan qimmatga</option>
-            <option value="price-desc">Narx: qimmatdan arzonga</option>
-            <option value="name-asc">Nom boʻyicha (A–Z)</option>
-          </select>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-16); align-items: center;">
+          <div class="sort-select-wrapper">
+            <label for="filter-size" class="sort-label">Oʻlcham:</label>
+            <select id="filter-size" class="sort-select">
+              <option value="all">Barchasi</option>
+              <option value="46">46</option>
+              <option value="48">48</option>
+              <option value="50">50</option>
+              <option value="52">52</option>
+              <option value="54">54</option>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+            </select>
+          </div>
+          <div class="sort-select-wrapper">
+            <label for="filter-price" class="sort-label">Narxgacha:</label>
+            <select id="filter-price" class="sort-select">
+              <option value="0">Chegarasiz</option>
+              <option value="1000000">1 000 000 soʻmgacha</option>
+              <option value="2000000">2 000 000 soʻmgacha</option>
+              <option value="3000000">3 000 000 soʻmgacha</option>
+            </select>
+          </div>
+          <div class="sort-select-wrapper">
+            <label for="sort-by" class="sort-label">Saralash:</label>
+            <select id="sort-by" class="sort-select">
+              <option value="newest">Yangi qoʻshilganlar</option>
+              <option value="price-asc">Narx: arzondan qimmatga</option>
+              <option value="price-desc">Narx: qimmatdan arzonga</option>
+              <option value="name-asc">Nom boʻyicha (A–Z)</option>
+            </select>
+          </div>
         </div>
       </div>
 

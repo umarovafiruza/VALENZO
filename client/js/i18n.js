@@ -38,7 +38,13 @@ const DICTIONARY = {
     quick_order_btn: '1-bosishda buyurtma',
     size_helper_toggle: 'Menga qaysi oʻlcham mos?',
     size_helper_calc: 'Oʻlchamni aniqlash',
-    back_to_shop: '← Katalogga qaytish'
+    back_to_shop: '← Katalogga qaytish',
+    recently_viewed_eyebrow: 'Sizning tarixingiz',
+    recently_viewed_title: 'Yaqinda koʻrilganlar',
+    cart_eyebrow: 'Xarid savati',
+    cart_title: 'Savatingiz',
+    wishlist_eyebrow: 'Tanlanganlar',
+    wishlist_title: 'Sevimlilar'
   },
   ru: {
     nav_catalog: 'Каталог',
@@ -71,7 +77,13 @@ const DICTIONARY = {
     quick_order_btn: 'Заказ в 1 клик',
     size_helper_toggle: 'Какой размер мне подойдёт?',
     size_helper_calc: 'Подобрать размер',
-    back_to_shop: '← Назад в каталог'
+    back_to_shop: '← Назад в каталог',
+    recently_viewed_eyebrow: 'Ваша история',
+    recently_viewed_title: 'Недавно просмотренные',
+    cart_eyebrow: 'Корзина покупок',
+    cart_title: 'Ваша корзина',
+    wishlist_eyebrow: 'Избранное',
+    wishlist_title: 'Избранные товары'
   },
   en: {
     nav_catalog: 'Catalog',
@@ -104,7 +116,13 @@ const DICTIONARY = {
     quick_order_btn: '1-Click Order',
     size_helper_toggle: 'What size fits me?',
     size_helper_calc: 'Find My Size',
-    back_to_shop: '← Back to Catalog'
+    back_to_shop: '← Back to Catalog',
+    recently_viewed_eyebrow: 'Your History',
+    recently_viewed_title: 'Recently Viewed',
+    cart_eyebrow: 'Shopping Bag',
+    cart_title: 'Your Bag',
+    wishlist_eyebrow: 'Saved Items',
+    wishlist_title: 'Wishlist'
   }
 };
 
@@ -204,6 +222,30 @@ export function applyTranslations(langCode = getCurrentLang()) {
   if (sizeHelpBtn) sizeHelpBtn.textContent = dict.size_helper_toggle;
   const sizeCalcBtn = document.getElementById('size-helper-calc');
   if (sizeCalcBtn) sizeCalcBtn.textContent = dict.size_helper_calc;
+
+  const rvSec = document.getElementById('recently-viewed-section');
+  if (rvSec) {
+    const eb = rvSec.querySelector('.eyebrow');
+    const h2 = rvSec.querySelector('h2');
+    if (eb) eb.textContent = dict.recently_viewed_eyebrow;
+    if (h2) h2.textContent = dict.recently_viewed_title;
+  }
+
+  const cartPage = document.querySelector('.cart-page');
+  if (cartPage) {
+    const eb = cartPage.querySelector('.eyebrow');
+    const h1 = cartPage.querySelector('h1');
+    if (eb) eb.textContent = dict.cart_eyebrow;
+    if (h1) h1.textContent = dict.cart_title;
+  }
+
+  const wishPage = document.querySelector('#wishlist-grid');
+  if (wishPage) {
+    const eb = document.querySelector('.shop-header .eyebrow');
+    const h1 = document.querySelector('.shop-header__title');
+    if (eb) eb.textContent = dict.wishlist_eyebrow;
+    if (h1) h1.textContent = dict.wishlist_title;
+  }
 
   // Explicit [data-i18n] elements
   document.querySelectorAll('[data-i18n]').forEach(el => {
