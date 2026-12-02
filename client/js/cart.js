@@ -6,6 +6,40 @@
 import { CONFIG, formatPrice } from './config.js';
 
 const STORAGE_KEY = 'store_cart_v1';
+const PROMO_STORAGE_KEY = 'valenzo_promo_v1';
+
+const PROMO_CODES = {
+  VALENZO10: { type: 'percent', value: 10, label: 'VALENZO10 (-10%)' },
+  VALENZO2026: { type: 'free_shipping', value: 0, label: 'VALENZO2026 (Bepul yetkazish)' }
+};
+
+export function getPromoCode() {
+  try {
+    const code = (localStorage.getItem(PROMO_STORAGE_KEY) || '').trim().toUpperCase();
+    return PROMO_CODES[code] ? { code, ...PROMO_CODES[code] } : null;
+  } catch {
+    return null;
+  }
+}
+
+export function applyPromoCode(rawCode) {
+  const code = String(rawCode || '').trim().toUpperCase();
+  if (!PROMO_CODES[code]) {
+    return { ok: false, message: 'Promokod notoʻgʻri yoki muddati tugagan.' };
+  }
+  try {
+    localStorage.setItem(PROMO_STORAGE_KEY, code);
+  } catch {}
+  emitCartChanged();
+  return { ok: true, promo: { code, ...PROMO_CODES[code] } };
+}
+
+export function removePromoCode() {
+  try {
+    localStorage.removeItem(PROMO_STORAGE_KEY);
+  } catch {}
+  emitCartChanged();
+}
 
 export { formatPrice };
 
@@ -81,10 +115,16 @@ function calculateTotals(items) {
 
   let shipping = 0;
   let freeShippingRemaining = 0;
+  let discount = 0;
+  const promo = getPromoCode();
 
   if (subtotal > 0) {
+    if (promo?.type === 'percent') {
+      discount = Math.round((subtotal * promo.value) / 100);
+    }
+
     const threshold = Number(CONFIG.FREE_SHIPPING_THRESHOLD) || 0;
-    if (threshold > 0 && subtotal >= threshold) {
+    if (promo?.type === 'free_shipping' || (threshold > 0 && subtotal >= threshold)) {
       shipping = 0;
     } else {
       shipping = Number(CONFIG.SHIPPING_FLAT) || 0;
@@ -97,8 +137,10 @@ function calculateTotals(items) {
   return {
     itemCount,
     subtotal,
+    discount,
+    promo,
     shipping,
-    total: subtotal + shipping,
+    total: Math.max(0, subtotal - discount) + shipping,
     freeShippingRemaining
   };
 }

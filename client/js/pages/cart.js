@@ -3,7 +3,7 @@
  * Renders full cart items table, order summary, shipping thresholds, and empty state.
  */
 
-import { getItems, getTotals, updateQty, removeItem, clear, formatPrice } from '../cart.js';
+import { getItems, getTotals, updateQty, removeItem, clear, formatPrice, applyPromoCode, removePromoCode } from '../cart.js';
 
 const container = document.getElementById('cart-page-content');
 const stockNotices = new Map();
@@ -129,6 +129,11 @@ function renderCartPage() {
             <span>Mahsulotlar (${totals.itemCount} dona)</span>
             <span>${formatPrice(totals.subtotal)}</span>
           </div>
+          ${totals.discount > 0 ? `
+          <div class="cart-summary__row" style="color: var(--color-success);">
+            <span>Chegirma (${escapeHTML(totals.promo?.code)})</span>
+            <span>−${formatPrice(totals.discount)}</span>
+          </div>` : ''}
           <div class="cart-summary__row">
             <span>Yetkazib berish</span>
             <span>${totals.shipping === 0 ? 'Bepul' : formatPrice(totals.shipping)}</span>
@@ -137,6 +142,16 @@ function renderCartPage() {
             <span>Jami toʻlov</span>
             <span class="cart-summary__total-value">${formatPrice(totals.total)}</span>
           </div>
+        </div>
+
+        <div style="margin: var(--space-24) 0; padding: var(--space-16) 0; border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line);">
+          <div style="display: flex; gap: var(--space-8); align-items: flex-end;">
+            <input type="text" id="promo-input" class="form-input" placeholder="Promokod (masalan: VALENZO10)" value="${escapeHTML(totals.promo?.code || '')}" style="flex: 1; padding: 8px 0;">
+            ${totals.promo
+              ? '<button type="button" class="text-link" data-page-cart-action="remove-promo">Bekor</button>'
+              : '<button type="button" class="text-link" data-page-cart-action="apply-promo">Qoʻllash</button>'}
+          </div>
+          <div id="promo-msg" style="font-size: 0.75rem; margin-top: 6px; color: var(--color-ink-soft);"></div>
         </div>
 
         <p class="cart-summary__note">
@@ -162,6 +177,22 @@ function handleAction(e) {
   if (action === 'clear') {
     stockNotices.clear();
     clear();
+    return;
+  }
+
+  if (action === 'apply-promo') {
+    const input = document.getElementById('promo-input');
+    const msgEl = document.getElementById('promo-msg');
+    const res = applyPromoCode(input ? input.value : '');
+    if (!res.ok && msgEl) {
+      msgEl.style.color = 'var(--color-error)';
+      msgEl.textContent = res.message;
+    }
+    return;
+  }
+
+  if (action === 'remove-promo') {
+    removePromoCode();
     return;
   }
 

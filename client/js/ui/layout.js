@@ -4,15 +4,16 @@
  * header cart counters, and the slide-over cart drawer.
  */
 
-import { CONFIG } from '../config.js';
+import { CONFIG, formatPrice } from '../config.js';
 import { getTotals } from '../cart.js';
 import { getWishlistCount } from '../wishlist.js';
-import { getCurrentUser } from '../api.js';
+import { getCurrentUser, getProducts } from '../api.js';
 import { initCartDrawer, openCartDrawer } from './cart-drawer.js';
 import { initAnimations } from './animations.js';
 
 export function initLayout() {
   injectBrandNames();
+  initHeaderSearch();
   initDesktopUtilityMenu();
   initMobileMenu();
   initHeaderCart();
@@ -46,8 +47,77 @@ export function injectBrandNames() {
 }
 
 /**
+ * Injects a live search bar into the desktop header between nav and utility
+ */
+function initHeaderSearch() {
+  const inner = document.querySelector('.site-header__inner');
+  const utility = document.querySelector('.site-utility');
+  if (!inner || !utility || inner.querySelector('.header-search')) return;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'header-search';
+  wrap.innerHTML = `
+    <input type="search" class="header-search__input" placeholder="Qidirish..." aria-label="Mahsulot qidirish" autocomplete="off">
+    <div class="header-search__results" role="listbox"></div>
+  `;
+  inner.insertBefore(wrap, utility);
+
+  const input = wrap.querySelector('.header-search__input');
+  const resultsEl = wrap.querySelector('.header-search__results');
+  let debounceTimer = null;
+
+  const closeResults = () => {
+    resultsEl.classList.remove('is-open');
+  };
+
+  input.addEventListener('input', () => {
+    clearTimeout(debounceTimer);
+    const q = input.value.trim();
+    if (q.length < 2) {
+      closeResults();
+      return;
+    }
+
+    debounceTimer = setTimeout(async () => {
+      try {
+        const { products } = await getProducts({ search: q, limit: 6 });
+        if (!products.length) {
+          resultsEl.innerHTML = '<div class="header-search__empty">Hech narsa topilmadi.</div>';
+        } else {
+          resultsEl.innerHTML = products.map(p => `
+            <a href="/product.html?slug=${encodeURIComponent(p.slug)}" class="header-search__item">
+              ${p.images?.[0] ? `<img src="/${p.images[0].replace(/^\//, '')}" alt="" class="header-search__thumb">` : ''}
+              <div>
+                <div class="header-search__name">${p.name}</div>
+                <div class="header-search__price">${formatPrice(p.price)}</div>
+              </div>
+            </a>
+          `).join('');
+        }
+        resultsEl.classList.add('is-open');
+      } catch {
+        closeResults();
+      }
+    }, 180);
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && input.value.trim()) {
+      window.location.href = `/shop.html?search=${encodeURIComponent(input.value.trim())}`;
+    } else if (e.key === 'Escape') {
+      closeResults();
+      input.blur();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!wrap.contains(e.target)) closeResults();
+  });
+}
+
+/**
  * Moves Qidiruv / Aloqa / Kirish out of the desktop top bar into the fullscreen burger menu,
- * leaving only Savat (0) · Menyu in .site-utility.
+ * leaving Savat (0) · Sevimlilar · Til · Menyu in .site-utility.
  */
 function initDesktopUtilityMenu() {
   const desktopUtility = document.querySelector('.site-utility');
@@ -60,6 +130,18 @@ function initDesktopUtilityMenu() {
 
   desktopUtility.innerHTML = '';
 
+  const wishLink = document.createElement('a');
+  wishLink.href = CONFIG.PATHS.WISHLIST;
+  wishLink.className = 'site-utility__link';
+  wishLink.setAttribute('data-wishlist-link', '');
+  wishLink.textContent = `Sevimlilar (${getWishlistCount()})`;
+  desktopUtility.appendChild(wishLink);
+
+  const d1 = document.createElement('span');
+  d1.className = 'site-utility__divider';
+  d1.textContent = '·';
+  desktopUtility.appendChild(d1);
+
   if (cartTrigger) {
     desktopUtility.appendChild(cartTrigger);
     const divider = document.createElement('span');
@@ -67,6 +149,26 @@ function initDesktopUtilityMenu() {
     divider.textContent = '·';
     desktopUtility.appendChild(divider);
   }
+
+  const langBtn = document.createElement('button');
+  langBtn.type = 'button';
+  langBtn.className = 'header-lang-btn';
+  const langs = ['UZ', 'RU', 'EN'];
+  let langIdx = Math.max(0, langs.indexOf(localStorage.getItem('valenzo_lang') || 'UZ'));
+  langBtn.textContent = langs[langIdx];
+  langBtn.setAttribute('aria-label', 'Tilni almashtirish');
+  langBtn.addEventListener('click', () => {
+    langIdx = (langIdx + 1) % langs.length;
+    const next = langs[langIdx];
+    localStorage.setItem('valenzo_lang', next);
+    langBtn.textContent = next;
+  });
+  desktopUtility.appendChild(langBtn);
+
+  const d2 = document.createElement('span');
+  d2.className = 'site-utility__divider';
+  d2.textContent = '·';
+  desktopUtility.appendChild(d2);
 
   const menuBtn = document.createElement('button');
   menuBtn.type = 'button';

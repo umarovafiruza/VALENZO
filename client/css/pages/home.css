@@ -3,74 +3,96 @@
  * Strictly following DizaynContext.md (Hero, Categories, Craft banner, Journal triptych)
  */
 
-/* --- 1. Hero Section --- */
+/* --- 1. Hero Section (3-Panel Editorial Triptych) --- */
 .hero {
   position: relative;
-  min-height: 88vh;
+  min-height: 82vh;
   display: flex;
   align-items: center;
-  background-color: var(--color-bg);
+  justify-content: center;
+  background-color: var(--color-ink);
   border-bottom: 1px solid var(--color-line);
-  padding: clamp(3rem, 6vw, 6rem) 0;
+  padding: clamp(4rem, 8vw, 7rem) 0;
   overflow: hidden;
 }
 
-.hero__inner {
+.hero__triptych {
+  position: absolute;
+  inset: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-48);
-  align-items: center;
+  gap: 2px;
+  background-color: var(--color-ink);
+  z-index: 0;
 }
 
-@media (min-width: 960px) {
-  .hero__inner {
-    grid-template-columns: 1.1fr 1fr;
-    gap: var(--space-64);
+@media (min-width: 768px) {
+  .hero__triptych {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
-.hero__content {
+.hero__panel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .hero__panel:not(:first-child) {
+    display: none;
+  }
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(21, 19, 15, 0.44);
+  z-index: 1;
+}
+
+.hero__overlay {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: var(--space-24);
-  z-index: 2;
-}
-
-@media (max-width: 959px) {
-  .hero__content {
-    text-align: center;
-    align-items: center;
-  }
+  color: var(--color-on-dark);
 }
 
 .hero__title {
-  font-size: var(--font-size-display);
-  line-height: var(--line-height-display);
+  font-size: clamp(2.25rem, 5.2vw, 4.75rem);
+  line-height: 1.06;
   letter-spacing: var(--letter-spacing-display);
+  color: var(--color-on-dark);
 }
 
 .hero__desc {
   font-size: 1.0625rem;
   line-height: 1.7;
-  max-width: 44ch;
+  max-width: 48ch;
+  color: var(--color-on-dark-soft);
 }
 
 .hero__actions {
   display: flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: var(--space-24);
-  margin-top: var(--space-16);
+  margin-top: var(--space-8);
 }
 
-/* Hero Visual / Image Frame */
-.hero__visual {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  background-color: var(--color-surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.text-link--light {
+  color: var(--color-on-dark);
+  border-bottom-color: rgba(244, 242, 237, 0.45);
+}
+
+.text-link--light:hover {
+  border-bottom-color: var(--color-on-dark);
 }
 
 .hero__visual-art {

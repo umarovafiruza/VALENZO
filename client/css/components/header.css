@@ -141,6 +141,126 @@
   }
 }
 
+/* Header Live Search */
+.header-search {
+  display: none;
+  position: relative;
+  flex: 1;
+  max-width: 300px;
+}
+
+@media (min-width: 1080px) {
+  .header-search {
+    display: block;
+  }
+}
+
+.header-search__input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-line);
+  padding: 6px 24px 6px 0;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--color-ink);
+  outline: none;
+  border-radius: 0;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.header-search__input::placeholder {
+  color: var(--color-ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.6875rem;
+}
+
+.header-search__input:focus {
+  border-bottom-color: var(--color-ink);
+}
+
+.header-search__results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-line);
+  z-index: 150;
+  max-height: 360px;
+  overflow-y: auto;
+  display: none;
+}
+
+.header-search__results.is-open {
+  display: block;
+}
+
+.header-search__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-line);
+  text-decoration: none;
+  color: var(--color-ink);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.header-search__item:last-child {
+  border-bottom: none;
+}
+
+.header-search__item:hover {
+  background-color: var(--color-surface);
+}
+
+.header-search__thumb {
+  width: 36px;
+  height: 45px;
+  object-fit: cover;
+  background-color: var(--color-surface);
+  flex-shrink: 0;
+}
+
+.header-search__name {
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+
+.header-search__price {
+  font-size: 0.75rem;
+  color: var(--color-ink-soft);
+  margin-top: 2px;
+}
+
+.header-search__empty {
+  padding: 14px 12px;
+  font-size: 0.8125rem;
+  color: var(--color-ink-soft);
+}
+
+.header-lang-btn {
+  background: none;
+  border: 1px solid var(--color-line);
+  padding: 3px 8px;
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.header-lang-btn:hover {
+  border-color: var(--color-ink);
+}
+
 /* Mobile Controls (Menu Toggle & Cart) */
 .mobile-header-actions {
   display: flex;

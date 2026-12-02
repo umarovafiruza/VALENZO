@@ -169,8 +169,18 @@ export async function createOrder(payload) {
   });
 
   const threshold = Number(CONFIG.FREE_SHIPPING_THRESHOLD) || 0;
-  const shipping = threshold > 0 && subtotal >= threshold ? 0 : (Number(CONFIG.SHIPPING_FLAT) || 0);
-  const total = subtotal + shipping;
+  let discount = 0;
+  let promoCode = '';
+  try {
+    promoCode = (localStorage.getItem('valenzo_promo_v1') || '').trim().toUpperCase();
+  } catch {}
+  if (promoCode === 'VALENZO10') {
+    discount = Math.round(subtotal * 0.1);
+  }
+  const shipping = (promoCode === 'VALENZO2026' || (threshold > 0 && subtotal >= threshold))
+    ? 0
+    : (Number(CONFIG.SHIPPING_FLAT) || 0);
+  const total = Math.max(0, subtotal - discount) + shipping;
   const fullAddress = city ? `${city.trim()}, ${address.trim()}` : address.trim();
 
   const order = {

@@ -89,6 +89,27 @@ async function loadProduct() {
     }
     imgEl.src = currentProduct.images[0];
     imgEl.alt = currentProduct.name;
+
+    const lb = document.getElementById('product-lightbox');
+    const lbImg = document.getElementById('product-lightbox-img');
+    const lbClose = document.getElementById('product-lightbox-close');
+    if (lb && lbImg) {
+      mainMedia.onclick = () => {
+        lbImg.src = currentProduct.images[0];
+        lbImg.alt = currentProduct.name;
+        lb.hidden = false;
+        document.body.style.overflow = 'hidden';
+      };
+      const closeLb = () => {
+        lb.hidden = true;
+        document.body.style.overflow = '';
+      };
+      if (lbClose) lbClose.onclick = closeLb;
+      lb.onclick = (e) => { if (e.target === lb) closeLb(); };
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !lb.hidden) closeLb();
+      });
+    }
   } else {
     elements.mediaTitle.textContent = currentProduct.name;
   }
@@ -275,7 +296,6 @@ async function loadRelated() {
         ${product.images?.[0]
           ? `<img src="${product.images[0]}" alt="${product.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">`
           : `<div style="font-family: var(--font-serif); font-size: 1.125rem; color: var(--color-ink-soft);">${product.category_name}</div>`}
-        ${product.badge ? `<span class="product-tile__badge">${product.badge}</span>` : ''}
       </a>
       <div class="product-tile__info">
         <div class="product-tile__header">

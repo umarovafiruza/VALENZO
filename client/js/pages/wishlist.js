@@ -47,7 +47,6 @@ async function renderWishlist() {
         ${product.images?.[0]
           ? `<img src="${product.images[0]}" alt="${product.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">`
           : `<div style="font-family: var(--font-serif); font-size: 1.125rem; color: var(--color-ink-soft);">${product.category_name}</div>`}
-        ${product.badge ? `<span class="product-tile__badge">${product.badge}</span>` : ''}
       </a>
       <div class="product-tile__info">
         <div class="product-tile__header">
