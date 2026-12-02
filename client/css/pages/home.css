@@ -159,6 +159,25 @@
   .category-tile:hover .category-tile__placeholder-text {
     transform: scale(1.04);
   }
+
+  .category-tile:hover .home-media-img {
+    transform: scale(1.03);
+  }
+}
+
+.home-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.craft-banner__media--photo {
+  padding: 0 !important;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
 }
 
 .category-tile__info {
