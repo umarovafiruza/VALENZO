@@ -361,6 +361,42 @@
         { "id": "v-18-one-grey", "size": "Standart", "color_name": "Kulrang melanj", "color_hex": "#6D7076", "stock": 7 },
         { "id": "v-18-one-olive", "size": "Standart", "color_name": "Zaytun", "color_hex": "#434730", "stock": 5 }
       ]
+    },
+    {
+      "id": "prod-19",
+      "slug": "italiya-juni-klassik-blezer-olive",
+      "name": "Italiya juni klassik blezer",
+      "description": "Yumshoq yelkali, yarim astarli va nafis tugmali zamonaviy klassik blezer. Chinos va klassik shimlar bilan mukammal uygʻunlashadi.",
+      "details": "100% Super 120s Italiya juni. Astar: 100% kupro. Faqat quruq tozalash.",
+      "category": "suits",
+      "category_name": "Kostyumlar",
+      "price": 1950000,
+      "compare_price": 2200000,
+      "badge": "Yangi",
+      "images": ["assets/images/suits-5.jpg"],
+      "variants": [
+        { "id": "v-19-48-olive", "size": "48", "color_name": "Toʻq zaytun", "color_hex": "#3B402B", "stock": 4 },
+        { "id": "v-19-50-olive", "size": "50", "color_name": "Toʻq zaytun", "color_hex": "#3B402B", "stock": 5 },
+        { "id": "v-19-52-navy", "size": "52", "color_name": "Toʻq koʻk", "color_hex": "#1E2738", "stock": 3 }
+      ]
+    },
+    {
+      "id": "prod-20",
+      "slug": "qattiq-qatli-jun-shim-charcoal",
+      "name": "Klassik qatli jun shim",
+      "description": "Yuqori belli va ikki qatli (pleated) klassik erkaklar shimi. Harakatda erkinlik va mukammal tushishni taʼminlaydi.",
+      "details": "100% taroqlangan jun. Yon sozlagichlar (side adjusters). Faqat quruq tozalash.",
+      "category": "suits",
+      "category_name": "Kostyumlar",
+      "price": 980000,
+      "compare_price": null,
+      "badge": "Bestseller",
+      "images": ["assets/images/suits-6.jpg"],
+      "variants": [
+        { "id": "v-20-48-charcoal", "size": "48", "color_name": "Toʻq kulrang", "color_hex": "#2F3136", "stock": 6 },
+        { "id": "v-20-50-charcoal", "size": "50", "color_name": "Toʻq kulrang", "color_hex": "#2F3136", "stock": 5 },
+        { "id": "v-20-52-sand", "size": "52", "color_name": "Qumrang", "color_hex": "#B5A58D", "stock": 4 }
+      ]
     }
   ]
 }

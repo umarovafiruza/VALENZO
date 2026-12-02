@@ -77,7 +77,21 @@ async function loadProduct() {
   document.title = `${currentProduct.name} — ${CONFIG.BRAND}`;
 
   // Populate basic fields
-  elements.mediaTitle.textContent = currentProduct.name;
+  const mainMedia = document.getElementById('product-main-media');
+  if (mainMedia && currentProduct.images?.[0]) {
+    elements.mediaTitle.style.display = 'none';
+    let imgEl = mainMedia.querySelector('img.product-gallery__img');
+    if (!imgEl) {
+      imgEl = document.createElement('img');
+      imgEl.className = 'product-gallery__img';
+      imgEl.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+      mainMedia.insertBefore(imgEl, mainMedia.firstChild);
+    }
+    imgEl.src = currentProduct.images[0];
+    imgEl.alt = currentProduct.name;
+  } else {
+    elements.mediaTitle.textContent = currentProduct.name;
+  }
   elements.category.textContent = currentProduct.category_name;
   elements.title.textContent = currentProduct.name;
   elements.price.textContent = formatPrice(currentProduct.price);
@@ -258,9 +272,9 @@ async function loadRelated() {
   elements.relatedGrid.innerHTML = related.map(product => `
     <article class="product-tile">
       <a href="product.html?slug=${product.slug}" class="product-tile__image-wrapper" aria-label="${product.name}">
-        <div style="font-family: var(--font-serif); font-size: 1.125rem; color: var(--color-ink-soft);">
-          ${product.category_name}
-        </div>
+        ${product.images?.[0]
+          ? `<img src="${product.images[0]}" alt="${product.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">`
+          : `<div style="font-family: var(--font-serif); font-size: 1.125rem; color: var(--color-ink-soft);">${product.category_name}</div>`}
         ${product.badge ? `<span class="product-tile__badge">${product.badge}</span>` : ''}
       </a>
       <div class="product-tile__info">
