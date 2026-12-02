@@ -6,6 +6,7 @@
 import { getProductBySlug, getRelatedProducts } from '../api.js';
 import { CONFIG, formatPrice } from '../config.js';
 import { addItem } from '../cart.js';
+import { hasWishlistItem, toggleWishlistItem } from '../wishlist.js';
 import { openCartDrawer } from '../ui/cart-drawer.js';
 
 let currentProduct = null;
@@ -25,6 +26,7 @@ const elements = {
   selectedColorLabel: document.getElementById('selected-color-name'),
   sizeContainer: document.getElementById('size-options-container'),
   addToCartBtn: document.getElementById('add-to-cart-btn'),
+  wishlistBtn: document.getElementById('wishlist-toggle-btn'),
   actionHint: document.getElementById('action-hint'),
   description: document.getElementById('product-description'),
   details: document.getElementById('product-details'),
@@ -279,5 +281,23 @@ if (elements.stickyBtn) {
   elements.stickyBtn.addEventListener('click', handleAddToCart);
 }
 
-// Load product data
-loadProduct();
+if (elements.wishlistBtn) {
+  const syncWishlistBtn = () => {
+    if (!currentProduct) return;
+    const saved = hasWishlistItem(currentProduct.id);
+    elements.wishlistBtn.textContent = saved ? 'Sevimlilarda' : 'Saqlash';
+    elements.wishlistBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+  };
+
+  elements.wishlistBtn.addEventListener('click', () => {
+    if (!currentProduct) return;
+    toggleWishlistItem(currentProduct.id);
+    syncWishlistBtn();
+  });
+
+  // Sync after loadProduct finishes
+  loadProduct().then(syncWishlistBtn);
+} else {
+  // Load product data
+  loadProduct();
+}

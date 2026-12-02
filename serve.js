@@ -29,6 +29,7 @@ const ROUTE_ALIASES = {
   '/shop': '/shop.html',
   '/product': '/product.html',
   '/cart': '/cart.html',
+  '/wishlist': '/wishlist.html',
   '/checkout': '/checkout.html',
   '/order/success': '/order-success.html',
   '/about': '/pages/about.html',

@@ -5,6 +5,7 @@
 
 import { getProducts, getCategories } from '../api.js';
 import { formatPrice } from '../config.js';
+import { hasWishlistItem, toggleWishlistItem } from '../wishlist.js';
 
 let currentParams = {
   category: 'all',
@@ -127,7 +128,12 @@ function createProductTileHTML(product) {
           </h3>
           <span class="product-tile__price">${formatPrice(product.price)}</span>
         </div>
-        ${colorsHTML ? `<div class="product-tile__colors">${colorsHTML}</div>` : ''}
+        <div class="product-tile__footer">
+          ${colorsHTML ? `<div class="product-tile__colors">${colorsHTML}</div>` : '<span></span>'}
+          <button type="button" class="product-tile__save ${hasWishlistItem(product.id) ? 'is-saved' : ''}" data-wishlist-id="${product.id}">
+            ${hasWishlistItem(product.id) ? 'Saqlangan' : 'Saqlash'}
+          </button>
+        </div>
       </div>
     </article>
   `;
@@ -164,6 +170,13 @@ async function loadAndRenderProducts() {
     }
 
     elements.grid.innerHTML = products.map(createProductTileHTML).join('');
+    elements.grid.querySelectorAll('[data-wishlist-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const saved = toggleWishlistItem(btn.dataset.wishlistId);
+        btn.classList.toggle('is-saved', saved);
+        btn.textContent = saved ? 'Saqlangan' : 'Saqlash';
+      });
+    });
   } catch (err) {
     elements.count.textContent = 'Xatolik';
     elements.grid.style.display = 'none';

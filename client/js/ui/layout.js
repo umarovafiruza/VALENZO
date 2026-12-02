@@ -6,6 +6,7 @@
 
 import { CONFIG } from '../config.js';
 import { getTotals } from '../cart.js';
+import { getWishlistCount } from '../wishlist.js';
 import { getCurrentUser } from '../api.js';
 import { initCartDrawer, openCartDrawer } from './cart-drawer.js';
 import { initAnimations } from './animations.js';
@@ -15,6 +16,7 @@ export function initLayout() {
   initDesktopUtilityMenu();
   initMobileMenu();
   initHeaderCart();
+  initHeaderWishlist();
   initHeaderAuth();
   initCartDrawer();
   initNewsletterForms();
@@ -387,6 +389,38 @@ function updateHeaderCartCount(count) {
   getCartTriggers().forEach(el => {
     el.textContent = label;
     el.setAttribute('aria-label', `Savat, ${count} ta mahsulot`);
+  });
+}
+
+/**
+ * Adds "Sevimlilar (n)" link to burger menu footer and keeps count synced
+ */
+function initHeaderWishlist() {
+  const mobileFooter = document.querySelector('.mobile-menu-modal__footer');
+  if (mobileFooter && !mobileFooter.querySelector('[data-wishlist-link]')) {
+    const link = document.createElement('a');
+    link.href = CONFIG.PATHS.WISHLIST;
+    link.setAttribute('data-wishlist-link', '');
+
+    const sep = document.createElement('span');
+    sep.textContent = '·';
+
+    mobileFooter.appendChild(sep);
+    mobileFooter.appendChild(link);
+  }
+
+  const updateWishlistCount = (count) => {
+    document.querySelectorAll('[data-wishlist-link]').forEach((el) => {
+      el.textContent = `Sevimlilar (${count})`;
+      el.setAttribute('aria-label', `Sevimlilar, ${count} ta mahsulot`);
+    });
+  };
+
+  updateWishlistCount(getWishlistCount());
+
+  document.addEventListener('wishlist:changed', (e) => {
+    const count = typeof e.detail?.count === 'number' ? e.detail.count : getWishlistCount();
+    updateWishlistCount(count);
   });
 }
 

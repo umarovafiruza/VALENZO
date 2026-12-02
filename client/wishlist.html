@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>Sevimlilar — VALENZO</title>
+  <meta name="description" content="VALENZO onlayn doʻkonida saqlangan sevimli kiyimlaringiz.">
+
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components/header.css">
+  <link rel="stylesheet" href="/css/components/footer.css">
+  <link rel="stylesheet" href="/css/components/buttons.css">
+  <link rel="stylesheet" href="/css/components/product-tile.css">
+  <link rel="stylesheet" href="/css/components/badges.css">
+  <link rel="stylesheet" href="/css/components/cart-drawer.css">
+  <link rel="stylesheet" href="/css/components/animations.css">
+  <link rel="stylesheet" href="/css/pages/shop.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Asosiy kontentga oʻtish</a>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="/index.html" class="site-logo" data-brand>VALENZO</a>
+
+      <nav class="site-nav" aria-label="Asosiy menyu">
+        <a href="/shop.html?sort=newest" class="site-nav__link">Yangi</a>
+        <a href="/shop.html?category=suits" class="site-nav__link">Kostyumlar</a>
+        <a href="/shop.html?category=shirts" class="site-nav__link">Koʻylaklar</a>
+        <a href="/shop.html?category=knitwear" class="site-nav__link">Trikotaj</a>
+        <a href="/shop.html?category=outerwear" class="site-nav__link">Ustki kiyim</a>
+        <a href="/pages/journal.html" class="site-nav__link">Jurnal</a>
+      </nav>
+
+      <div class="site-utility">
+        <a href="/shop.html" class="site-utility__link">Qidiruv</a>
+        <span class="site-utility__divider">·</span>
+        <a href="/pages/contact.html" class="site-utility__link">Aloqa</a>
+        <span class="site-utility__divider">·</span>
+        <a href="/cart.html" class="site-utility__link" data-cart-trigger>Savat (0)</a>
+      </div>
+
+      <div class="mobile-header-actions">
+        <button type="button" class="mobile-nav-toggle" data-action="toggle-mobile-menu" aria-label="Menyuni ochish">Menyu</button>
+        <a href="/index.html" class="site-logo" data-brand>VALENZO</a>
+        <a href="/cart.html" class="mobile-cart-link" data-cart-trigger>Savat (0)</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Modal -->
+  <div class="mobile-menu-modal" aria-hidden="true">
+    <div class="mobile-menu-modal__header">
+      <span class="site-logo" data-brand>VALENZO</span>
+      <button type="button" class="mobile-menu-modal__close" data-action="close-mobile-menu" aria-label="Menyuni yopish">Yopish [×]</button>
+    </div>
+    <nav class="mobile-menu-modal__nav">
+      <a href="/shop.html" class="mobile-menu-modal__link">Katalog</a>
+      <a href="/shop.html?category=suits" class="mobile-menu-modal__link">Kostyumlar</a>
+      <a href="/shop.html?category=shirts" class="mobile-menu-modal__link">Koʻylaklar</a>
+      <a href="/shop.html?category=knitwear" class="mobile-menu-modal__link">Trikotaj</a>
+      <a href="/shop.html?category=outerwear" class="mobile-menu-modal__link">Ustki kiyim</a>
+      <a href="/pages/journal.html" class="mobile-menu-modal__link">Jurnal</a>
+    </nav>
+    <div class="mobile-menu-modal__footer">
+      <a href="/shop.html">Qidiruv</a>
+      <span>·</span>
+      <a href="/pages/contact.html">Aloqa</a>
+      <span>·</span>
+      <a href="/cart.html">Savat</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="shop-header">
+      <div class="container">
+        <span class="eyebrow">Tanlanganlar</span>
+        <h1 class="shop-header__title">Sevimlilar</h1>
+        <p class="shop-header__desc">Keyinroq koʻrib chiqish yoki xarid qilish uchun saqlab qoʻyilgan mahsulotlar.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: var(--space-32);">
+      <div class="container">
+        <div class="shop-controls" style="margin-bottom: var(--space-32);">
+          <div id="wishlist-count" class="shop-count">0 ta mahsulot</div>
+          <button type="button" id="wishlist-clear-btn" class="text-link" hidden>Roʻyxatni tozalash</button>
+        </div>
+
+        <div id="wishlist-grid" class="product-grid"></div>
+
+        <div id="wishlist-empty" class="shop-empty" style="display: none;">
+          <h2 class="shop-empty__title">Sevimlilar roʻyxati boʻsh</h2>
+          <p class="shop-empty__desc">Katalogdan yoqqan kiyimlaringizni «Saqlash» tugmasi orqali bu yerga qoʻshishingiz mumkin.</p>
+          <a href="/shop.html" class="btn btn--primary">Katalogga oʻtish <span class="btn__arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__bottom">
+      <div class="container">
+        <div class="footer-legal">
+          <div>
+            © 2026 <span data-brand>VALENZO</span>. Barcha huquqlar himoyalangan.
+          </div>
+          <div class="footer-legal__links">
+            <a href="/pages/privacy.html" class="footer-col__link">Maxfiylik siyosati</a>
+            <a href="/pages/terms.html" class="footer-col__link">Foydalanish shartlari</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/ui/layout.js"></script>
+  <script type="module" src="/js/pages/wishlist.js"></script>
+</body>
+</html>

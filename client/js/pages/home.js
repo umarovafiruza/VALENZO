@@ -5,6 +5,7 @@
 
 import { getProducts } from '../api.js';
 import { formatPrice } from '../config.js';
+import { hasWishlistItem, toggleWishlistItem } from '../wishlist.js';
 
 async function loadBestsellers() {
   const container = document.getElementById('bestsellers-grid');
@@ -45,11 +46,24 @@ async function loadBestsellers() {
               </h3>
               <span class="product-tile__price">${formatPrice(product.price)}</span>
             </div>
-            ${colorsHTML ? `<div class="product-tile__colors">${colorsHTML}</div>` : ''}
+            <div class="product-tile__footer">
+              ${colorsHTML ? `<div class="product-tile__colors">${colorsHTML}</div>` : '<span></span>'}
+              <button type="button" class="product-tile__save ${hasWishlistItem(product.id) ? 'is-saved' : ''}" data-wishlist-id="${product.id}">
+                ${hasWishlistItem(product.id) ? 'Saqlangan' : 'Saqlash'}
+              </button>
+            </div>
           </div>
         </article>
       `;
     }).join('');
+
+    container.querySelectorAll('[data-wishlist-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const saved = toggleWishlistItem(btn.dataset.wishlistId);
+        btn.classList.toggle('is-saved', saved);
+        btn.textContent = saved ? 'Saqlangan' : 'Saqlash';
+      });
+    });
   } catch (err) {
     console.error('Failed to load bestsellers on homepage:', err);
     container.innerHTML = `

@@ -41,6 +41,7 @@ export const CONFIG = {
     SHOP: '/shop.html',
     PRODUCT: '/product.html',
     CART: '/cart.html',
+    WISHLIST: '/wishlist.html',
     CHECKOUT: '/checkout.html',
     LOGIN: '/login.html',
     REGISTER: '/register.html',

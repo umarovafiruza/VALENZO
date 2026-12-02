@@ -110,3 +110,37 @@
 .product-tile.is-sold-out {
   opacity: 0.6;
 }
+
+/* Tile Footer & Save Button */
+.product-tile__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: 4px;
+}
+
+.product-tile__footer .product-tile__colors {
+  margin-top: 0;
+}
+
+.product-tile__save {
+  background: none;
+  border: none;
+  padding: 2px 0;
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.product-tile__save:hover,
+.product-tile__save.is-saved {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-ink);
+}

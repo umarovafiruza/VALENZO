@@ -149,11 +149,16 @@
               </div>
             </div>
 
-            <!-- Add to Cart Action -->
+            <!-- Add to Cart & Wishlist Actions -->
             <div class="product-actions">
-              <button type="button" class="btn btn-add-to-cart" id="add-to-cart-btn" disabled>
-                Savatga solish <span class="btn__arrow">→</span>
-              </button>
+              <div style="display: flex; gap: var(--space-12); flex-wrap: wrap;">
+                <button type="button" class="btn btn-add-to-cart" id="add-to-cart-btn" style="flex: 1;" disabled>
+                  Savatga solish <span class="btn__arrow">→</span>
+                </button>
+                <button type="button" class="btn btn--outline" id="wishlist-toggle-btn">
+                  Saqlash
+                </button>
+              </div>
               <div class="action-hint" id="action-hint">
                 Iltimos, avval oʻlchamni tanlang
               </div>
