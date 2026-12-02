@@ -195,6 +195,13 @@ export async function createOrder(payload) {
   orders.unshift(order);
   writeJsonStorage(ORDERS_STORAGE_KEY, orders);
 
+  // Non-blocking notification to Vercel Serverless Function (/api/notify-order)
+  fetch('/api/notify-order', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(order)
+  }).catch(() => {});
+
   return { ok: true, order };
 }
 
